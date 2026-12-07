@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blue Hour — palette & type preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible+Mono:wght@200..800&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Red+Hat+Mono:wght@300..700&family=Figtree:ital,wght@0,300..900;1,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Fraunces:opsz,wght@9..144,100..900&family=Newsreader:opsz,wght@6..72,200..800&family=Source+Serif+4:opsz,wght@8..60,200..900&family=IBM+Plex+Serif:wght@400;500;600;700&family=Literata:opsz,wght@7..72,200..900&family=Instrument+Serif&family=EB+Garamond:wght@400..800&family=Crimson+Pro:wght@200..900&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="openmono-kinky.css">
+<style>
+/* ------------------------------------------------------------------
+   Variables are written by the script below from OKLCH definitions.
+   Names mirror Obsidian's own CSS variables so they carry into the theme.
+   ------------------------------------------------------------------ */
+:root {
+  --font-text: "IBM Plex Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: var(--font-text);
+  --font-size: 16px;
+  --font-weight: 400;
+  --line-height: 1.6;
+  --line-width: 42rem;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--page-bg);
+  color: var(--text-muted);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s;
+}
+
+/* ---------- control bar (deliberately plain, sits outside the "app") ---------- */
+.controls {
+  position: sticky; top: 0; z-index: 10;
+  display: grid; gap: 10px;
+  padding: 14px 24px;
+  background: color-mix(in oklab, var(--page-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  font: 13px/1.3 var(--font-text);
+}
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.row > .label { width: 88px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; font-weight: 600; }
+.chip {
+  appearance: none; border: 1px solid var(--border-subtle); background: transparent;
+  color: var(--text-muted); padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  font: inherit; transition: all .15s;
+}
+.chip:hover { border-color: var(--border); color: var(--text-normal); }
+.chip[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent-border); color: var(--text-normal); }
+.chip kbd { font-family: var(--font-mono); font-size: 10px; color: var(--text-faint); margin-left: 6px; }
+.slider { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); margin-right: 14px; }
+.slider input { accent-color: var(--accent); width: 120px; }
+.slider output { font-variant-numeric: tabular-nums; color: var(--text-normal); width: 3.5ch; }
+.blurb { color: var(--text-faint); margin-left: 8px; font-style: italic; }
+#copy { margin-left: auto; }
+.toggle .chev { display: inline-block; transition: transform .15s; }
+.controls.collapsed .rows { display: none; }
+.controls.collapsed .toggle .chev { transform: rotate(-90deg); }
+.rows { display: grid; gap: 10px; }
+.summary { color: var(--text-faint); margin-left: 6px; }
+
+main { padding: 28px 24px 80px; max-width: 1320px; margin: 0 auto; }
+
+/* ---------- mock Obsidian window ---------- */
+.app {
+  display: grid; grid-template-columns: 250px 1fr; grid-template-rows: 38px 1fr 26px;
+  height: 860px; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .55);
+  background: var(--background-primary);
+  font-size: var(--font-size);
+}
+.titlebar {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 250px 1fr;
+  background: var(--background-secondary); border-bottom: 1px solid var(--border-subtle);
+}
+.traffic { display: flex; gap: 8px; align-items: center; padding-left: 14px; }
+.traffic i { width: 12px; height: 12px; border-radius: 50%; background: var(--border); display: block; }
+.tabs { display: flex; align-items: end; gap: 2px; padding: 0 8px; }
+.tab {
+  font: 13px var(--font-text); color: var(--text-faint);
+  padding: 8px 16px 9px; border-radius: 8px 8px 0 0; display: flex; gap: 22px;
+}
+.tab.active { background: var(--background-primary); color: var(--text-normal); }
+.tab span:last-child { color: var(--text-faint); }
+
+.sidebar {
+  background: var(--background-secondary); border-right: 1px solid var(--border-subtle);
+  padding: 14px 8px; font: 13.5px/1.2 var(--font-text); overflow: hidden;
+}
+.sidebar .vault { color: var(--text-faint); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px 12px; }
+.nav { padding: 5px 10px; border-radius: 6px; color: var(--text-muted); display: flex; gap: 6px; align-items: center; }
+.nav svg { width: 14px; height: 14px; stroke: var(--text-faint); fill: none; stroke-width: 2; flex: none; }
+.nav.child { padding-left: 30px; }
+.nav.active { background: var(--background-modifier-hover); color: var(--text-normal); }
+.nav:not(.active):hover { background: var(--background-modifier-hover-soft); }
+
+.editor { overflow: auto; padding: 48px 56px 80px; }
+.statusbar {
+  grid-column: 1 / -1; background: var(--background-secondary); border-top: 1px solid var(--border-subtle);
+  font: 12px var(--font-text); color: var(--text-faint);
+  display: flex; justify-content: end; gap: 18px; align-items: center; padding: 0 14px;
+}
+
+/* ---------- note typography ---------- */
+.note {
+  max-width: var(--line-width); margin: 0 auto;
+  font-family: var(--font-text); font-weight: var(--font-weight);
+  line-height: var(--line-height); color: var(--text-normal);
+  letter-spacing: .003em;
+}
+.note ::selection, .sel { background: var(--text-selection); }
+/* --hw (heading weight) and --hs (heading size multiplier) are set per heading font by the script. */
+.inline-title, .note h1, .note h2, .note h3, .note h4, .note h5, .note h6 { font-family: var(--font-heading); font-synthesis: none; }
+/* Heading size = 1 + (base - 1) × --hk, then × --hs (per-font x-height compensation). */
+.inline-title { font-size: calc(1em * (1 + 1.1 * var(--hk, 1)) * var(--hs, 1)); font-weight: var(--hw, 680); line-height: 1.2; letter-spacing: -.015em; color: var(--text-heading); margin: 0 0 .5em; }
+.note h1, .note h2, .note h3, .note h4, .note h5, .note h6 { color: var(--text-heading); line-height: 1.3; margin: 1.6em 0 .5em; }
+.note h1 { font-size: calc(1em * (1 + .75 * var(--hk, 1)) * var(--hs, 1)); font-weight: var(--hw, 660); letter-spacing: -.012em; }
+.note h2 { font-size: calc(1em * (1 + .45 * var(--hk, 1)) * var(--hs, 1)); font-weight: var(--hw, 640); letter-spacing: -.008em; }
+.note h3 { font-size: calc(1em * (1 + .2 * var(--hk, 1)) * var(--hs, 1)); font-weight: var(--hw, 620); }
+.note h4 { font-size: calc(1em * (1 + .05 * var(--hk, 1)) * var(--hs, 1)); font-weight: var(--hw, 620); }
+.note h5 { font-size: .9em;  font-weight: 650; color: var(--text-muted); letter-spacing: .06em; text-transform: uppercase; }
+.note h6 { font-size: .85em; font-weight: 600; color: var(--text-faint); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- heading depth markers ----------
+   --lv = level, --lo = marker opacity (lightness ramp: depth reads as "fading").
+   --hl is registered so 1.3em resolves against the heading's font size,
+   not the smaller font size of the ::before label. */
+@property --hl { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.note h1 { --lv: 1; --lo: 1;   --lbl: "H1"; }
+.note h2 { --lv: 2; --lo: .8;  --lbl: "H2"; }
+.note h3 { --lv: 3; --lo: .64; --lbl: "H3"; }
+.note h4 { --lv: 4; --lo: .5;  --lbl: "H4"; }
+.note h5 { --lv: 5; --lo: .4;  --lbl: "H5"; }
+.note h6 { --lv: 6; --lo: .32; --lbl: "H6"; }
+.note :is(h1, h2, h3, h4, h5, h6) { position: relative; --hl: 1.3em; }
+.note[data-markers="ramp"]  :is(h1, h2, h3, h4, h5, h6)::before,
+.note[data-markers="steps"] :is(h1, h2, h3, h4, h5, h6)::before {
+  content: ""; position: absolute; top: .24em; height: calc(var(--hl) - .48em);
+  width: 3px; border-radius: 2px; background: var(--text-accent); opacity: var(--lo);
+}
+.note[data-markers="ramp"]  :is(h1, h2, h3, h4, h5, h6)::before { left: -18px; }
+.note[data-markers="steps"] :is(h1, h2, h3, h4, h5, h6)::before { left: calc(-16px - (6 - var(--lv)) * 9px); }
+.note[data-markers="pips"] :is(h1, h2, h3, h4, h5, h6)::before {
+  content: ""; position: absolute; right: calc(100% + 14px); top: calc(var(--hl) / 2 - 2.5px);
+  width: calc(var(--lv) * 8px - 3px); height: 5px; opacity: max(var(--lo), .5);
+  background: radial-gradient(circle at 2.5px 2.5px, var(--text-accent) 2.2px, transparent 2.7px) left center / 8px 5px repeat-x;
+}
+.note[data-markers="labels"] :is(h1, h2, h3, h4, h5, h6)::before {
+  content: var(--lbl); position: absolute; right: calc(100% + 14px); top: 0; height: var(--hl);
+  display: flex; align-items: center;
+  font: 500 12px var(--font-mono); letter-spacing: .02em; text-transform: none;
+  color: var(--text-faint); opacity: max(var(--lo), .7);
+}
+.note p { margin: 0 0 1em; }
+.note strong { font-weight: 640; color: var(--text-heading); }
+.note em { font-style: italic; }
+.note a { color: var(--text-accent); text-decoration: underline; text-decoration-color: var(--accent-underline); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.note a:hover { text-decoration-color: var(--text-accent); }
+.note a.unresolved { opacity: .65; text-decoration-style: dashed; }
+.note a.external::after { content: "↗"; font-size: .75em; margin-left: 2px; vertical-align: .15em; color: var(--text-faint); }
+.note mark { background: var(--text-highlight-bg); color: inherit; padding: .05em .15em; border-radius: 3px; }
+.note code { font-family: var(--font-mono); font-size: calc(var(--code-scale, .86) * 1em); background: var(--code-background); border: 1px solid var(--border-subtle); padding: .12em .38em; border-radius: 4px; color: var(--code-normal); }
+.note del { color: var(--text-faint); text-decoration-color: var(--text-faint); }
+.tag { color: var(--tag-color); background: var(--tag-bg); padding: .1em .55em; border-radius: 999px; font-size: .86em; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.caret { display: inline-block; width: 2px; height: 1.15em; background: var(--caret); vertical-align: -.2em; margin: 0 1px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* properties block */
+.props { border-bottom: 1px solid var(--border-subtle); padding-bottom: 14px; margin-bottom: 28px; font-size: .9em; }
+.props .ptitle { color: var(--text-faint); font-size: .85em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+.prop { display: grid; grid-template-columns: 9em 1fr; padding: 3px 0; align-items: center; }
+.prop .k { color: var(--text-muted); }
+.prop .v { color: var(--text-normal); font-variant-numeric: tabular-nums; }
+
+/* lists */
+.note ul, .note ol { padding-left: 1.5em; margin: 0 0 1em; }
+.note li { margin: .2em 0; }
+.note ul > li::marker { color: var(--list-marker); }
+.note ol > li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.note li ul { border-left: 1px solid var(--indent-guide); margin-left: -1.1em; padding-left: 2.6em; margin-bottom: 0; }
+.tasks { list-style: none; padding-left: .2em !important; }
+.tasks li { display: flex; gap: .6em; align-items: baseline; }
+.cb { width: 1em; height: 1em; border: 1.5px solid var(--text-faint); border-radius: 4px; flex: none; transform: translateY(.15em); display: grid; place-items: center; }
+.done .cb { background: var(--interactive-accent); border-color: var(--interactive-accent); }
+.done .cb::after { content: ""; width: .28em; height: .55em; border: solid var(--background-primary); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.done .t { color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--text-faint); }
+
+/* blockquote */
+.note blockquote { margin: 1.2em 0; padding: .1em 0 .1em 1.1em; border-left: 2px solid var(--blockquote-border); color: var(--text-muted); }
+
+/* callouts */
+.callout { --c: var(--color-blue); margin: 1.2em 0; padding: .8em 1em .85em; border-radius: 8px;
+  background: color-mix(in oklab, var(--c) 8%, var(--background-primary));
+  border: 1px solid color-mix(in oklab, var(--c) 16%, var(--background-primary)); }
+.callout .ct { display: flex; gap: .5em; align-items: center; color: var(--c); font-weight: 620; margin-bottom: .25em; }
+.callout .ct svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.callout p { margin: 0; }
+.callout.tip { --c: var(--color-cyan); }
+.callout.warning { --c: var(--color-orange); }
+.callout.danger { --c: var(--color-red); }
+.callout.success { --c: var(--color-green); }
+.callout.quote { --c: var(--color-purple); }
+
+/* code blocks */
+.codeblock { position: relative; background: var(--code-background); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1em 1.15em; margin: 1.2em 0; overflow: auto; }
+.codeblock pre { margin: 0; font: 400 calc(var(--code-scale, .86) * 1em)/1.65 var(--font-mono); color: var(--code-normal); }
+/* Any non-zero letter-spacing makes Chromium drop ligatures, so code resets it. */
+.note code, .codeblock pre { letter-spacing: 0; }
+.codeblock .lang { position: absolute; top: .6em; right: .9em; font: .72em var(--font-mono); color: var(--text-faint); }
+.k  { color: var(--code-keyword); }
+.f  { color: var(--code-function); }
+.s  { color: var(--code-string); }
+.n  { color: var(--code-value); }
+.ty { color: var(--code-property); }
+.c  { color: var(--code-comment); font-style: italic; }
+.p  { color: var(--code-punctuation); }
+.o  { color: var(--code-operator); }
+
+/* tables */
+.note table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .92em; font-variant-numeric: tabular-nums; }
+.note th { text-align: left; font-weight: 620; color: var(--text-heading); border-bottom: 1px solid var(--border); padding: .45em .8em .45em 0; }
+.note td { border-bottom: 1px solid var(--border-subtle); padding: .45em .8em .45em 0; }
+.note td.num, .note th.num { text-align: right; }
+.note hr { border: 0; border-top: 1px solid var(--border); margin: 2.2em 0; }
+.fn { font-size: .75em; vertical-align: super; line-height: 0; color: var(--text-accent); }
+.footnotes { font-size: .88em; color: var(--text-muted); }
+
+/* scrollbars: thin, tinted, no white gutter */
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+/* ---------- swatch board ---------- */
+.board { margin-top: 36px; display: grid; gap: 28px; }
+.board h3 { margin: 0 0 10px; font: 600 11px var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.sw { border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; background: var(--background-primary); font: 12px/1.35 var(--font-text); }
+.sw .chip-color { height: 54px; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
+.sw .meta { padding: 8px 10px; }
+.sw .name { color: var(--text-normal); font-weight: 600; }
+.sw .val { color: var(--text-faint); font-family: var(--font-mono); font-size: 11px; }
+.sw .ratio { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+.sw .ratio b { color: var(--text-normal); font-weight: 600; }
+.note-small { color: var(--text-faint); font-size: 12.5px; max-width: 80ch; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="controls" id="controls">
+  <div class="row">
+    <button class="chip toggle" id="toggle" title="Show or hide settings (s)"><span class="chev">▾</span> Settings</button>
+    <span class="summary" id="summary"></span>
+    <button class="chip" id="copy" title="Copy current settings to paste back">Copy selection</button>
+  </div>
+  <div class="rows">
+  <div class="row"><span class="label">Palette</span><span id="palettes"></span><span class="blurb" id="blurb"></span></div>
+  <div class="row"><span class="label">Text font</span><span id="fonts"></span></div>
+  <div class="row"><span class="label">Head serif</span><span id="headingsSerif"></span></div>
+  <div class="row"><span class="label">Head sans</span><span id="headingsSans"></span></div>
+  <div class="row"><span class="label">Code font</span><span id="monos"></span></div>
+  <div class="row"><span class="label">Contrast</span><span id="contrasts"></span>
+    <span style="width:18px"></span>
+    <label class="slider">Weight <input id="weight" type="range" min="330" max="460" step="10" value="400"><output id="weightOut">400</output></label>
+    <label class="slider">Size <input id="size" type="range" min="14" max="19" step="0.5" value="16"><output id="sizeOut">16</output></label>
+    <label class="slider" title="Shifts every surface lighter or darker; text stays put">Background <input id="depth" type="range" min="-0.03" max="0.06" step="0.005" value="0"><output id="depthOut" style="width:7ch"></output></label>
+  </div>
+  <div class="row"><span class="label">Scale</span>
+    <label class="slider" title="How much bigger headings get than body text. 1.00 = default; H4 barely moves, H1 moves most.">Headings <input id="hk" type="range" min="0.5" max="1.6" step="0.05" value="1"><output id="hkOut" style="width:4ch"></output></label>
+    <label class="slider" title="Code size relative to body text (inline and blocks)">Code <input id="codeScale" type="range" min="0.74" max="1" step="0.01" value="0.86"><output id="codeOut" style="width:4ch"></output></label>
+  </div>
+  <div class="row"><span class="label">Head marks</span><span id="markerChips"></span><span class="blurb" id="markerBlurb"></span></div>
+  </div>
+</div>
+
+<main>
+  <div class="app">
+    <div class="titlebar">
+      <div class="traffic"><i></i><i></i><i></i></div>
+      <div class="tabs">
+        <div class="tab"><span>Reading list</span><span>×</span></div>
+        <div class="tab active"><span>Designing for the blue hour</span><span>×</span></div>
+        <div class="tab"><span>2025-06-14</span><span>×</span></div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="vault">Notebook</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Projects</div>
+      <div class="nav child active">Designing for the blue hour</div>
+      <div class="nav child">Garden irrigation</div>
+      <div class="nav child">Kitchen shelves</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>Daily</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Reference</div>
+      <div class="nav child">Color science</div>
+      <div class="nav child">Reading list</div>
+      <div class="nav child">Type specimens</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>Archive</div>
+      <div class="nav">Inbox</div>
+    </aside>
+
+    <section class="editor">
+      <article class="note">
+        <div class="inline-title">Designing for the blue hour</div>
+
+        <div class="props">
+          <div class="ptitle">Properties</div>
+          <div class="prop"><span class="k">status</span><span class="v">in progress</span></div>
+          <div class="prop"><span class="k">created</span><span class="v">2025-06-14 21:08</span></div>
+          <div class="prop"><span class="k">tags</span><span class="v"><a class="tag">#design</a> <a class="tag">#color</a></span></div>
+        </div>
+
+        <p>The blue hour is the stretch of twilight when the sun sits just below the horizon and the sky turns a deep, even indigo. Nothing is harsh. Edges soften, and the light that remains is <em>cool, diffuse, and quiet</em>. That is the feeling a reading environment should have: <strong>calm enough to disappear</strong>, so the words are the only thing left.</p>
+
+        <p>This note links to <a>Color science</a>, to a page that <a class="unresolved">doesn't exist yet</a>, and out to the <a class="external">OKLCH explainer</a>. Inline code looks like <code>oklch(0.74 0.11 268)</code>, and a <mark>highlighted passage</mark> should read as a gentle wash rather than a marker stroke.<span class="fn">1</span> Here is a <span class="sel">selected phrase</span> and a caret<span class="caret"></span>.</p>
+
+        <h1>Principles</h1>
+        <p>Color carries meaning. Typography carries hierarchy. When those jobs get mixed up, a page starts to shout.</p>
+
+        <h2>One family of colors</h2>
+        <ul>
+          <li>Every neutral shares a single hue, so surfaces feel related.</li>
+          <li>Accents sit at matched lightness and chroma
+            <ul>
+              <li>so no single color jumps forward</li>
+              <li>and status colors read as siblings</li>
+            </ul>
+          </li>
+          <li>Contrast is <strong>medium</strong>, never stark.</li>
+        </ul>
+
+        <h3>Open questions</h3>
+        <ul class="tasks">
+          <li class="done"><span class="cb"></span><span class="t">Pick a direction for the neutrals</span></li>
+          <li class="done"><span class="cb"></span><span class="t">Decide whether to embed fonts</span></li>
+          <li><span class="cb"></span><span class="t">Choose the text face</span></li>
+          <li><span class="cb"></span><span class="t">Tune syntax colors against real code</span></li>
+        </ul>
+
+        <ol>
+          <li>Set the background.</li>
+          <li>Derive text from the background.</li>
+          <li>Add accents last, and sparingly.</li>
+        </ol>
+
+        <blockquote>Good design is as little design as possible. Less, but better, because it concentrates on the essential aspects.</blockquote>
+
+        <div class="callout"><div class="ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Note</div><p>Callouts take their color from the same accent set, at low opacity.</p></div>
+        <div class="callout tip"><div class="ct"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Tip</div><p>Squint at the page. If one element still pops out, it's probably too loud.</p></div>
+        <div class="callout success"><div class="ct"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Success</div><p>Contrast targets verified for body, muted, and faint text.</p></div>
+        <div class="callout warning"><div class="ct"><svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Warning</div><p>Very saturated accents on a dark surface tend to vibrate.</p></div>
+        <div class="callout danger"><div class="ct"><svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Danger</div><p>Pure white text on pure black is about 21:1. That's what we're avoiding.</p></div>
+
+        <h2>Deriving the palette</h2>
+        <div class="codeblock"><span class="lang">ts</span><pre><span class="c">// Every surface and text color comes from one hue.</span>
+<span class="k">import</span> <span class="p">{</span> oklch <span class="p">}</span> <span class="k">from</span> <span class="s">"./color"</span><span class="p">;</span>
+
+<span class="k">type</span> <span class="ty">Tone</span> <span class="o">=</span> <span class="s">"faint"</span> <span class="o">|</span> <span class="s">"muted"</span> <span class="o">|</span> <span class="s">"normal"</span><span class="p">;</span>
+
+<span class="k">export function</span> <span class="f">textColor</span><span class="p">(</span>tone<span class="p">:</span> <span class="ty">Tone</span><span class="p">,</span> hue <span class="o">=</span> <span class="n">270</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">const</span> lightness <span class="o">=</span> <span class="p">{</span> faint<span class="p">:</span> <span class="n">0.54</span><span class="p">,</span> muted<span class="p">:</span> <span class="n">0.68</span><span class="p">,</span> normal<span class="p">:</span> <span class="n">0.82</span> <span class="p">}[</span>tone<span class="p">];</span>
+  <span class="k">return</span> <span class="f">oklch</span><span class="p">(</span>lightness<span class="p">,</span> <span class="n">0.014</span><span class="p">,</span> hue<span class="p">);</span> <span class="c">// low chroma keeps it calm</span>
+<span class="p">}</span>
+
+<span class="k">const</span> <span class="f">isDark</span> <span class="o">=</span> <span class="p">(</span>l<span class="p">:</span> <span class="ty">number</span><span class="p">)</span> <span class="o">=&gt;</span> l <span class="o">!==</span> <span class="n">0</span> <span class="o">&amp;&amp;</span> l <span class="o">&lt;=</span> <span class="n">0.3</span><span class="p">;</span> <span class="c">// 0O 1lI {[()]} -&gt; != ===</span></pre></div>
+
+        <h3>Contrast targets</h3>
+        <table>
+          <thead><tr><th>Role</th><th>Lightness</th><th class="num">Target</th><th class="num">Strict minimum</th></tr></thead>
+          <tbody>
+            <tr><td>Body text</td><td>0.82</td><td class="num">9–10 : 1</td><td class="num">7.0 : 1</td></tr>
+            <tr><td>Muted text</td><td>0.68</td><td class="num">5–6 : 1</td><td class="num">4.5 : 1</td></tr>
+            <tr><td>Faint text</td><td>0.54</td><td class="num">3–3.5 : 1</td><td class="num">3.0 : 1</td></tr>
+            <tr><td>Borders</td><td>0.31</td><td class="num">1.4 : 1</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+
+        <h1>Working notes</h1>
+        <p>A heading-heavy section for judging how nesting reads. Scan the left margin.</p>
+        <h2>Typography</h2>
+        <p>Body text sits at 16px with a 1.6 line height.</p>
+        <h3>Headings</h3>
+        <p>Size and weight carry the hierarchy.</p>
+        <h4>Serif or sans</h4>
+        <p>Fourth-level headings stay close to body size and lean on weight alone.</p>
+        <h4>Weights</h4>
+        <p>A sibling of the heading above.</p>
+        <h5>Single-weight faces</h5>
+        <p>Used sparingly, for section labels. <del>Struck-through text</del> fades rather than disappearing.</p>
+        <h6>Faux bold</h6>
+        <p>The deepest level. Synthetic bold is turned off.</p>
+        <h3>Code</h3>
+        <p>Back up two levels: a sibling of Headings.</p>
+        <h4>Ligatures</h4>
+        <p>Any non-zero letter-spacing turns them off.</p>
+        <h2>Color</h2>
+        <p>Back to the second level.</p>
+        <h3>Accents</h3>
+        <p>Matched lightness, varied hue.</p>
+        <h3>Neutrals</h3>
+        <p>Adjacent siblings, one line apart.</p>
+
+        <hr>
+        <div class="footnotes">1. Highlights use the secondary violet at low opacity, so they never compete with links.</div>
+      </article>
+    </section>
+
+    <div class="statusbar"><span>Backlinks: 3</span><span>412 words</span><span>2,318 characters</span></div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <p class="note-small" style="margin-top:20px">Contrast ratios are WCAG 2 relative-luminance ratios against the editor background, computed in this page from the OKLCH values (sRGB, gamut-clipped). Keys: <b>1–4</b> palette, <b>[ ]</b> cycle text font, <b>c</b> cycle contrast, <b>m</b> cycle heading marks, <b>s</b> show/hide settings.</p>
+</main>
+
+<script>
+/* ---------------- color math: OKLCH -> sRGB ---------------- */
+function oklchToLinear(L, C, h) {
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+  return [
+     4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+  ];
+}
+const inGamut = rgb => rgb.every(v => v >= -1e-4 && v <= 1 + 1e-4);
+// Reduce chroma until in gamut (keeps lightness and hue stable).
+function toLinearClipped(L, C, h) {
+  let rgb = oklchToLinear(L, C, h);
+  while (!inGamut(rgb) && C > 0) { C -= 0.002; rgb = oklchToLinear(L, Math.max(C, 0), h); }
+  return rgb.map(v => Math.min(1, Math.max(0, v)));
+}
+const gamma = v => v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
+const hex = rgb => "#" + rgb.map(v => Math.round(gamma(v) * 255).toString(16).padStart(2, "0")).join("");
+const lum = rgb => 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const color = (L, C, h) => { const lin = toLinearClipped(L, C, h); return { L, C, h, lin, hex: hex(lin) }; };
+
+/* ---------------- palettes (all cool) ---------------- */
+const PALETTES = [
+  { id: "dusk", name: "Dusk", blurb: "Balanced blue-violet. Periwinkle links, lavender highlights.",
+    nh: 272, nc: 0.020, bg: 0.215, accent: [0.74, 0.105, 268], secondary: [0.73, 0.11, 305] },
+  { id: "tidewater", name: "Tidewater", blurb: "Bluer slate. Cornflower links, soft violet secondary, more ocean than sky.",
+    nh: 252, nc: 0.022, bg: 0.215, accent: [0.75, 0.10, 248], secondary: [0.73, 0.10, 292] },
+  { id: "ink", name: "Ink", blurb: "Deeper indigo base, violet-led accents with sky-blue support.",
+    nh: 282, nc: 0.028, bg: 0.200, accent: [0.74, 0.115, 290], secondary: [0.76, 0.09, 232] },
+  { id: "steel", name: "Steel", blurb: "Barely-tinted cool grey. Accents carry all of the color.",
+    nh: 260, nc: 0.010, bg: 0.220, accent: [0.75, 0.10, 262], secondary: [0.73, 0.10, 300] },
+];
+
+const CONTRASTS = {
+  soft:   { normal: 0.78, muted: 0.645, faint: 0.52 },
+  medium: { normal: 0.82, muted: 0.675, faint: 0.545 },
+  crisp:  { normal: 0.87, muted: 0.715, faint: 0.575 },
+};
+
+// Extended accents: matched lightness + chroma, only hue varies.
+const EXTENDED = [
+  ["red", 18], ["orange", 55], ["yellow", 88], ["green", 150],
+  ["cyan", 205], ["blue", 250], ["purple", 300], ["pink", 345],
+];
+const EXT_L = 0.755, EXT_C = 0.095;
+
+const FONTS = [
+  { name: "Atkinson Hyperlegible Next", note: "your current favorite" },
+  { name: "IBM Plex Sans" }, { name: "Source Sans 3" }, { name: "Red Hat Text" },
+  { name: "Figtree" }, { name: "Instrument Sans" }, { name: "Geist" },
+];
+// hw = heading weight, hs = heading size multiplier (compensates for small x-heights).
+const SERIF_HEADINGS = [
+  { name: "Same as text", id: "same" },
+  { name: "Fraunces", note: "soft, warm", hw: 600 },
+  { name: "Newsreader", note: "quiet, bookish", hw: 560 },
+  { name: "Source Serif 4", note: "pairs w/ Source Sans", hw: 600 },
+  { name: "IBM Plex Serif", note: "pairs w/ Plex Sans", hw: 600 },
+  { name: "Literata", note: "sturdy", hw: 580 },
+  { name: "Instrument Serif", note: "elegant, one weight", hw: 400, hs: 1.14 },
+  { name: "EB Garamond", note: "classical", hw: 560, hs: 1.08 },
+  { name: "Crimson Pro", note: "literary", hw: 580, hs: 1.07 },
+  { name: "Young Serif", note: "chunky, one weight", hw: 400 },
+];
+const SANS_HEADINGS = FONTS.map(f => ({ name: f.name }));
+const HEADING_FONTS = [...SERIF_HEADINGS, ...SANS_HEADINGS];
+const MONOS = ["OpenMono Kinky", "JetBrains Mono", "IBM Plex Mono", "Atkinson Hyperlegible Mono", "Geist Mono", "Red Hat Mono"];
+
+const MARKERS = [
+  { id: "none", name: "None", blurb: "Size and weight only." },
+  { id: "ramp", name: "Ramp", blurb: "One accent bar per heading, fading with depth." },
+  { id: "steps", name: "Steps", blurb: "Bar steps toward the text as depth increases; siblings line up vertically. Also fades." },
+  { id: "pips", name: "Pips", blurb: "Dot count = heading level." },
+  { id: "labels", name: "Labels", blurb: "Quiet H1–H6 tags in the margin." },
+];
+const state = { palette: "dusk", font: "IBM Plex Sans", heading: "same", mono: "JetBrains Mono", contrast: "medium", weight: 400, size: 16, depth: 0, hk: 1, codeScale: 0.86, markers: "steps", collapsed: false };
+try { Object.assign(state, JSON.parse(localStorage.getItem("bluehour-preview") || "{}")); } catch {}
+
+/* ---------------- build tokens ---------------- */
+function build(p, ctr, depth = 0) {
+  p = { ...p, bg: p.bg + depth };
+  const n = (L, cScale = 1) => color(L, p.nc * cScale, p.nh);
+  const t = CONTRASTS[ctr];
+  const tok = {
+    "page-bg":                n(p.bg - 0.045),
+    "background-secondary":   n(p.bg - 0.025),
+    "background-primary":     n(p.bg),
+    "code-background":        n(p.bg - 0.018),
+    "background-modifier-hover": n(p.bg + 0.045),
+    "background-modifier-hover-soft": n(p.bg + 0.025),
+    "border-subtle":          n(p.bg + 0.055),
+    "border":                 n(p.bg + 0.095),
+    "indent-guide":           n(p.bg + 0.075),
+    "text-faint":             n(t.faint, 0.9),
+    "text-muted":             n(t.muted, 0.8),
+    "text-normal":            n(t.normal, 0.6),
+    "text-heading":           n(Math.min(t.normal + 0.05, 0.93), 0.6),
+    "accent":                 color(...p.accent),
+    "secondary":              color(...p.secondary),
+  };
+  for (const [name, h] of EXTENDED) tok["color-" + name] = color(EXT_L, EXT_C, h);
+  return tok;
+}
+
+function apply() {
+  const p = PALETTES.find(x => x.id === state.palette);
+  const tok = build(p, state.contrast, state.depth);
+  const r = document.documentElement.style;
+  for (const [k, v] of Object.entries(tok)) r.setProperty("--" + k, v.hex);
+  const A = tok.accent.hex, S = tok.secondary.hex, bg = tok["background-primary"].hex;
+  const mix = (c, pct) => `color-mix(in oklab, ${c} ${pct}%, transparent)`;
+  const map = {
+    "text-accent": A, "interactive-accent": A, "caret": A,
+    "accent-underline": mix(A, 40), "accent-bg": mix(A, 16), "accent-border": mix(A, 45),
+    "text-selection": mix(A, 26), "text-highlight-bg": mix(S, 24),
+    "tag-color": S, "tag-bg": mix(S, 13),
+    "list-marker": tok["text-faint"].hex, "blockquote-border": mix(S, 55),
+    "code-normal": tok["text-normal"].hex, "code-comment": tok["text-faint"].hex,
+    "code-punctuation": tok["text-muted"].hex, "code-operator": tok["text-muted"].hex,
+    "code-keyword": S, "code-function": A, "code-string": tok["color-green"].hex,
+    "code-value": tok["color-orange"].hex, "code-property": tok["color-cyan"].hex,
+  };
+  for (const [k, v] of Object.entries(map)) r.setProperty("--" + k, v);
+  r.setProperty("--font-text", `"${state.font}", sans-serif`);
+  r.setProperty("--font-mono", `"${state.mono}", monospace`);
+  r.setProperty("--font-heading", state.heading === "same" ? "var(--font-text)" : `"${state.heading}", sans-serif`);
+  const hf = HEADING_FONTS.find(f => (f.id || f.name) === state.heading) || {};
+  hf.hw ? r.setProperty("--hw", hf.hw) : r.removeProperty("--hw");
+  hf.hs ? r.setProperty("--hs", hf.hs) : r.removeProperty("--hs");
+  r.setProperty("--font-weight", state.weight);
+  r.setProperty("--font-size", state.size + "px");
+  r.setProperty("--hk", state.hk);
+  r.setProperty("--code-scale", state.codeScale);
+  document.querySelector(".note").dataset.markers = state.markers;
+  $("markerBlurb").textContent = MARKERS.find(m => m.id === state.markers).blurb;
+  $("controls").classList.toggle("collapsed", state.collapsed);
+  $("summary").textContent = [p.name, state.font, state.heading === "same" ? null : state.heading + " headings", state.mono, state.contrast, "marks: " + state.markers].filter(Boolean).join("  ·  ");
+  $("hk").value = state.hk; $("hkOut").value = state.hk.toFixed(2);
+  $("codeScale").value = state.codeScale; $("codeOut").value = state.codeScale.toFixed(2);
+  $("blurb").textContent = p.blurb;
+  $("weightOut").value = state.weight;
+  $("sizeOut").value = state.size;
+  $("weight").value = state.weight;
+  $("size").value = state.size;
+  $("depth").value = state.depth;
+  $("depthOut").value = tok["background-primary"].hex;
+  renderChips(); renderBoard(tok);
+  localStorage.setItem("bluehour-preview", JSON.stringify(state));
+}
+
+// Tiny element builder: h("div", { className: "x", style: "..." }, child, "text", ...)
+function h(tag, props = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el[k] = v;
+    else if (k in el) el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  el.append(...children.filter(c => c != null && c !== ""));
+  return el;
+}
+const $ = id => document.querySelector("#" + id);
+
+function chipGroup(id, items, key, label = x => [x], kbd = () => null) {
+  $(id).replaceChildren(...items.map((it, i) => {
+    const v = typeof it === "string" ? it : (it.id || it.name);
+    const isFont = key === "font" || key === "mono" || (key === "heading" && v !== "same");
+    return h("button", {
+      className: "chip", "aria-pressed": String(state[key] === v),
+      style: isFont ? `font-family:"${v}"` : "",
+      onclick: () => { state[key] = v; apply(); },
+    }, ...label(it), kbd(i));
+  }));
+}
+function renderChips() {
+  chipGroup("palettes", PALETTES, "palette", p => [p.name], i => h("kbd", {}, String(i + 1)));
+  chipGroup("fonts", FONTS, "font", f => [f.name, f.note ? h("span", { style: "opacity:.6" }, ` · ${f.note}`) : null]);
+  const withNote = f => [f.name, f.note ? h("span", { style: "opacity:.6" }, ` · ${f.note}`) : null];
+  chipGroup("headingsSerif", SERIF_HEADINGS, "heading", withNote);
+  chipGroup("headingsSans", SANS_HEADINGS, "heading", withNote);
+  chipGroup("monos", MONOS, "mono");
+  chipGroup("markerChips", MARKERS, "markers", m => [m.name]);
+  chipGroup("contrasts", Object.keys(CONTRASTS), "contrast");
+}
+
+function renderBoard(tok) {
+  const bg = tok["background-primary"];
+  const sw = (name, c, opts = {}) => {
+    const r = contrast(c.lin, bg.lin);
+    return h("div", { className: "sw" },
+      h("div", { className: "chip-color", style: `background:${opts.surface ? c.hex : bg.hex};color:${c.hex}` }, opts.surface ? "" : "Aa"),
+      h("div", { className: "meta" },
+        h("div", { className: "name" }, name),
+        h("div", { className: "val" }, `${c.hex} · L${c.L.toFixed(3)}`),
+        h("div", { className: "ratio" }, opts.surface ? "vs editor " : "contrast ", h("b", {}, `${r.toFixed(2)}:1`))));
+  };
+  const group = (title, nodes) => h("section", {}, h("h3", {}, title), h("div", { className: "swatches" }, ...nodes));
+  $("board").replaceChildren(
+    group("Surfaces", ["background-secondary", "background-primary", "code-background", "background-modifier-hover", "border-subtle", "border"].map(k => sw(k, tok[k], { surface: true }))),
+    group("Text", ["text-faint", "text-muted", "text-normal", "text-heading"].map(k => sw(k, tok[k]))),
+    group("Accents", [sw("accent", tok.accent), sw("secondary", tok.secondary)]),
+    group("Extended accents · same lightness & chroma, hue varies", EXTENDED.map(([n]) => sw(n, tok["color-" + n]))));
+}
+
+$("weight").oninput = e => { state.weight = +e.target.value; apply(); };
+$("size").oninput = e => { state.size = +e.target.value; apply(); };
+$("depth").oninput = e => { state.depth = +e.target.value; apply(); };
+$("hk").oninput = e => { state.hk = +e.target.value; apply(); };
+$("codeScale").oninput = e => { state.codeScale = +e.target.value; apply(); };
+$("toggle").onclick = () => { state.collapsed = !state.collapsed; apply(); };
+const copy = $("copy");
+copy.onclick = () => {
+  const s = `palette=${state.palette} font="${state.font}" heading="${state.heading}" mono="${state.mono}" contrast=${state.contrast} weight=${state.weight} size=${state.size} depth=${state.depth} headingScale=${state.hk} codeScale=${state.codeScale} markers=${state.markers}`;
+  navigator.clipboard.writeText(s).then(() => { copy.textContent = "Copied ✓"; setTimeout(() => copy.textContent = "Copy selection", 1400); });
+};
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  const i = +e.key - 1;
+  if (PALETTES[i]) { state.palette = PALETTES[i].id; apply(); }
+  const names = FONTS.map(f => f.name), cur = names.indexOf(state.font);
+  if (e.key === "]") { state.font = names[(cur + 1) % names.length]; apply(); }
+  if (e.key === "[") { state.font = names[(cur - 1 + names.length) % names.length]; apply(); }
+  if (e.key === "s") { state.collapsed = !state.collapsed; apply(); }
+  if (e.key === "m") { const i = MARKERS.findIndex(m => m.id === state.markers); state.markers = MARKERS[(i + 1) % MARKERS.length].id; apply(); }
+  if (e.key === "c") { const ks = Object.keys(CONTRASTS); state.contrast = ks[(ks.indexOf(state.contrast) + 1) % ks.length]; apply(); }
+});
+apply();
+</script>
+</body>
+</html>

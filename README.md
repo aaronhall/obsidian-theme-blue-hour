@@ -1,0 +1,61 @@
+# Blue Hour
+
+A calm, medium-contrast dark theme for [Obsidian](https://obsidian.md), in blues and violets.
+
+The blue hour is the stretch of twilight when the sky turns a deep, even indigo. The theme aims for the same feeling: calm enough to disappear, so the words are what's left.
+
+## Features
+
+- **Medium contrast.** Blue-violet tinted neutrals with periwinkle and lavender accents. Body text is about 9.7:1 against the page.
+- **Matched colors.** Callouts and syntax highlighting share one lightness and saturation, so no color shouts over the others.
+- **Typography included.** IBM Plex Sans for text, IBM Plex Serif for headings and OpenMono Kinky for code, all embedded. Nothing is loaded from the network.
+- **Heading markers.** An accent bar beside each heading fades with depth.
+
+Blue Hour is designed for **dark mode only** and requires Obsidian 1.10.0 or later.
+
+## Install
+
+Blue Hour isn't in Obsidian's community theme browser yet, so install it by hand:
+
+1. Download `manifest.json` and `theme.css` from the [latest release](https://github.com/aaronhall/obsidian-theme-blue-hour/releases/latest).
+2. Put both files in `<your vault>/.obsidian/themes/Blue Hour/`.
+3. In Obsidian, choose **Blue Hour** under Settings → Appearance → Themes, with the base color scheme set to dark.
+
+## Recommended settings
+
+- **Font size:** 18px (Settings → Appearance → Font size). The theme doesn't force it.
+- **Accent color:** the theme sets its own, so Obsidian's accent color picker has no effect.
+
+For a wider text column, add this as a [CSS snippet](https://help.obsidian.md/snippets) (it applies when "Readable line length" is on):
+
+```css
+body {
+  --file-line-width: calc(var(--font-text-size) * 38 + 200px);
+}
+```
+
+## Development
+
+`theme.css` is generated, so don't edit it by hand. Change `blue-hour.config.json` (palette, contrast, fonts, scales, markers) or `src/theme.css`, then build with Node 22 or later (no dependencies):
+
+```bash
+node scripts/build.mjs           # build once
+node scripts/build.mjs --watch   # rebuild on changes
+```
+
+The build writes `theme.css` and a copy into `test-vault/`, a local vault that isn't tracked in git. To explore design options, open `samples/palette-preview.html` in a browser.
+
+- [DESIGN.md](DESIGN.md): the design system and the reasoning behind it
+- [AGENTS.md](AGENTS.md): how the project is wired, and known pitfalls
+
+## License and attributions
+
+The theme is released under the [MIT License](LICENSE).
+
+The embedded fonts are **not** covered by the MIT License. Each is licensed under the SIL Open Font License 1.1 and has been trimmed to a Latin subset.
+
+| Font | Copyright | License |
+|---|---|---|
+| [IBM Plex Sans](https://github.com/IBM/plex) | © 2017 IBM Corp., Reserved Font Name "Plex" | [OFL 1.1](fonts/ibm-plex-sans/OFL.txt) |
+| [IBM Plex Serif](https://github.com/IBM/plex) | © 2017 IBM Corp., Reserved Font Name "Plex" | [OFL 1.1](fonts/ibm-plex-serif/OFL.txt) |
+| [OpenMono Kinky](https://github.com/anomalyco/openmono) | © 2015–2026 Renzhi Li, © 2025 Ahmed Hatem, © 2026 Anomaly | [OFL 1.1](fonts/openmono-kinky/OFL.txt) |

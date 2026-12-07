@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Blue Hour: hand-written rules
+   Everything here reads tokens generated from blue-hour.config.json.
+   Prefer Obsidian's own CSS variables (set in the generated block above);
+   only reach for selectors when no variable exists.
+   ========================================================================== */
+
+/* Light text on a dark ground looks heavier than it is; grayscale
+   antialiasing on macOS keeps the configured weight honest. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Headings: never fake a bold ----------
+   Heading fonts may be static (only the embedded weights exist). If a weight
+   is missing, fall back to the nearest real one instead of a smeared
+   synthetic bold. */
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  font-synthesis-weight: none;
+}
+
+/* ---------- Headings: H5/H6 are label-style ---------- */
+.markdown-rendered :is(h5, h6),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-5, .HyperMD-header-6) {
+  text-transform: uppercase;
+}
+
+/* ---------- Heading depth markers ----------
+   One accent bar per heading. Depth is encoded in lightness (fading with
+   level) and, for the "steps" style, horizontal position. Hue never changes:
+   hue has no natural order, so it can't communicate depth.
+
+   The bar sits where Obsidian draws the heading fold arrow. On hover (and
+   when a section is folded) the bar fades out and the arrow takes its place,
+   so the marker effectively becomes the fold control. */
+.markdown-rendered h1, .markdown-source-view.mod-cm6 .HyperMD-header-1 { --bh-lv: 1; --bh-lo: 1; }
+.markdown-rendered h2, .markdown-source-view.mod-cm6 .HyperMD-header-2 { --bh-lv: 2; --bh-lo: .8; }
+.markdown-rendered h3, .markdown-source-view.mod-cm6 .HyperMD-header-3 { --bh-lv: 3; --bh-lo: .64; }
+.markdown-rendered h4, .markdown-source-view.mod-cm6 .HyperMD-header-4 { --bh-lv: 4; --bh-lo: .5; }
+.markdown-rendered h5, .markdown-source-view.mod-cm6 .HyperMD-header-5 { --bh-lv: 5; --bh-lo: .4; }
+.markdown-rendered h6, .markdown-source-view.mod-cm6 .HyperMD-header-6 { --bh-lv: 6; --bh-lo: .32; }
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  position: relative;
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)::before {
+  content: "";
+  display: var(--bh-marker-display, block);
+  position: absolute;
+  inset-inline-start: calc(-1 * (var(--bh-marker-offset) + (6 - var(--bh-lv)) * var(--bh-marker-step)));
+  top: calc(var(--bh-marker-pad, 0px) + .25em);
+  height: calc(1lh - .5em); /* first line of the heading only */
+  width: 3px;
+  border-radius: 2px;
+  background: var(--bh-marker);
+  opacity: var(--bh-lo);
+  pointer-events: none;
+  transition: opacity var(--anim-duration-fast, .14s) ease-in-out;
+}
+
+/* Live Preview puts heading spacing *inside* the line as padding-top, so the
+   marker has to start below it. These mirror Obsidian's own rules (app.css,
+   v1.15): every heading line gets --p-spacing, except a heading separated
+   from a previous heading by a single blank line. */
+.cm-s-obsidian .cm-line.HyperMD-header {
+  --bh-marker-pad: var(--p-spacing);
+}
+.cm-s-obsidian .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .cm-line.HyperMD-header {
+  --bh-marker-pad: 0px;
+}
+
+/* Swap marker for fold arrow. */
+@media (hover: hover) {
+  .markdown-preview-view.allow-fold-headings :is(h1, h2, h3, h4, h5, h6):hover::before,
+  .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):hover::before {
+    opacity: 0;
+  }
+}
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6):has(.is-collapsed)::before,
+.markdown-source-view.mod-cm6 .cm-line:has(.cm-fold-indicator.is-collapsed)::before {
+  opacity: 0;
+}
+
+/* ---------- Links: quiet underline that firms up on hover ---------- */
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+  text-decoration-color: var(--bh-link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .markdown-rendered a:is(.internal-link, .external-link):hover,
+  .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:hover {
+    text-decoration-color: currentColor;
+  }
+}
+/* Re-assert unresolved styling over the rule above. */
+body .markdown-rendered a.internal-link.is-unresolved,
+body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
+  text-decoration-style: var(--link-unresolved-decoration-style);
+  text-decoration-color: var(--link-unresolved-decoration-color);
+}
+
+/* ---------- Callouts: a lighter wash than Obsidian's fixed 10% ---------- */
+.theme-dark .callout {
+  background-color: color-mix(in oklch, var(--callout-color) 7%, transparent);
+}
+
+/* ---------- Tables: numbers line up ---------- */
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget {
+  font-variant-numeric: tabular-nums;
+}

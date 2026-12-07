@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/anomalyco/openmono/releases/tag/v1.001 (OpenMonoKinky-1.001.zip), subset with pyftsubset to Latin-1, general punctuation, arrows, box drawing, geometric shapes; all layout features kept",
+  "faces": [
+    { "family": "OpenMono Kinky", "style": "normal", "weight": "400", "file": "OpenMonoKinky-Regular.woff2" },
+    { "family": "OpenMono Kinky", "style": "italic", "weight": "400", "file": "OpenMonoKinky-Italic.woff2" },
+    { "family": "OpenMono Kinky", "style": "normal", "weight": "500", "file": "OpenMonoKinky-Medium.woff2" },
+    { "family": "OpenMono Kinky", "style": "normal", "weight": "700", "file": "OpenMonoKinky-Bold.woff2" }
+  ]
+}

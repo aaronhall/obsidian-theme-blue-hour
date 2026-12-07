@@ -1,0 +1,9 @@
+# Local Obsidian vault for visual testing; the build writes a theme copy into it
+test-vault/
+
+# Scratch and local tool state
+.smoke/
+.pi-lens/
+.claude/settings.local.json
+
+.DS_Store

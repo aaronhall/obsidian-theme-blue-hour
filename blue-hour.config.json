@@ -1,0 +1,18 @@
+{
+  "palette": "dusk",
+  "contrast": "medium",
+  "depth": 0.015,
+  "fonts": {
+    "text": "IBM Plex Sans",
+    "heading": "IBM Plex Serif",
+    "mono": "OpenMono Kinky"
+  },
+  "weight": 400,
+  "headingWeight": 600,
+  "headingScale": 0.5,
+  "headingSizeAdjust": 1,
+  "codeScale": 0.86,
+  "lineWidth": 38,
+  "markers": "ramp",
+  "recommendedFontSize": 18
+}
