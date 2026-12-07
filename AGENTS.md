@@ -4,7 +4,7 @@ Read this before changing anything. `DESIGN.md` explains *what* the theme looks 
 
 ## What this is
 
-A dark-only Obsidian theme: medium contrast, blue-violet tinted neutrals, periwinkle/lavender accents, IBM Plex Sans body, IBM Plex Serif headings, OpenMono Kinky code. Every color is derived from OKLCH definitions at build time; the fonts are embedded as base64 woff2.
+A dark-only Obsidian theme: medium contrast, blue-violet tinted neutrals, periwinkle/lavender accents, Instrument Sans body, Figtree headings, OpenMono Kinky code. Every color is derived from OKLCH definitions at build time; the fonts are embedded as base64 woff2.
 
 Changes are reviewed visually in Obsidian, usually through screenshots from the person you are working with. Treat screenshots as the source of truth for "does it look right".
 
@@ -67,12 +67,12 @@ Map it into `blue-hour.config.json`:
 | `heading` | `fonts.heading` | `"same"` → omit `fonts.heading` |
 | `mono` | `fonts.mono` | |
 | `size` | `recommendedFontSize` + `test-vault/.obsidian/appearance.json` `baseFontSize` | Obsidian's own setting. The theme never forces font size. |
-| (implicit) | `headingWeight`, `headingSizeAdjust` | take `hw` / `hs` for that font from `SERIF_HEADINGS` in the preview HTML (Plex Serif: 600 / 1). Single-weight fonts need `headingWeight: 400`. |
+| (implicit) | `headingWeight`, `headingSizeAdjust` | take `hw` / `hs` for that font from `SERIF_HEADINGS` in the preview HTML. Single-weight fonts need `headingWeight: 400`. Sans fonts have no `hw`: omit `headingWeight` to get per-level weights. |
 
 **New font.**
 - Google: `node scripts/fetch-google-font.mjs "Family Name" "ital,wght@0,400..700;1,400..700"`. Use the axis ranges the family actually supports, or Google returns 400. Then add its OFL: `curl -sL -o fonts/<slug>/OFL.txt https://raw.githubusercontent.com/google/fonts/main/ofl/<slugwithouthyphens>/OFL.txt`.
 - Non-Google: subset with `pipx run --spec "fonttools[woff,unicode]" pyftsubset …` (see `fonts/openmono-kinky/faces.json` for the exact unicode ranges used), put the woff2 files in `fonts/<slug>/`, and hand-write `faces.json`.
-- Embed only the weights and styles actually used. Size matters, since everything is base64 in one file (currently ~535 KB).
+- Embed only the weights and styles actually used. Size matters, since everything is base64 in one file (currently ~476 KB).
 
 **New palette or contrast level.** Edit `PALETTES` / `CONTRASTS` in `scripts/tokens.mjs` **and** the copies in `samples/palette-preview.html`, which are deliberately duplicated so the preview stays a standalone file. Then update the token tables in `DESIGN.md`. Regenerate the values with:
 
@@ -91,7 +91,7 @@ node -e 'import("./scripts/tokens.mjs").then(t=>{const c=t.palette(JSON.parse(re
 5. **Obsidian hard-codes the callout background at 10%** (no variable). We override `.theme-dark .callout` background to 7%.
 6. **Obsidian's accent picker has no effect.** We set `--color-accent*` directly from OKLCH and also set `--accent-h/s/l` to the same color so anything Obsidian derives from HSL still matches.
 7. **`"??"` at the start of computed font stacks** comes from Obsidian's `--font-*-override` placeholder. It's harmless, and Obsidian's JS fills it in.
-8. **Static heading fonts** have only the weights we embedded (Plex Serif: 600). Headings set `font-synthesis-weight: none`, so a missing weight falls back to the nearest real one rather than a smeared fake bold. Check `faces.json` when changing `headingWeight`.
+8. **Static heading fonts** have only the weights we embedded (check the range for variable fonts). Headings set `font-synthesis-weight: none`, so a missing weight falls back to the nearest real one rather than a smeared fake bold. Check `faces.json` when changing `headingWeight`.
 9. **`playwright` can't open `file://` URLs.** Serve with `python3 -m http.server` in the background.
 10. **Linter and scanner flags in generated or embedded content can be false positives.** Examples: "secrets" matching `BA` inside base64 or unicode ranges, and complexity warnings on the RGB→HSL formula.
 

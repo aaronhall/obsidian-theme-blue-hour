@@ -8,7 +8,7 @@ The blue hour is the stretch of twilight when the sky turns a deep, even indigo.
 
 - **Medium contrast.** Blue-violet tinted neutrals with periwinkle and lavender accents. Body text is about 9.7:1 against the page.
 - **Matched colors.** Callouts and syntax highlighting share one lightness and saturation, so no color shouts over the others.
-- **Typography included.** IBM Plex Sans for text, IBM Plex Serif for headings and OpenMono Kinky for code, all embedded. Nothing is loaded from the network.
+- **Typography included.** Instrument Sans for text, Figtree for headings and OpenMono Kinky for code, all embedded. Nothing is loaded from the network.
 - **Heading markers.** An accent bar beside each heading fades with depth.
 
 Blue Hour is designed for **dark mode only** and requires Obsidian 1.10.0 or later.
@@ -23,7 +23,7 @@ Blue Hour isn't in Obsidian's community theme browser yet, so install it by hand
 
 ## Recommended settings
 
-- **Font size:** 18px (Settings → Appearance → Font size). The theme doesn't force it.
+- **Font size:** 17px (Settings → Appearance → Font size). The theme doesn't force it.
 - **Accent color:** the theme sets its own, so Obsidian's accent color picker has no effect.
 
 For a wider text column, add this as a [CSS snippet](https://help.obsidian.md/snippets) (it applies when "Readable line length" is on):
@@ -56,6 +56,6 @@ The embedded fonts are **not** covered by the MIT License. Each is licensed unde
 
 | Font | Copyright | License |
 |---|---|---|
-| [IBM Plex Sans](https://github.com/IBM/plex) | © 2017 IBM Corp., Reserved Font Name "Plex" | [OFL 1.1](fonts/ibm-plex-sans/OFL.txt) |
-| [IBM Plex Serif](https://github.com/IBM/plex) | © 2017 IBM Corp., Reserved Font Name "Plex" | [OFL 1.1](fonts/ibm-plex-serif/OFL.txt) |
+| [Instrument Sans](https://github.com/Instrument/instrument-sans) | © 2022 The Instrument Sans Project Authors | [OFL 1.1](fonts/instrument-sans/OFL.txt) |
+| [Figtree](https://github.com/erikdkennedy/figtree) | © 2022 The Figtree Project Authors | [OFL 1.1](fonts/figtree/OFL.txt) |
 | [OpenMono Kinky](https://github.com/anomalyco/openmono) | © 2015–2026 Renzhi Li, © 2025 Ahmed Hatem, © 2026 Anomaly | [OFL 1.1](fonts/openmono-kinky/OFL.txt) |

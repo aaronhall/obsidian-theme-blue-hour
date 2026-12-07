@@ -128,11 +128,13 @@ export function typographyVars(cfg) {
   const hs = cfg.headingSizeAdjust ?? 1;
   const size = (base) => `${num((1 + (base - 1) * k) * hs)}em`;
   const stack = (name, fallback) => `"${name}", ${fallback}`;
+  // Without headingWeight, weights step down by level (the preview's sans heading defaults).
+  const weight = (level) => cfg.headingWeight ?? [680, 660, 640, 620, 620, 650, 600][level];
   return {
     "--font-text-theme": stack(f.text, "ui-sans-serif, system-ui, sans-serif"),
     "--font-interface-theme": stack(f.interface ?? f.text, "ui-sans-serif, system-ui, sans-serif"),
     "--font-monospace-theme": stack(f.mono, "ui-monospace, SFMono-Regular, Menlo, monospace"),
-    "--bh-font-heading": f.heading ? stack(f.heading, "ui-serif, Georgia, serif") : "var(--font-text)",
+    "--bh-font-heading": f.heading ? stack(f.heading, "ui-sans-serif, system-ui, sans-serif") : "var(--font-text)",
     "--font-weight": cfg.weight,
     "--bold-modifier": cfg.boldModifier ?? 240,
     "--line-height-normal": cfg.lineHeight ?? 1.6,
@@ -145,7 +147,7 @@ export function typographyVars(cfg) {
 
     "--inline-title-font": "var(--bh-font-heading)",
     "--inline-title-size": size(2.1),
-    "--inline-title-weight": cfg.headingWeight,
+    "--inline-title-weight": weight(0),
     "--inline-title-line-height": 1.2,
     "--inline-title-color": "var(--bh-heading)",
     ...Object.fromEntries([
@@ -153,15 +155,15 @@ export function typographyVars(cfg) {
     ].flatMap(([lv, base, lh, ls]) => [
       [`--h${lv}-font`, "var(--bh-font-heading)"],
       [`--h${lv}-size`, size(base)],
-      [`--h${lv}-weight`, cfg.headingWeight],
+      [`--h${lv}-weight`, weight(lv)],
       [`--h${lv}-line-height`, lh],
       [`--h${lv}-letter-spacing`, ls],
       [`--h${lv}-color`, "var(--bh-heading)"],
     ])),
     // H5/H6 are label-style: small caps-height, tracked out, quieter color.
-    "--h5-font": "var(--bh-font-heading)", "--h5-size": "0.9em", "--h5-weight": cfg.headingWeight,
+    "--h5-font": "var(--bh-font-heading)", "--h5-size": "0.9em", "--h5-weight": weight(5),
     "--h5-letter-spacing": ".06em", "--h5-color": "var(--text-muted)", "--h5-line-height": 1.4,
-    "--h6-font": "var(--bh-font-heading)", "--h6-size": "0.85em", "--h6-weight": cfg.headingWeight,
+    "--h6-font": "var(--bh-font-heading)", "--h6-size": "0.85em", "--h6-weight": weight(6),
     "--h6-letter-spacing": ".06em", "--h6-color": "var(--text-faint)", "--h6-line-height": 1.4,
 
     ...markerVars(cfg.markers),

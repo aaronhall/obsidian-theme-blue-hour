@@ -3,16 +3,15 @@
   "contrast": "medium",
   "depth": 0.015,
   "fonts": {
-    "text": "IBM Plex Sans",
-    "heading": "IBM Plex Serif",
+    "text": "Instrument Sans",
+    "heading": "Figtree",
     "mono": "OpenMono Kinky"
   },
-  "weight": 400,
-  "headingWeight": 600,
+  "weight": 430,
   "headingScale": 0.5,
   "headingSizeAdjust": 1,
   "codeScale": 0.86,
   "lineWidth": 38,
   "markers": "ramp",
-  "recommendedFontSize": 18
+  "recommendedFontSize": 17
 }

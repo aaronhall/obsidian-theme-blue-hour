@@ -74,24 +74,25 @@ These replace Obsidian's `--color-*` (and `--color-*-rgb`), so callouts, the gra
 
 | Role | Face | Notes |
 |---|---|---|
-| Body + interface | **IBM Plex Sans** (variable 100–700) | weight 400; bold = 640 (`--bold-modifier: 240`) |
-| Headings + inline title | **IBM Plex Serif** 600 | serif headings against sans body: hierarchy from contrast of form, not just size |
+| Body + interface | **Instrument Sans** (variable 400–700) | weight 430; bold = 670 (`--bold-modifier: 240`) |
+| Headings + inline title | **Figtree** (variable 400–700) | a rounder sans than the body; weight steps down by level |
 | Code | **OpenMono Kinky** 400/500/700 + italic | code ligatures on (`=>`, `!==`, `<=`) |
 
 All three are embedded in `theme.css` (SIL Open Font License), trimmed to Latin characters.
 
-- **Size.** 18px recommended (set in Settings → Appearance → Font size; the theme doesn't force it).
-- **Line height** 1.6. **Line length** 38 × body font size (684px at 18px, about 70 characters) when "Readable line length" is on. Measured against body text size, not `em`, so code and heading lines in Live Preview get the same width as body text. Widen it with `lineWidth` in the config, or per-vault with a snippet (see the README).
+- **Size.** 17px recommended (set in Settings → Appearance → Font size; the theme doesn't force it).
+- **Line height** 1.6. **Line length** 38 × body font size (646px at 17px, about 70 characters) when "Readable line length" is on. Measured against body text size, not `em`, so code and heading lines in Live Preview get the same width as body text. Widen it with `lineWidth` in the config, or per-vault with a snippet (see the README).
 - **Dark-mode rendering.** Grayscale antialiasing on macOS so light-on-dark text doesn't look heavier than its weight.
 - **Letter spacing** stays at 0 for body and code. Any non-zero letter spacing makes Chromium turn off code ligatures.
 
 ### Heading scale
 
-Heading size = `1 + (base − 1) × headingScale`. With `headingScale: 0.5` the scale is deliberately flat. The serif face and the markers do the work, so headings don't shout.
+Heading size = `1 + (base − 1) × headingScale`. With `headingScale: 0.5` the scale is deliberately flat. Weight and the markers do the work, so headings don't shout.
 
 | | Inline title | H1 | H2 | H3 | H4 | H5 | H6 |
 |---|---|---|---|---|---|---|---|
 | Size | 1.55em | 1.375em | 1.225em | 1.1em | 1.025em | 0.9em | 0.85em |
+| Weight | 680 | 660 | 640 | 620 | 620 | 650 | 600 |
 | Color | heading | heading | heading | heading | heading | muted | faint |
 | Style | | | | | | UPPERCASE, +0.06em | UPPERCASE, +0.06em |
 
@@ -128,12 +129,12 @@ test-vault/                     local Obsidian vault with Showcase.md (not in gi
 ```
 
 - Build once: `node scripts/build.mjs`. Rebuild on every change: `node scripts/build.mjs --watch`.
-- **Changing a selection string from the preview** means editing `blue-hour.config.json`. The keys map 1:1, except that `heading` → `fonts.heading`, `mono` → `fonts.mono`, `size` is Obsidian's font-size setting, and the heading weight comes from the preview's per-font defaults (Plex Serif: 600).
+- **Changing a selection string from the preview** means editing `blue-hour.config.json`. The keys map 1:1, except that `heading` → `fonts.heading`, `mono` → `fonts.mono`, `size` is Obsidian's font-size setting, and the heading weight comes from the preview's per-font defaults. Serif fonts have one weight (set `headingWeight`); sans fonts step down by level (omit it).
 - **Adding a font.** Google fonts: `node scripts/fetch-google-font.mjs "Family Name" "wght@400..700"`, then reference it in the config. Other fonts: drop woff2 files in `fonts/<family-slug>/` with a `faces.json` (see `fonts/openmono-kinky/`).
 
 ## Known tradeoffs
 
 - **Dark mode only.** In light mode Obsidian's default light theme shows through, with Blue Hour's fonts and sizes.
 - **Obsidian's accent color picker has no effect.** The accent is defined in OKLCH and HSL can't express it faithfully. The theme sets Obsidian's HSL accent variables to the same color so anything derived from them still matches.
-- **Theme size is about 530 KB**, almost all of it embedded fonts.
+- **Theme size is about 476 KB**, almost all of it embedded fonts.
 - **The preview and the theme each carry a copy of the palette definitions.** The preview (`samples/palette-preview.html`) is a design tool, not a build input.
