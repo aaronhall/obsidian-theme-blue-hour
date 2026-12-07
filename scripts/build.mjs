@@ -105,6 +105,9 @@ body.theme-dark {
 ${decls(colorVars)}
 }
 
+/* ---------- Settings (Style Settings plugin) ---------- */
+${tokens.settingsCss(cfg)}
+
 ${src}`;
 
   await writeFile(r("theme.css"), css);

@@ -12,6 +12,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ---------- Text weight ----------
+   Obsidian uses --font-weight for bold and headings but never applies it to
+   ordinary text. Code stays at 400: the code font has no in-between weights,
+   so anything above 400 would jump to its 500. */
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-weight: var(--font-weight);
+}
+.markdown-rendered code,
+.markdown-source-view.mod-cm6 :is(.cm-inline-code, .HyperMD-codeblock) {
+  font-weight: var(--font-normal);
+}
+
 /* ---------- Headings: never fake a bold ----------
    Heading fonts may be static (only the embedded weights exist). If a weight
    is missing, fall back to the nearest real one instead of a smeared

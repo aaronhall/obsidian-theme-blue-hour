@@ -46,7 +46,8 @@ Obsidian may not hot-reload the theme file. Tell the user to run **"Reload app w
 1. **Config → tokens.** `typographyVars(cfg)` emits mode-independent variables into `body { }`. `colorVars(cfg)` emits colors into `body.theme-dark { }`. Both selectors are chosen to beat Obsidian's own `body{}` / `.theme-dark{}` declarations (theme CSS loads after `app.css`, and `body.theme-dark` is more specific).
 2. **Obsidian's neutral ramp is re-tinted.** `--color-base-00…100` are replaced with our OKLCH neutrals, so every UI surface we don't style explicitly (settings, modals, plugins) still matches. Then semantic variables (`--background-*`, `--text-*`, `--interactive-*`, code, tags, links, headings…) are set explicitly.
 3. **Named colors.** `--color-red … --color-pink` (+ `-rgb` triples) are our matched-lightness extended accents. Callouts, the graph and plugins pick them up automatically.
-4. **`src/theme.css`** holds only what variables can't do: heading markers, link underline color and offset, H5/H6 uppercase, the callout wash strength, tabular numbers, font smoothing. Theme-private variables are prefixed `--bh-`.
+4. **`src/theme.css`** holds only what variables can't do: heading markers, link underline color and offset, text weight, H5/H6 uppercase, the callout wash strength, tabular numbers, font smoothing. Theme-private variables are prefixed `--bh-`.
+5. **Style Settings.** `settingsCss(cfg)` in `tokens.mjs` writes the `/* @settings */` panel plus a block per dropdown choice (`body.bh-palette-*`, `.bh-contrast-*`, `.bh-markers-*`). Sliders override `--bh-depth`, `--bh-weight`, `--bh-heading-scale` and `--bh-code-scale`, so anything they affect must be a `calc()`/`var()` of those, not a baked number. Defaults come from the config; slider ranges are in `SLIDERS`.
 
 **Rule: prefer an Obsidian variable over a selector.** The full variable reference is in the official docs repo (`obsidianmd/obsidian-developer-docs`, `en/Reference/CSS variables/`). Never hard-code a hex in `src/theme.css`; add a token in `tokens.mjs` instead.
 
@@ -72,7 +73,7 @@ Map it into `blue-hour.config.json`:
 **New font.**
 - Google: `node scripts/fetch-google-font.mjs "Family Name" "ital,wght@0,400..700;1,400..700"`. Use the axis ranges the family actually supports, or Google returns 400. Then add its OFL: `curl -sL -o fonts/<slug>/OFL.txt https://raw.githubusercontent.com/google/fonts/main/ofl/<slugwithouthyphens>/OFL.txt`.
 - Non-Google: subset with `pipx run --spec "fonttools[woff,unicode]" pyftsubset …` (see `fonts/openmono-kinky/faces.json` for the exact unicode ranges used), put the woff2 files in `fonts/<slug>/`, and hand-write `faces.json`.
-- Embed only the weights and styles actually used. Size matters, since everything is base64 in one file (currently ~476 KB).
+- Embed only the weights and styles actually used. Size matters, since everything is base64 in one file (currently ~507 KB).
 
 **New palette or contrast level.** Edit `PALETTES` / `CONTRASTS` in `scripts/tokens.mjs` **and** the copies in `samples/palette-preview.html`, which are deliberately duplicated so the preview stays a standalone file. Then update the token tables in `DESIGN.md`. Regenerate the values with:
 
@@ -94,6 +95,8 @@ node -e 'import("./scripts/tokens.mjs").then(t=>{const c=t.palette(JSON.parse(re
 8. **Static heading fonts** have only the weights we embedded (check the range for variable fonts). Headings set `font-synthesis-weight: none`, so a missing weight falls back to the nearest real one rather than a smeared fake bold. Check `faces.json` when changing `headingWeight`.
 9. **`playwright` can't open `file://` URLs.** Serve with `python3 -m http.server` in the background.
 10. **Linter and scanner flags in generated or embedded content can be false positives.** Examples: "secrets" matching `BA` inside base64 or unicode ranges, and complexity warnings on the RGB→HSL formula.
+11. **Obsidian never applies `--font-weight` to ordinary text** (1.15.1), only to bold and headings. `src/theme.css` applies it to note content and pins code to 400, because OpenMono Kinky has no 430 and would jump to 500.
+12. **Surfaces must compute to `rgb()`.** Obsidian mobile's status bar color parser can't read `oklch()` or `color()`, so the depth slider works through `rgb(calc(…))`.
 
 ## Verifying changes
 

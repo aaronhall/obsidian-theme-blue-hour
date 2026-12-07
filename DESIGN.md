@@ -102,7 +102,7 @@ Each heading gets a 3px accent bar in the left margin, on its first line. Depth 
 
 The bar sits exactly where Obsidian draws the heading fold arrow. On hover, and while a section is folded, the bar fades out and the arrow takes its place, so the marker becomes the fold control instead of colliding with it.
 
-Styles (`markers` in the config): `ramp` (current: one column, fading), `steps` (bars also step toward the text as depth increases), `none`.
+Styles (`markers` in the config): `ramp` (current: one column, fading), `steps` (bars also step toward the text as depth increases), `none`. In `steps`, the H1 bar sits 59px left of the text, so the upper levels can be clipped where the margin is narrower than that.
 
 Known limit: a vertical line running down an entire section (a "section rail") isn't possible from CSS. Obsidian renders a note as a flat list of blocks, with nothing that groups a section's content under its heading.
 
@@ -115,6 +115,12 @@ Known limit: a vertical line running down an entire section (a "section rail") i
 - **Highlights.** A 24% lavender wash instead of a yellow marker, so highlights never compete with links.
 - **Tables.** Tabular numerals so numbers line up.
 - **Done tasks.** Faint and struck through.
+
+## User settings
+
+With the [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings) plugin, readers can change palette, contrast, heading markers, background depth, text weight, heading scale and code size. The values in `blue-hour.config.json` are the defaults, and everything described above is the default look. Without the plugin nothing is adjustable and nothing changes.
+
+Fonts aren't offered. Every choice would have to be embedded in `theme.css`, and Obsidian already lets you override fonts with installed ones.
 
 ## Building and changing things
 
@@ -136,5 +142,7 @@ test-vault/                     local Obsidian vault with Showcase.md (not in gi
 
 - **Dark mode only.** In light mode Obsidian's default light theme shows through, with Blue Hour's fonts and sizes.
 - **Obsidian's accent color picker has no effect.** The accent is defined in OKLCH and HSL can't express it faithfully. The theme sets Obsidian's HSL accent variables to the same color so anything derived from them still matches.
-- **Theme size is about 476 KB**, almost all of it embedded fonts.
+- **Theme size is about 507 KB**, mostly embedded fonts.
+- **The depth slider is a close approximation.** Surfaces are computed in CSS as straight-line `rgb()` functions of depth: exact at the default, within 1/255 of the true OKLCH color elsewhere.
+- **The sliders can lower contrast.** At the lightest background, the faintest text can fall to about 2.6:1.
 - **The preview and the theme each carry a copy of the palette definitions.** The preview (`samples/palette-preview.html`) is a design tool, not a build input.

@@ -74,6 +74,15 @@ export const CONTRASTS = {
 export const EXTENDED = { red: 18, orange: 55, yellow: 88, green: 150, cyan: 205, blue: 250, purple: 300, pink: 345 };
 const EXT_L = 0.755, EXT_C = 0.095;
 
+// Slider ranges offered through the Style Settings plugin. Defaults come from
+// blue-hour.config.json. Weight starts at 400, the lightest Instrument Sans has.
+const SLIDERS = {
+  depth:        { variable: "--bh-depth", title: "Background depth", description: "Shifts every surface darker or lighter. Text stays put.", min: -0.03, max: 0.06, step: 0.005 },
+  weight:       { variable: "--bh-weight", title: "Text weight", min: 400, max: 500, step: 10 },
+  headingScale: { variable: "--bh-heading-scale", title: "Heading scale", description: "How much bigger headings are than body text.", min: 0.5, max: 1.6, step: 0.05 },
+  codeScale:    { variable: "--bh-code-scale", title: "Code size", description: "Relative to body text.", min: 0.74, max: 1, step: 0.01 },
+};
+
 /* ------------------------------------------------------------------ */
 /* Build the named color set for a config.                             */
 /* ------------------------------------------------------------------ */
@@ -124,18 +133,20 @@ const num = (x) => +x.toFixed(4);
 // Mode-independent typography and sizing.
 export function typographyVars(cfg) {
   const f = cfg.fonts;
-  const k = cfg.headingScale;
   const hs = cfg.headingSizeAdjust ?? 1;
-  const size = (base) => `${num((1 + (base - 1) * k) * hs)}em`;
+  const size = (base) => `calc((1 + ${num(base - 1)} * var(--bh-heading-scale)) * ${num(hs)} * 1em)`;
   const stack = (name, fallback) => `"${name}", ${fallback}`;
   // Without headingWeight, weights step down by level (the preview's sans heading defaults).
   const weight = (level) => cfg.headingWeight ?? [680, 660, 640, 620, 620, 650, 600][level];
   return {
+    // Adjustable values. Style Settings overrides these.
+    ...Object.fromEntries(Object.entries(SLIDERS).map(([key, s]) => [s.variable, cfg[key] ?? 0])),
+
     "--font-text-theme": stack(f.text, "ui-sans-serif, system-ui, sans-serif"),
     "--font-interface-theme": stack(f.interface ?? f.text, "ui-sans-serif, system-ui, sans-serif"),
     "--font-monospace-theme": stack(f.mono, "ui-monospace, SFMono-Regular, Menlo, monospace"),
     "--bh-font-heading": f.heading ? stack(f.heading, "ui-sans-serif, system-ui, sans-serif") : "var(--font-text)",
-    "--font-weight": cfg.weight,
+    "--font-weight": "var(--bh-weight)",
     "--bold-modifier": cfg.boldModifier ?? 240,
     "--line-height-normal": cfg.lineHeight ?? 1.6,
     // In body-text ems, but resolved against --font-text-size rather than `em`:
@@ -143,7 +154,7 @@ export function typographyVars(cfg) {
     // lines (smaller font) narrower and heading lines wider than the text.
     "--file-line-width": `calc(var(--font-text-size) * ${cfg.lineWidth ?? 38})`,
     "--heading-spacing": "2em",
-    "--code-size": `${cfg.codeScale}em`,
+    "--code-size": "calc(var(--bh-code-scale) * 1em)",
 
     "--inline-title-font": "var(--bh-font-heading)",
     "--inline-title-size": size(2.1),
@@ -185,54 +196,70 @@ export function typographyVars(cfg) {
   };
 }
 
+// A surface color that follows the --bh-depth slider. Each channel is a straight
+// line in depth: exact at the configured depth, within 1/255 of the true OKLCH
+// color across the slider's range. It has to compute to rgb(), because Obsidian
+// mobile can't parse oklch() when it colors the status bar.
+function surfaces(cfg) {
+  const { min, max } = SLIDERS.depth;
+  const depth = cfg.depth ?? 0;
+  const [lo, mid, hi] = [min, depth, max].map((d) => palette({ ...cfg, depth: d }));
+  const channels = (c) => c.rgb.split(", ").map(Number);
+  return (name) => {
+    const [a, m, b] = [lo, mid, hi].map((set) => channels(set[name]));
+    return `rgb(${m.map((v, i) => `calc(${v} + (var(--bh-depth) - ${depth}) * ${num((b[i] - a[i]) / (max - min))})`).join(" ")})`;
+  };
+}
+
 // Heading marker styles. offset = distance of the H6 bar from the text;
 // step = extra distance per level above H6 (0 = all bars in one column).
+const MARKERS = {
+  none:  { "--bh-marker-display": "none", "--bh-marker-offset": "14px", "--bh-marker-step": "0px" },
+  ramp:  { "--bh-marker-display": "block", "--bh-marker-offset": "14px", "--bh-marker-step": "0px" },
+  steps: { "--bh-marker-display": "block", "--bh-marker-offset": "14px", "--bh-marker-step": "9px" },
+};
 function markerVars(style = "ramp") {
-  const styles = {
-    none:  { "--bh-marker-display": "none", "--bh-marker-offset": "14px", "--bh-marker-step": "0px" },
-    ramp:  { "--bh-marker-display": "block", "--bh-marker-offset": "14px", "--bh-marker-step": "0px" },
-    steps: { "--bh-marker-display": "block", "--bh-marker-offset": "14px", "--bh-marker-step": "9px" },
-  };
-  if (!styles[style]) throw new Error(`Marker style "${style}" isn't in the theme yet (have: ${Object.keys(styles).join(", ")})`);
-  return styles[style];
+  if (!MARKERS[style]) throw new Error(`Marker style "${style}" isn't in the theme yet (have: ${Object.keys(MARKERS).join(", ")})`);
+  return MARKERS[style];
 }
 
 // Dark-mode colors.
 export function colorVars(cfg) {
   const c = palette(cfg);
+  const s = surfaces(cfg);
   const v = {
     // Obsidian's neutral ramp. Most UI surfaces derive from these, so
     // re-tinting the ramp re-tints everything we don't style by hand.
-    "--color-base-00": c.editor.hex,
-    "--color-base-05": c.raised1.hex,
-    "--color-base-10": c.raised2.hex,
-    "--color-base-20": c.raised3.hex,
-    "--color-base-25": c.field.hex,
-    "--color-base-30": c.border.hex,
-    "--color-base-35": c.borderStrong.hex,
-    "--color-base-40": c.borderFocus.hex,
+    "--color-base-00": s("editor"),
+    "--color-base-05": s("raised1"),
+    "--color-base-10": s("raised2"),
+    "--color-base-20": s("raised3"),
+    "--color-base-25": s("field"),
+    "--color-base-30": s("border"),
+    "--color-base-35": s("borderStrong"),
+    "--color-base-40": s("borderFocus"),
     "--color-base-50": c.faint.hex,
     "--color-base-60": c.soft.hex,
     "--color-base-70": c.muted.hex,
     "--color-base-100": c.normal.hex,
 
-    "--background-primary": c.editor.hex,
-    "--background-primary-alt": c.raised2.hex,
-    "--background-secondary": c.sidebar.hex,
-    "--background-secondary-alt": c.raised1.hex,
-    "--background-modifier-border": c.border.hex,
-    "--background-modifier-border-hover": c.borderStrong.hex,
-    "--background-modifier-border-focus": c.borderFocus.hex,
-    "--background-modifier-form-field": c.field.hex,
-    "--divider-color": c.borderSubtle.hex,
-    "--titlebar-border-color": c.borderSubtle.hex,
+    "--background-primary": s("editor"),
+    "--background-primary-alt": s("raised2"),
+    "--background-secondary": s("sidebar"),
+    "--background-secondary-alt": s("raised1"),
+    "--background-modifier-border": s("border"),
+    "--background-modifier-border-hover": s("borderStrong"),
+    "--background-modifier-border-focus": s("borderFocus"),
+    "--background-modifier-form-field": s("field"),
+    "--divider-color": s("borderSubtle"),
+    "--titlebar-border-color": s("borderSubtle"),
 
     "--text-normal": c.normal.hex,
     "--text-muted": c.muted.hex,
     "--text-faint": c.faint.hex,
     "--bh-heading": c.heading.hex,
-    "--text-on-accent": c.onAccent.hex,
-    "--text-on-accent-inverted": c.onAccent.hex,
+    "--text-on-accent": s("onAccent"),
+    "--text-on-accent-inverted": s("onAccent"),
 
     // Accent. The OKLCH-derived hexes are set directly; --accent-h/s/l are
     // also set to the same color so anything Obsidian derives via hsl()
@@ -264,8 +291,8 @@ export function colorVars(cfg) {
     "--checklist-done-color": c.faint.hex,
     "--link-unresolved-decoration-color": mix(c.accent.hex, 45),
 
-    "--code-background": c.code.hex,
-    "--code-border-color": c.borderSubtle.hex,
+    "--code-background": s("code"),
+    "--code-border-color": s("borderSubtle"),
     "--code-normal": c.normal.hex,
     "--code-comment": c.faint.hex,
     "--code-punctuation": c.muted.hex,
@@ -284,4 +311,67 @@ export function colorVars(cfg) {
     v[`--color-${name}-rgb`] = c[name].rgb;
   }
   return { vars: v, colors: c };
+}
+
+/* ------------------------------------------------------------------ */
+/* Style Settings plugin: dropdowns add a class to <body>, sliders set  */
+/* a variable. Without the plugin none of this applies.                 */
+/* ------------------------------------------------------------------ */
+const title = (word) => word[0].toUpperCase() + word.slice(1);
+
+function settingsPanel(cfg) {
+  const dropdown = (key, label, choices, current) => [
+    `  - id: bh-${key}`,
+    `    title: ${label}`,
+    `    type: class-select`,
+    `    allowEmpty: false`,
+    `    default: bh-${key}-${current}`,
+    `    options:`,
+    ...Object.keys(choices).flatMap((c) => [`      - label: ${title(c)}`, `        value: bh-${key}-${c}`]),
+  ];
+  const slider = ([key, s]) => {
+    const value = cfg[key] ?? 0;
+    if (value < s.min || value > s.max) throw new Error(`${key} ${value} is outside the slider range ${s.min} to ${s.max}`);
+    return [
+      `  - id: ${s.variable.slice(2)}`,
+      `    title: ${s.title}`,
+      ...(s.description ? [`    description: ${s.description}`] : []),
+      `    type: variable-number-slider`,
+      `    default: ${value}`,
+      `    min: ${s.min}`,
+      `    max: ${s.max}`,
+      `    step: ${s.step}`,
+    ];
+  };
+  return [
+    "/* @settings",
+    "name: Blue Hour",
+    "id: blue-hour",
+    "settings:",
+    ...dropdown("palette", "Palette", PALETTES, cfg.palette),
+    ...dropdown("contrast", "Contrast", CONTRASTS, cfg.contrast),
+    ...dropdown("markers", "Heading markers", MARKERS, cfg.markers ?? "ramp"),
+    ...Object.entries(SLIDERS).flatMap(slider),
+    "*/",
+  ].join("\n");
+}
+
+// The settings panel declaration plus the CSS behind each dropdown choice.
+export function settingsCss(cfg) {
+  const block = (selector, vars) =>
+    `${selector} {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`;
+  const palettes = Object.keys(PALETTES), contrasts = Object.keys(CONTRASTS);
+  const sets = palettes.map((p) => contrasts.map((k) => colorVars({ ...cfg, palette: p, contrast: k }).vars));
+  // Split by what changes each variable, so nothing is repeated needlessly.
+  const keys = Object.keys(sets[0][0]);
+  const byContrast = keys.filter((key) => sets.some((row) => row.some((v) => v[key] !== row[0][key])));
+  const byPalette = keys.filter((key) => !byContrast.includes(key) && sets.some((row) => row[0][key] !== sets[0][0][key]));
+  const pick = (vars, names) => Object.fromEntries(names.map((key) => [key, vars[key]]));
+  return [
+    settingsPanel(cfg),
+    ...palettes.map((p, i) => block(`body.theme-dark.bh-palette-${p}`, pick(sets[i][0], byPalette))),
+    ...palettes.flatMap((p, i) => contrasts.map((k, j) =>
+      block(`body.theme-dark.bh-palette-${p}.bh-contrast-${k}`, pick(sets[i][j], byContrast)))),
+    ...Object.entries(MARKERS).map(([name, vars]) => block(`body.bh-markers-${name}`, vars)),
+  ].join("\n\n");
 }

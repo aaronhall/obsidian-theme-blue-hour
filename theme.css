@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Blue Hour v0.2.0, a calm, medium-contrast dark theme in blues and violets.
+   Blue Hour v0.3.0, a calm, medium-contrast dark theme in blues and violets.
    GENERATED FILE: edit blue-hour.config.json or src/theme.css, then run
    `node scripts/build.mjs`. See DESIGN.md.
 
@@ -231,41 +231,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 /* ---------- Typography & sizing (all modes) ---------- */
 body {
+  --bh-depth: 0.015;
+  --bh-weight: 430;
+  --bh-heading-scale: 0.5;
+  --bh-code-scale: 0.86;
   --font-text-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-interface-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-monospace-theme: "OpenMono Kinky", ui-monospace, SFMono-Regular, Menlo, monospace;
   --bh-font-heading: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-weight: 430;
+  --font-weight: var(--bh-weight);
   --bold-modifier: 240;
   --line-height-normal: 1.6;
   --file-line-width: calc(var(--font-text-size) * 38);
   --heading-spacing: 2em;
-  --code-size: 0.86em;
+  --code-size: calc(var(--bh-code-scale) * 1em);
   --inline-title-font: var(--bh-font-heading);
-  --inline-title-size: 1.55em;
+  --inline-title-size: calc((1 + 1.1 * var(--bh-heading-scale)) * 1 * 1em);
   --inline-title-weight: 680;
   --inline-title-line-height: 1.2;
   --inline-title-color: var(--bh-heading);
   --h1-font: var(--bh-font-heading);
-  --h1-size: 1.375em;
+  --h1-size: calc((1 + 0.75 * var(--bh-heading-scale)) * 1 * 1em);
   --h1-weight: 660;
   --h1-line-height: 1.25;
   --h1-letter-spacing: -.012em;
   --h1-color: var(--bh-heading);
   --h2-font: var(--bh-font-heading);
-  --h2-size: 1.225em;
+  --h2-size: calc((1 + 0.45 * var(--bh-heading-scale)) * 1 * 1em);
   --h2-weight: 640;
   --h2-line-height: 1.3;
   --h2-letter-spacing: -.008em;
   --h2-color: var(--bh-heading);
   --h3-font: var(--bh-font-heading);
-  --h3-size: 1.1em;
+  --h3-size: calc((1 + 0.2 * var(--bh-heading-scale)) * 1 * 1em);
   --h3-weight: 620;
   --h3-line-height: 1.35;
   --h3-letter-spacing: -.004em;
   --h3-color: var(--bh-heading);
   --h4-font: var(--bh-font-heading);
-  --h4-size: 1.025em;
+  --h4-size: calc((1 + 0.05 * var(--bh-heading-scale)) * 1 * 1em);
   --h4-weight: 620;
   --h4-line-height: 1.4;
   --h4-letter-spacing: 0em;
@@ -303,34 +307,34 @@ body {
 
 /* ---------- Color (dark mode) ---------- */
 body.theme-dark {
-  --color-base-00: #191c26;
-  --color-base-05: #1b1e28;
-  --color-base-10: #1d202a;
-  --color-base-20: #1f222d;
-  --color-base-25: #22252f;
-  --color-base-30: #292c37;
-  --color-base-35: #30343f;
-  --color-base-40: #3e424d;
+  --color-base-00: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(28 + (var(--bh-depth) - 0.015) * 233.3333) calc(38 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-05: rgb(calc(27 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(40 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-10: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(42 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-20: rgb(calc(31 + (var(--bh-depth) - 0.015) * 233.3333) calc(34 + (var(--bh-depth) - 0.015) * 233.3333) calc(45 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-25: rgb(calc(34 + (var(--bh-depth) - 0.015) * 244.4444) calc(37 + (var(--bh-depth) - 0.015) * 244.4444) calc(47 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-30: rgb(calc(41 + (var(--bh-depth) - 0.015) * 244.4444) calc(44 + (var(--bh-depth) - 0.015) * 244.4444) calc(55 + (var(--bh-depth) - 0.015) * 266.6667));
+  --color-base-35: rgb(calc(48 + (var(--bh-depth) - 0.015) * 255.5556) calc(52 + (var(--bh-depth) - 0.015) * 255.5556) calc(63 + (var(--bh-depth) - 0.015) * 266.6667));
+  --color-base-40: rgb(calc(62 + (var(--bh-depth) - 0.015) * 255.5556) calc(66 + (var(--bh-depth) - 0.015) * 266.6667) calc(77 + (var(--bh-depth) - 0.015) * 277.7778));
   --color-base-50: #6c707b;
   --color-base-60: #7f838e;
   --color-base-70: #9396a1;
   --color-base-100: #c1c4cc;
-  --background-primary: #191c26;
-  --background-primary-alt: #1d202a;
-  --background-secondary: #141720;
-  --background-secondary-alt: #1b1e28;
-  --background-modifier-border: #292c37;
-  --background-modifier-border-hover: #30343f;
-  --background-modifier-border-focus: #3e424d;
-  --background-modifier-form-field: #22252f;
-  --divider-color: #242732;
-  --titlebar-border-color: #242732;
+  --background-primary: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(28 + (var(--bh-depth) - 0.015) * 233.3333) calc(38 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-primary-alt: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(42 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-secondary: rgb(calc(20 + (var(--bh-depth) - 0.015) * 222.2222) calc(23 + (var(--bh-depth) - 0.015) * 222.2222) calc(32 + (var(--bh-depth) - 0.015) * 233.3333));
+  --background-secondary-alt: rgb(calc(27 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(40 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-modifier-border: rgb(calc(41 + (var(--bh-depth) - 0.015) * 244.4444) calc(44 + (var(--bh-depth) - 0.015) * 244.4444) calc(55 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-modifier-border-hover: rgb(calc(48 + (var(--bh-depth) - 0.015) * 255.5556) calc(52 + (var(--bh-depth) - 0.015) * 255.5556) calc(63 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-modifier-border-focus: rgb(calc(62 + (var(--bh-depth) - 0.015) * 255.5556) calc(66 + (var(--bh-depth) - 0.015) * 266.6667) calc(77 + (var(--bh-depth) - 0.015) * 277.7778));
+  --background-modifier-form-field: rgb(calc(34 + (var(--bh-depth) - 0.015) * 244.4444) calc(37 + (var(--bh-depth) - 0.015) * 244.4444) calc(47 + (var(--bh-depth) - 0.015) * 255.5556));
+  --divider-color: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
+  --titlebar-border-color: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
   --text-normal: #c1c4cc;
   --text-muted: #9396a1;
   --text-faint: #6c707b;
   --bh-heading: #d1d4dc;
-  --text-on-accent: #10131f;
-  --text-on-accent-inverted: #10131f;
+  --text-on-accent: rgb(calc(16 + (var(--bh-depth) - 0.015) * 211.1111) calc(19 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 244.4444));
+  --text-on-accent-inverted: rgb(calc(16 + (var(--bh-depth) - 0.015) * 211.1111) calc(19 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 244.4444));
   --accent-h: 224;
   --accent-s: 73.8%;
   --accent-l: 74.5%;
@@ -356,8 +360,8 @@ body.theme-dark {
   --list-marker-color: #6c707b;
   --checklist-done-color: #6c707b;
   --link-unresolved-decoration-color: color-mix(in oklch, #8ea8ee 45%, transparent);
-  --code-background: #151822;
-  --code-border-color: #242732;
+  --code-background: rgb(calc(21 + (var(--bh-depth) - 0.015) * 222.2222) calc(24 + (var(--bh-depth) - 0.015) * 233.3333) calc(34 + (var(--bh-depth) - 0.015) * 233.3333));
+  --code-border-color: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
   --code-normal: #c1c4cc;
   --code-comment: #6c707b;
   --code-punctuation: #9396a1;
@@ -387,6 +391,512 @@ body.theme-dark {
   --color-pink-rgb: 219, 151, 189;
 }
 
+/* ---------- Settings (Style Settings plugin) ---------- */
+/* @settings
+name: Blue Hour
+id: blue-hour
+settings:
+  - id: bh-palette
+    title: Palette
+    type: class-select
+    allowEmpty: false
+    default: bh-palette-dusk
+    options:
+      - label: Dusk
+        value: bh-palette-dusk
+      - label: Tidewater
+        value: bh-palette-tidewater
+      - label: Ink
+        value: bh-palette-ink
+      - label: Steel
+        value: bh-palette-steel
+  - id: bh-contrast
+    title: Contrast
+    type: class-select
+    allowEmpty: false
+    default: bh-contrast-medium
+    options:
+      - label: Soft
+        value: bh-contrast-soft
+      - label: Medium
+        value: bh-contrast-medium
+      - label: Crisp
+        value: bh-contrast-crisp
+  - id: bh-markers
+    title: Heading markers
+    type: class-select
+    allowEmpty: false
+    default: bh-markers-ramp
+    options:
+      - label: None
+        value: bh-markers-none
+      - label: Ramp
+        value: bh-markers-ramp
+      - label: Steps
+        value: bh-markers-steps
+  - id: bh-depth
+    title: Background depth
+    description: Shifts every surface darker or lighter. Text stays put.
+    type: variable-number-slider
+    default: 0.015
+    min: -0.03
+    max: 0.06
+    step: 0.005
+  - id: bh-weight
+    title: Text weight
+    type: variable-number-slider
+    default: 430
+    min: 400
+    max: 500
+    step: 10
+  - id: bh-heading-scale
+    title: Heading scale
+    description: How much bigger headings are than body text.
+    type: variable-number-slider
+    default: 0.5
+    min: 0.5
+    max: 1.6
+    step: 0.05
+  - id: bh-code-scale
+    title: Code size
+    description: Relative to body text.
+    type: variable-number-slider
+    default: 0.86
+    min: 0.74
+    max: 1
+    step: 0.01
+*/
+
+body.theme-dark.bh-palette-dusk {
+  --color-base-00: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(28 + (var(--bh-depth) - 0.015) * 233.3333) calc(38 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-05: rgb(calc(27 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(40 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-10: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(42 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-20: rgb(calc(31 + (var(--bh-depth) - 0.015) * 233.3333) calc(34 + (var(--bh-depth) - 0.015) * 233.3333) calc(45 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-25: rgb(calc(34 + (var(--bh-depth) - 0.015) * 244.4444) calc(37 + (var(--bh-depth) - 0.015) * 244.4444) calc(47 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-30: rgb(calc(41 + (var(--bh-depth) - 0.015) * 244.4444) calc(44 + (var(--bh-depth) - 0.015) * 244.4444) calc(55 + (var(--bh-depth) - 0.015) * 266.6667));
+  --color-base-35: rgb(calc(48 + (var(--bh-depth) - 0.015) * 255.5556) calc(52 + (var(--bh-depth) - 0.015) * 255.5556) calc(63 + (var(--bh-depth) - 0.015) * 266.6667));
+  --color-base-40: rgb(calc(62 + (var(--bh-depth) - 0.015) * 255.5556) calc(66 + (var(--bh-depth) - 0.015) * 266.6667) calc(77 + (var(--bh-depth) - 0.015) * 277.7778));
+  --background-primary: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(28 + (var(--bh-depth) - 0.015) * 233.3333) calc(38 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-primary-alt: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(42 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-secondary: rgb(calc(20 + (var(--bh-depth) - 0.015) * 222.2222) calc(23 + (var(--bh-depth) - 0.015) * 222.2222) calc(32 + (var(--bh-depth) - 0.015) * 233.3333));
+  --background-secondary-alt: rgb(calc(27 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(40 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-modifier-border: rgb(calc(41 + (var(--bh-depth) - 0.015) * 244.4444) calc(44 + (var(--bh-depth) - 0.015) * 244.4444) calc(55 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-modifier-border-hover: rgb(calc(48 + (var(--bh-depth) - 0.015) * 255.5556) calc(52 + (var(--bh-depth) - 0.015) * 255.5556) calc(63 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-modifier-border-focus: rgb(calc(62 + (var(--bh-depth) - 0.015) * 255.5556) calc(66 + (var(--bh-depth) - 0.015) * 266.6667) calc(77 + (var(--bh-depth) - 0.015) * 277.7778));
+  --background-modifier-form-field: rgb(calc(34 + (var(--bh-depth) - 0.015) * 244.4444) calc(37 + (var(--bh-depth) - 0.015) * 244.4444) calc(47 + (var(--bh-depth) - 0.015) * 255.5556));
+  --divider-color: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
+  --titlebar-border-color: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
+  --text-on-accent: rgb(calc(16 + (var(--bh-depth) - 0.015) * 211.1111) calc(19 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 244.4444));
+  --text-on-accent-inverted: rgb(calc(16 + (var(--bh-depth) - 0.015) * 211.1111) calc(19 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 244.4444));
+  --accent-h: 224;
+  --accent-s: 73.8%;
+  --accent-l: 74.5%;
+  --color-accent: #8ea8ee;
+  --color-accent-1: #9ab5fb;
+  --color-accent-2: #acc3fe;
+  --interactive-accent: #8ea8ee;
+  --interactive-accent-hover: #9ab5fb;
+  --text-accent: #8ea8ee;
+  --text-accent-hover: #9ab5fb;
+  --caret-color: #8ea8ee;
+  --text-selection: color-mix(in oklch, #8ea8ee 26%, transparent);
+  --bh-secondary: #b896df;
+  --bh-link-underline: color-mix(in oklch, #8ea8ee 40%, transparent);
+  --bh-marker: #8ea8ee;
+  --text-highlight-bg: color-mix(in oklch, #b896df 24%, transparent);
+  --tag-color: #b896df;
+  --tag-color-hover: #b896df;
+  --tag-background: color-mix(in oklch, #b896df 13%, transparent);
+  --tag-background-hover: color-mix(in oklch, #b896df 22%, transparent);
+  --blockquote-border-color: color-mix(in oklch, #b896df 55%, transparent);
+  --link-unresolved-decoration-color: color-mix(in oklch, #8ea8ee 45%, transparent);
+  --code-background: rgb(calc(21 + (var(--bh-depth) - 0.015) * 222.2222) calc(24 + (var(--bh-depth) - 0.015) * 233.3333) calc(34 + (var(--bh-depth) - 0.015) * 233.3333));
+  --code-border-color: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
+  --code-keyword: #b896df;
+  --code-function: #8ea8ee;
+}
+
+body.theme-dark.bh-palette-tidewater {
+  --color-base-00: rgb(calc(21 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(39 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-05: rgb(calc(23 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(41 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-10: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(33 + (var(--bh-depth) - 0.015) * 233.3333) calc(43 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-20: rgb(calc(27 + (var(--bh-depth) - 0.015) * 233.3333) calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(45 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-25: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(38 + (var(--bh-depth) - 0.015) * 244.4444) calc(48 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-30: rgb(calc(37 + (var(--bh-depth) - 0.015) * 244.4444) calc(45 + (var(--bh-depth) - 0.015) * 255.5556) calc(55 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-35: rgb(calc(44 + (var(--bh-depth) - 0.015) * 244.4444) calc(53 + (var(--bh-depth) - 0.015) * 255.5556) calc(63 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-40: rgb(calc(58 + (var(--bh-depth) - 0.015) * 255.5556) calc(67 + (var(--bh-depth) - 0.015) * 255.5556) calc(78 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-primary: rgb(calc(21 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(39 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-primary-alt: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(33 + (var(--bh-depth) - 0.015) * 233.3333) calc(43 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-secondary: rgb(calc(16 + (var(--bh-depth) - 0.015) * 211.1111) calc(24 + (var(--bh-depth) - 0.015) * 222.2222) calc(33 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-secondary-alt: rgb(calc(23 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(41 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-modifier-border: rgb(calc(37 + (var(--bh-depth) - 0.015) * 244.4444) calc(45 + (var(--bh-depth) - 0.015) * 255.5556) calc(55 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-modifier-border-hover: rgb(calc(44 + (var(--bh-depth) - 0.015) * 244.4444) calc(53 + (var(--bh-depth) - 0.015) * 255.5556) calc(63 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-modifier-border-focus: rgb(calc(58 + (var(--bh-depth) - 0.015) * 255.5556) calc(67 + (var(--bh-depth) - 0.015) * 255.5556) calc(78 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-modifier-form-field: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(38 + (var(--bh-depth) - 0.015) * 244.4444) calc(48 + (var(--bh-depth) - 0.015) * 244.4444));
+  --divider-color: rgb(calc(32 + (var(--bh-depth) - 0.015) * 244.4444) calc(40 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
+  --titlebar-border-color: rgb(calc(32 + (var(--bh-depth) - 0.015) * 244.4444) calc(40 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
+  --text-on-accent: rgb(calc(11 + (var(--bh-depth) - 0.015) * 200) calc(21 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 233.3333));
+  --text-on-accent-inverted: rgb(calc(11 + (var(--bh-depth) - 0.015) * 200) calc(21 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 233.3333));
+  --accent-h: 209;
+  --accent-s: 72.7%;
+  --accent-l: 69.8%;
+  --color-accent: #7ab4ea;
+  --color-accent-1: #86c0f8;
+  --color-accent-2: #99cdff;
+  --interactive-accent: #7ab4ea;
+  --interactive-accent-hover: #86c0f8;
+  --text-accent: #7ab4ea;
+  --text-accent-hover: #86c0f8;
+  --caret-color: #7ab4ea;
+  --text-selection: color-mix(in oklch, #7ab4ea 26%, transparent);
+  --bh-secondary: #a99ce2;
+  --bh-link-underline: color-mix(in oklch, #7ab4ea 40%, transparent);
+  --bh-marker: #7ab4ea;
+  --text-highlight-bg: color-mix(in oklch, #a99ce2 24%, transparent);
+  --tag-color: #a99ce2;
+  --tag-color-hover: #a99ce2;
+  --tag-background: color-mix(in oklch, #a99ce2 13%, transparent);
+  --tag-background-hover: color-mix(in oklch, #a99ce2 22%, transparent);
+  --blockquote-border-color: color-mix(in oklch, #a99ce2 55%, transparent);
+  --link-unresolved-decoration-color: color-mix(in oklch, #7ab4ea 45%, transparent);
+  --code-background: rgb(calc(17 + (var(--bh-depth) - 0.015) * 222.2222) calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(35 + (var(--bh-depth) - 0.015) * 244.4444));
+  --code-border-color: rgb(calc(32 + (var(--bh-depth) - 0.015) * 244.4444) calc(40 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
+  --code-keyword: #a99ce2;
+  --code-function: #7ab4ea;
+}
+
+body.theme-dark.bh-palette-ink {
+  --color-base-00: rgb(calc(23 + (var(--bh-depth) - 0.015) * 233.3333) calc(24 + (var(--bh-depth) - 0.015) * 222.2222) calc(38 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-05: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(26 + (var(--bh-depth) - 0.015) * 222.2222) calc(40 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-10: rgb(calc(27 + (var(--bh-depth) - 0.015) * 222.2222) calc(28 + (var(--bh-depth) - 0.015) * 233.3333) calc(42 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-20: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 244.4444) calc(44 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-25: rgb(calc(31 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(47 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-30: rgb(calc(38 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 255.5556) calc(55 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-35: rgb(calc(46 + (var(--bh-depth) - 0.015) * 244.4444) calc(47 + (var(--bh-depth) - 0.015) * 244.4444) calc(62 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-40: rgb(calc(60 + (var(--bh-depth) - 0.015) * 266.6667) calc(61 + (var(--bh-depth) - 0.015) * 266.6667) calc(77 + (var(--bh-depth) - 0.015) * 277.7778));
+  --background-primary: rgb(calc(23 + (var(--bh-depth) - 0.015) * 233.3333) calc(24 + (var(--bh-depth) - 0.015) * 222.2222) calc(38 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-primary-alt: rgb(calc(27 + (var(--bh-depth) - 0.015) * 222.2222) calc(28 + (var(--bh-depth) - 0.015) * 233.3333) calc(42 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-secondary: rgb(calc(18 + (var(--bh-depth) - 0.015) * 222.2222) calc(18 + (var(--bh-depth) - 0.015) * 222.2222) calc(32 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-secondary-alt: rgb(calc(25 + (var(--bh-depth) - 0.015) * 233.3333) calc(26 + (var(--bh-depth) - 0.015) * 222.2222) calc(40 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-modifier-border: rgb(calc(38 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 255.5556) calc(55 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-modifier-border-hover: rgb(calc(46 + (var(--bh-depth) - 0.015) * 244.4444) calc(47 + (var(--bh-depth) - 0.015) * 244.4444) calc(62 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-modifier-border-focus: rgb(calc(60 + (var(--bh-depth) - 0.015) * 266.6667) calc(61 + (var(--bh-depth) - 0.015) * 266.6667) calc(77 + (var(--bh-depth) - 0.015) * 277.7778));
+  --background-modifier-form-field: rgb(calc(31 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(47 + (var(--bh-depth) - 0.015) * 244.4444));
+  --divider-color: rgb(calc(34 + (var(--bh-depth) - 0.015) * 244.4444) calc(34 + (var(--bh-depth) - 0.015) * 233.3333) calc(49 + (var(--bh-depth) - 0.015) * 255.5556));
+  --titlebar-border-color: rgb(calc(34 + (var(--bh-depth) - 0.015) * 244.4444) calc(34 + (var(--bh-depth) - 0.015) * 233.3333) calc(49 + (var(--bh-depth) - 0.015) * 255.5556));
+  --text-on-accent: rgb(calc(14 + (var(--bh-depth) - 0.015) * 200) calc(14 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 244.4444));
+  --text-on-accent-inverted: rgb(calc(14 + (var(--bh-depth) - 0.015) * 200) calc(14 + (var(--bh-depth) - 0.015) * 222.2222) calc(31 + (var(--bh-depth) - 0.015) * 244.4444));
+  --accent-h: 249;
+  --accent-s: 70.2%;
+  --accent-l: 77.6%;
+  --color-accent: #aa9eee;
+  --color-accent-1: #b6abfc;
+  --color-accent-2: #c3bafe;
+  --interactive-accent: #aa9eee;
+  --interactive-accent-hover: #b6abfc;
+  --text-accent: #aa9eee;
+  --text-accent-hover: #b6abfc;
+  --caret-color: #aa9eee;
+  --text-selection: color-mix(in oklch, #aa9eee 26%, transparent);
+  --bh-secondary: #73bbe1;
+  --bh-link-underline: color-mix(in oklch, #aa9eee 40%, transparent);
+  --bh-marker: #aa9eee;
+  --text-highlight-bg: color-mix(in oklch, #73bbe1 24%, transparent);
+  --tag-color: #73bbe1;
+  --tag-color-hover: #73bbe1;
+  --tag-background: color-mix(in oklch, #73bbe1 13%, transparent);
+  --tag-background-hover: color-mix(in oklch, #73bbe1 22%, transparent);
+  --blockquote-border-color: color-mix(in oklch, #73bbe1 55%, transparent);
+  --link-unresolved-decoration-color: color-mix(in oklch, #aa9eee 45%, transparent);
+  --code-background: rgb(calc(19 + (var(--bh-depth) - 0.015) * 211.1111) calc(20 + (var(--bh-depth) - 0.015) * 222.2222) calc(34 + (var(--bh-depth) - 0.015) * 244.4444));
+  --code-border-color: rgb(calc(34 + (var(--bh-depth) - 0.015) * 244.4444) calc(34 + (var(--bh-depth) - 0.015) * 233.3333) calc(49 + (var(--bh-depth) - 0.015) * 255.5556));
+  --code-keyword: #73bbe1;
+  --code-function: #aa9eee;
+}
+
+body.theme-dark.bh-palette-steel {
+  --color-base-00: rgb(calc(27 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(35 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-05: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(37 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-10: rgb(calc(31 + (var(--bh-depth) - 0.015) * 233.3333) calc(34 + (var(--bh-depth) - 0.015) * 233.3333) calc(39 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-20: rgb(calc(33 + (var(--bh-depth) - 0.015) * 233.3333) calc(36 + (var(--bh-depth) - 0.015) * 233.3333) calc(41 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-25: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(43 + (var(--bh-depth) - 0.015) * 244.4444));
+  --color-base-30: rgb(calc(43 + (var(--bh-depth) - 0.015) * 244.4444) calc(46 + (var(--bh-depth) - 0.015) * 244.4444) calc(51 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-35: rgb(calc(50 + (var(--bh-depth) - 0.015) * 255.5556) calc(54 + (var(--bh-depth) - 0.015) * 255.5556) calc(59 + (var(--bh-depth) - 0.015) * 255.5556));
+  --color-base-40: rgb(calc(65 + (var(--bh-depth) - 0.015) * 266.6667) calc(68 + (var(--bh-depth) - 0.015) * 266.6667) calc(73 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-primary: rgb(calc(27 + (var(--bh-depth) - 0.015) * 233.3333) calc(30 + (var(--bh-depth) - 0.015) * 233.3333) calc(35 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-primary-alt: rgb(calc(31 + (var(--bh-depth) - 0.015) * 233.3333) calc(34 + (var(--bh-depth) - 0.015) * 233.3333) calc(39 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-secondary: rgb(calc(22 + (var(--bh-depth) - 0.015) * 222.2222) calc(24 + (var(--bh-depth) - 0.015) * 233.3333) calc(29 + (var(--bh-depth) - 0.015) * 233.3333));
+  --background-secondary-alt: rgb(calc(29 + (var(--bh-depth) - 0.015) * 233.3333) calc(32 + (var(--bh-depth) - 0.015) * 233.3333) calc(37 + (var(--bh-depth) - 0.015) * 244.4444));
+  --background-modifier-border: rgb(calc(43 + (var(--bh-depth) - 0.015) * 244.4444) calc(46 + (var(--bh-depth) - 0.015) * 244.4444) calc(51 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-modifier-border-hover: rgb(calc(50 + (var(--bh-depth) - 0.015) * 255.5556) calc(54 + (var(--bh-depth) - 0.015) * 255.5556) calc(59 + (var(--bh-depth) - 0.015) * 255.5556));
+  --background-modifier-border-focus: rgb(calc(65 + (var(--bh-depth) - 0.015) * 266.6667) calc(68 + (var(--bh-depth) - 0.015) * 266.6667) calc(73 + (var(--bh-depth) - 0.015) * 266.6667));
+  --background-modifier-form-field: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(43 + (var(--bh-depth) - 0.015) * 244.4444));
+  --divider-color: rgb(calc(38 + (var(--bh-depth) - 0.015) * 244.4444) calc(41 + (var(--bh-depth) - 0.015) * 244.4444) calc(46 + (var(--bh-depth) - 0.015) * 244.4444));
+  --titlebar-border-color: rgb(calc(38 + (var(--bh-depth) - 0.015) * 244.4444) calc(41 + (var(--bh-depth) - 0.015) * 244.4444) calc(46 + (var(--bh-depth) - 0.015) * 244.4444));
+  --text-on-accent: rgb(calc(18 + (var(--bh-depth) - 0.015) * 222.2222) calc(21 + (var(--bh-depth) - 0.015) * 222.2222) calc(26 + (var(--bh-depth) - 0.015) * 233.3333));
+  --text-on-accent-inverted: rgb(calc(18 + (var(--bh-depth) - 0.015) * 222.2222) calc(21 + (var(--bh-depth) - 0.015) * 222.2222) calc(26 + (var(--bh-depth) - 0.015) * 233.3333));
+  --accent-h: 219;
+  --accent-s: 74.4%;
+  --accent-l: 73.9%;
+  --color-accent: #8baeee;
+  --color-accent-1: #97bbfb;
+  --color-accent-2: #aac8fe;
+  --interactive-accent: #8baeee;
+  --interactive-accent-hover: #97bbfb;
+  --text-accent: #8baeee;
+  --text-accent-hover: #97bbfb;
+  --caret-color: #8baeee;
+  --text-selection: color-mix(in oklch, #8baeee 26%, transparent);
+  --bh-secondary: #b199de;
+  --bh-link-underline: color-mix(in oklch, #8baeee 40%, transparent);
+  --bh-marker: #8baeee;
+  --text-highlight-bg: color-mix(in oklch, #b199de 24%, transparent);
+  --tag-color: #b199de;
+  --tag-color-hover: #b199de;
+  --tag-background: color-mix(in oklch, #b199de 13%, transparent);
+  --tag-background-hover: color-mix(in oklch, #b199de 22%, transparent);
+  --blockquote-border-color: color-mix(in oklch, #b199de 55%, transparent);
+  --link-unresolved-decoration-color: color-mix(in oklch, #8baeee 45%, transparent);
+  --code-background: rgb(calc(23 + (var(--bh-depth) - 0.015) * 233.3333) calc(26 + (var(--bh-depth) - 0.015) * 233.3333) calc(31 + (var(--bh-depth) - 0.015) * 233.3333));
+  --code-border-color: rgb(calc(38 + (var(--bh-depth) - 0.015) * 244.4444) calc(41 + (var(--bh-depth) - 0.015) * 244.4444) calc(46 + (var(--bh-depth) - 0.015) * 244.4444));
+  --code-keyword: #b199de;
+  --code-function: #8baeee;
+}
+
+body.theme-dark.bh-palette-dusk.bh-contrast-soft {
+  --color-base-50: #656974;
+  --color-base-60: #777b85;
+  --color-base-70: #8a8d98;
+  --color-base-100: #b4b7bf;
+  --text-normal: #b4b7bf;
+  --text-muted: #8a8d98;
+  --text-faint: #656974;
+  --bh-heading: #c4c7cf;
+  --blockquote-color: #8a8d98;
+  --list-marker-color: #656974;
+  --checklist-done-color: #656974;
+  --code-normal: #b4b7bf;
+  --code-comment: #656974;
+  --code-punctuation: #8a8d98;
+  --code-operator: #8a8d98;
+}
+
+body.theme-dark.bh-palette-dusk.bh-contrast-medium {
+  --color-base-50: #6c707b;
+  --color-base-60: #7f838e;
+  --color-base-70: #9396a1;
+  --color-base-100: #c1c4cc;
+  --text-normal: #c1c4cc;
+  --text-muted: #9396a1;
+  --text-faint: #6c707b;
+  --bh-heading: #d1d4dc;
+  --blockquote-color: #9396a1;
+  --list-marker-color: #6c707b;
+  --checklist-done-color: #6c707b;
+  --code-normal: #c1c4cc;
+  --code-comment: #6c707b;
+  --code-punctuation: #9396a1;
+  --code-operator: #9396a1;
+}
+
+body.theme-dark.bh-palette-dusk.bh-contrast-crisp {
+  --color-base-50: #757884;
+  --color-base-60: #8a8d98;
+  --color-base-70: #9fa3ad;
+  --color-base-100: #d1d4dc;
+  --text-normal: #d1d4dc;
+  --text-muted: #9fa3ad;
+  --text-faint: #757884;
+  --bh-heading: #e2e4ed;
+  --blockquote-color: #9fa3ad;
+  --list-marker-color: #757884;
+  --checklist-done-color: #757884;
+  --code-normal: #d1d4dc;
+  --code-comment: #757884;
+  --code-punctuation: #9fa3ad;
+  --code-operator: #9fa3ad;
+}
+
+body.theme-dark.bh-palette-tidewater.bh-contrast-soft {
+  --color-base-50: #616a74;
+  --color-base-60: #737c86;
+  --color-base-70: #868f98;
+  --color-base-100: #b1b8c0;
+  --text-normal: #b1b8c0;
+  --text-muted: #868f98;
+  --text-faint: #616a74;
+  --bh-heading: #c1c8d0;
+  --blockquote-color: #868f98;
+  --list-marker-color: #616a74;
+  --checklist-done-color: #616a74;
+  --code-normal: #b1b8c0;
+  --code-comment: #616a74;
+  --code-punctuation: #868f98;
+  --code-operator: #868f98;
+}
+
+body.theme-dark.bh-palette-tidewater.bh-contrast-medium {
+  --color-base-50: #68717c;
+  --color-base-60: #7b848e;
+  --color-base-70: #8f98a2;
+  --color-base-100: #bec5cd;
+  --text-normal: #bec5cd;
+  --text-muted: #8f98a2;
+  --text-faint: #68717c;
+  --bh-heading: #ced5dd;
+  --blockquote-color: #8f98a2;
+  --list-marker-color: #68717c;
+  --checklist-done-color: #68717c;
+  --code-normal: #bec5cd;
+  --code-comment: #68717c;
+  --code-punctuation: #8f98a2;
+  --code-operator: #8f98a2;
+}
+
+body.theme-dark.bh-palette-tidewater.bh-contrast-crisp {
+  --color-base-50: #717a85;
+  --color-base-60: #868f99;
+  --color-base-70: #9ba4ae;
+  --color-base-100: #ced5dd;
+  --text-normal: #ced5dd;
+  --text-muted: #9ba4ae;
+  --text-faint: #717a85;
+  --bh-heading: #dee5ed;
+  --blockquote-color: #9ba4ae;
+  --list-marker-color: #717a85;
+  --checklist-done-color: #717a85;
+  --code-normal: #ced5dd;
+  --code-comment: #717a85;
+  --code-punctuation: #9ba4ae;
+  --code-operator: #9ba4ae;
+}
+
+body.theme-dark.bh-palette-ink.bh-contrast-soft {
+  --color-base-50: #666778;
+  --color-base-60: #787a89;
+  --color-base-70: #8b8c9b;
+  --color-base-100: #b5b6c2;
+  --text-normal: #b5b6c2;
+  --text-muted: #8b8c9b;
+  --text-faint: #666778;
+  --bh-heading: #c5c6d2;
+  --blockquote-color: #8b8c9b;
+  --list-marker-color: #666778;
+  --checklist-done-color: #666778;
+  --code-normal: #b5b6c2;
+  --code-comment: #666778;
+  --code-punctuation: #8b8c9b;
+  --code-operator: #8b8c9b;
+}
+
+body.theme-dark.bh-palette-ink.bh-contrast-medium {
+  --color-base-50: #6d6f7f;
+  --color-base-60: #808292;
+  --color-base-70: #9495a5;
+  --color-base-100: #c2c3cf;
+  --text-normal: #c2c3cf;
+  --text-muted: #9495a5;
+  --text-faint: #6d6f7f;
+  --bh-heading: #d2d3df;
+  --blockquote-color: #9495a5;
+  --list-marker-color: #6d6f7f;
+  --checklist-done-color: #6d6f7f;
+  --code-normal: #c2c3cf;
+  --code-comment: #6d6f7f;
+  --code-punctuation: #9495a5;
+  --code-operator: #9495a5;
+}
+
+body.theme-dark.bh-palette-ink.bh-contrast-crisp {
+  --color-base-50: #767788;
+  --color-base-60: #8b8c9c;
+  --color-base-70: #a0a2b1;
+  --color-base-100: #d2d3df;
+  --text-normal: #d2d3df;
+  --text-muted: #a0a2b1;
+  --text-faint: #767788;
+  --bh-heading: #e2e3f0;
+  --blockquote-color: #a0a2b1;
+  --list-marker-color: #767788;
+  --checklist-done-color: #767788;
+  --code-normal: #d2d3df;
+  --code-comment: #767788;
+  --code-punctuation: #a0a2b1;
+  --code-operator: #a0a2b1;
+}
+
+body.theme-dark.bh-palette-steel.bh-contrast-soft {
+  --color-base-50: #66696e;
+  --color-base-60: #787b80;
+  --color-base-70: #8b8e93;
+  --color-base-100: #b5b7bb;
+  --text-normal: #b5b7bb;
+  --text-muted: #8b8e93;
+  --text-faint: #66696e;
+  --bh-heading: #c5c7cb;
+  --blockquote-color: #8b8e93;
+  --list-marker-color: #66696e;
+  --checklist-done-color: #66696e;
+  --code-normal: #b5b7bb;
+  --code-comment: #66696e;
+  --code-punctuation: #8b8e93;
+  --code-operator: #8b8e93;
+}
+
+body.theme-dark.bh-palette-steel.bh-contrast-medium {
+  --color-base-50: #6d7075;
+  --color-base-60: #808388;
+  --color-base-70: #94979c;
+  --color-base-100: #c2c4c8;
+  --text-normal: #c2c4c8;
+  --text-muted: #94979c;
+  --text-faint: #6d7075;
+  --bh-heading: #d2d4d8;
+  --blockquote-color: #94979c;
+  --list-marker-color: #6d7075;
+  --checklist-done-color: #6d7075;
+  --code-normal: #c2c4c8;
+  --code-comment: #6d7075;
+  --code-punctuation: #94979c;
+  --code-operator: #94979c;
+}
+
+body.theme-dark.bh-palette-steel.bh-contrast-crisp {
+  --color-base-50: #76797e;
+  --color-base-60: #8b8e93;
+  --color-base-70: #a0a3a8;
+  --color-base-100: #d2d4d8;
+  --text-normal: #d2d4d8;
+  --text-muted: #a0a3a8;
+  --text-faint: #76797e;
+  --bh-heading: #e2e5e9;
+  --blockquote-color: #a0a3a8;
+  --list-marker-color: #76797e;
+  --checklist-done-color: #76797e;
+  --code-normal: #d2d4d8;
+  --code-comment: #76797e;
+  --code-punctuation: #a0a3a8;
+  --code-operator: #a0a3a8;
+}
+
+body.bh-markers-none {
+  --bh-marker-display: none;
+  --bh-marker-offset: 14px;
+  --bh-marker-step: 0px;
+}
+
+body.bh-markers-ramp {
+  --bh-marker-display: block;
+  --bh-marker-offset: 14px;
+  --bh-marker-step: 0px;
+}
+
+body.bh-markers-steps {
+  --bh-marker-display: block;
+  --bh-marker-offset: 14px;
+  --bh-marker-step: 9px;
+}
+
 /* ==========================================================================
    Blue Hour: hand-written rules
    Everything here reads tokens generated from blue-hour.config.json.
@@ -399,6 +909,19 @@ body.theme-dark {
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Text weight ----------
+   Obsidian uses --font-weight for bold and headings but never applies it to
+   ordinary text. Code stays at 400: the code font has no in-between weights,
+   so anything above 400 would jump to its 500. */
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-weight: var(--font-weight);
+}
+.markdown-rendered code,
+.markdown-source-view.mod-cm6 :is(.cm-inline-code, .HyperMD-codeblock) {
+  font-weight: var(--font-normal);
 }
 
 /* ---------- Headings: never fake a bold ----------

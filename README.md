@@ -21,6 +21,17 @@ Blue Hour isn't in Obsidian's community theme browser yet, so install it by hand
 2. Put both files in `<your vault>/.obsidian/themes/Blue Hour/`.
 3. In Obsidian, choose **Blue Hour** under Settings → Appearance → Themes, with the base color scheme set to dark.
 
+## Customize
+
+Install the [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings) community plugin, then open Settings → Style Settings → Blue Hour:
+
+- **Palette:** Dusk (default), Tidewater, Ink or Steel
+- **Contrast:** soft, medium (default) or crisp
+- **Heading markers:** ramp (default), steps or none
+- **Sliders:** background depth, text weight, heading scale and code size
+
+The plugin is optional. Without it you get the defaults. To change fonts or font size, use Settings → Appearance.
+
 ## Recommended settings
 
 - **Font size:** 17px (Settings → Appearance → Font size). The theme doesn't force it.
