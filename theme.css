@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Blue Hour v0.3.0, a calm, medium-contrast dark theme in blues and violets.
+   Blue Hour v0.4.0, a calm, medium-contrast dark theme in blues and violets.
    GENERATED FILE: edit blue-hour.config.json or src/theme.css, then run
    `node scripts/build.mjs`. See DESIGN.md.
 
@@ -238,7 +238,8 @@ body {
   --font-text-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-interface-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-monospace-theme: "OpenMono Kinky", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --bh-font-heading: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --bh-heading-font: "Figtree";
+  --bh-font-heading: var(--bh-heading-font), "Figtree", ui-sans-serif, system-ui, sans-serif;
   --font-weight: var(--bh-weight);
   --bold-modifier: 240;
   --line-height-normal: 1.6;
@@ -434,6 +435,12 @@ settings:
         value: bh-markers-ramp
       - label: Steps
         value: bh-markers-steps
+  - id: bh-heading-font
+    title: Heading font
+    description: Any font installed on this device, by name. Leave blank to use the text font. Obsidian's Appearance settings cover the text, interface and monospace fonts.
+    type: variable-text
+    quotes: true
+    default: Figtree
   - id: bh-depth
     title: Background depth
     description: Shifts every surface darker or lighter. Text stays put.
@@ -997,6 +1004,27 @@ body {
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6):has(.is-collapsed)::before,
 .markdown-source-view.mod-cm6 .cm-line:has(.cm-fold-indicator.is-collapsed)::before {
   opacity: 0;
+}
+
+/* ---------- Line numbers: small, dim, set well off the text ---------- */
+.markdown-source-view.mod-cm6 .cm-gutters {
+  font-family: var(--font-monospace);
+  font-size: 10px;
+  /* Obsidian sets this color with !important. */
+  color: color-mix(in srgb, var(--text-faint) 55%, var(--background-primary)) !important;
+}
+/* Smaller digits ride high, so nudge them down. `top`, not padding: padding
+   would also grow CodeMirror's hidden spacer row. */
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  position: relative;
+  top: 4px;
+}
+/* The gutter is inside the text column, so the negative start margin matches
+   the extra gap to keep the text's width. Main area only: sidebar margins are
+   too narrow for it, and phones set their own gutter margin. */
+body:not(.is-phone) .mod-root .markdown-source-view.mod-cm6 .cm-gutters {
+  margin-inline-start: -30px;
+  margin-inline-end: calc(var(--file-folding-offset) + 30px);
 }
 
 /* ---------- Links: quiet underline that firms up on hover ---------- */

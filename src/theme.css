@@ -100,6 +100,27 @@ body {
   opacity: 0;
 }
 
+/* ---------- Line numbers: small, dim, set well off the text ---------- */
+.markdown-source-view.mod-cm6 .cm-gutters {
+  font-family: var(--font-monospace);
+  font-size: 10px;
+  /* Obsidian sets this color with !important. */
+  color: color-mix(in srgb, var(--text-faint) 55%, var(--background-primary)) !important;
+}
+/* Smaller digits ride high, so nudge them down. `top`, not padding: padding
+   would also grow CodeMirror's hidden spacer row. */
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  position: relative;
+  top: 4px;
+}
+/* The gutter is inside the text column, so the negative start margin matches
+   the extra gap to keep the text's width. Main area only: sidebar margins are
+   too narrow for it, and phones set their own gutter margin. */
+body:not(.is-phone) .mod-root .markdown-source-view.mod-cm6 .cm-gutters {
+  margin-inline-start: -30px;
+  margin-inline-end: calc(var(--file-folding-offset) + 30px);
+}
+
 /* ---------- Links: quiet underline that firms up on hover ---------- */
 .markdown-rendered a:is(.internal-link, .external-link),
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {

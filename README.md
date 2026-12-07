@@ -28,9 +28,10 @@ Install the [Style Settings](https://community.obsidian.md/plugins/obsidian-styl
 - **Palette:** Dusk (default), Tidewater, Ink or Steel
 - **Contrast:** soft, medium (default) or crisp
 - **Heading markers:** ramp (default), steps or none
+- **Heading font:** the name of any font installed on your device (Figtree by default). Leave it blank to match the text font.
 - **Sliders:** background depth, text weight, heading scale and code size
 
-The plugin is optional. Without it you get the defaults. To change fonts or font size, use Settings → Appearance.
+The plugin is optional. Without it you get the defaults. To change the text, interface or monospace font, or the font size, use Settings → Appearance.
 
 ## Recommended settings
 

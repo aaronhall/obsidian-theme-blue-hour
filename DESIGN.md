@@ -115,12 +115,13 @@ Known limit: a vertical line running down an entire section (a "section rail") i
 - **Highlights.** A 24% lavender wash instead of a yellow marker, so highlights never compete with links.
 - **Tables.** Tabular numerals so numbers line up.
 - **Done tasks.** Faint and struck through.
+- **Line numbers.** Meant to be found when wanted and ignored otherwise: 10px in the code font, at 55% of the faint color blended into the page. That is deliberately below text contrast. In the main area on desktop and tablet they sit 30px further out than Obsidian's default, without narrowing the text.
 
 ## User settings
 
-With the [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings) plugin, readers can change palette, contrast, heading markers, background depth, text weight, heading scale and code size. The values in `blue-hour.config.json` are the defaults, and everything described above is the default look. Without the plugin nothing is adjustable and nothing changes.
+With the [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings) plugin, readers can change palette, contrast, heading markers, heading font, background depth, text weight, heading scale and code size. The values in `blue-hour.config.json` are the defaults, and everything described above is the default look. Without the plugin nothing is adjustable and nothing changes.
 
-Fonts aren't offered. Every choice would have to be embedded in `theme.css`, and Obsidian already lets you override fonts with installed ones.
+No other fonts are embedded, because every one would add to `theme.css`. Obsidian's Appearance settings already swap the text, interface and monospace fonts for installed ones, but nothing there reaches headings. The **Heading font** field fills that gap. It's a free-text font name, put first in the heading stack: `var(--bh-heading-font), "Figtree", …`. A name that isn't installed falls through to Figtree. A cleared field leaves the stack starting with a comma, which is invalid, so headings inherit the text font, including any Appearance override. Heading sizes and weights are tuned for Figtree, so other faces may need the heading scale slider.
 
 ## Building and changing things
 

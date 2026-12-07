@@ -145,7 +145,13 @@ export function typographyVars(cfg) {
     "--font-text-theme": stack(f.text, "ui-sans-serif, system-ui, sans-serif"),
     "--font-interface-theme": stack(f.interface ?? f.text, "ui-sans-serif, system-ui, sans-serif"),
     "--font-monospace-theme": stack(f.mono, "ui-monospace, SFMono-Regular, Menlo, monospace"),
-    "--bh-font-heading": f.heading ? stack(f.heading, "ui-sans-serif, system-ui, sans-serif") : "var(--font-text)",
+    // The Style Settings "Heading font" field overrides --bh-heading-font with any
+    // installed font. One that isn't installed falls through to the embedded one;
+    // a cleared field makes the stack invalid, so headings inherit the text font.
+    ...(f.heading ? {
+      "--bh-heading-font": `"${f.heading}"`,
+      "--bh-font-heading": `var(--bh-heading-font), ${stack(f.heading, "ui-sans-serif, system-ui, sans-serif")}`,
+    } : { "--bh-font-heading": "var(--font-text)" }),
     "--font-weight": "var(--bh-weight)",
     "--bold-modifier": cfg.boldModifier ?? 240,
     "--line-height-normal": cfg.lineHeight ?? 1.6,
@@ -351,6 +357,14 @@ function settingsPanel(cfg) {
     ...dropdown("palette", "Palette", PALETTES, cfg.palette),
     ...dropdown("contrast", "Contrast", CONTRASTS, cfg.contrast),
     ...dropdown("markers", "Heading markers", MARKERS, cfg.markers ?? "ramp"),
+    ...(cfg.fonts.heading ? [
+      `  - id: bh-heading-font`,
+      `    title: Heading font`,
+      `    description: Any font installed on this device, by name. Leave blank to use the text font. Obsidian's Appearance settings cover the text, interface and monospace fonts.`,
+      `    type: variable-text`,
+      `    quotes: true`,
+      `    default: ${cfg.fonts.heading}`,
+    ] : []),
     ...Object.entries(SLIDERS).flatMap(slider),
     "*/",
   ].join("\n");
