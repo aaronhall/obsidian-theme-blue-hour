@@ -13,5 +13,11 @@
   "codeScale": 0.86,
   "lineWidth": 38,
   "markers": "ramp",
-  "recommendedFontSize": 17
+  "recommendedFontSize": 17,
+  "highlightLift": 0.12,
+  "highlightChroma": 0.05,
+  "highlightLean": 0.22,
+  "highlightText": "bright",
+  "highlightLinks": "accent",
+  "highlightShape": "slanted"
 }

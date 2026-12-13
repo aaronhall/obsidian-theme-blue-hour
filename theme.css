@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Blue Hour v0.5.0, a calm, medium-contrast dark theme in blues and violets.
+   Blue Hour v0.6.0, a calm, medium-contrast dark theme in blues and violets.
    GENERATED FILE: edit blue-hour.config.json or src/theme.css, then run
    `node scripts/build.mjs`. See DESIGN.md.
 
-   Config: {"palette":"dusk","contrast":"medium","depth":0.015,"fonts":{"text":"Instrument Sans","heading":"Figtree","mono":"OpenMono Kinky"},"weight":430,"headingScale":0.5,"headingSizeAdjust":1,"codeScale":0.86,"lineWidth":38,"markers":"ramp","recommendedFontSize":17}
+   Config: {"palette":"dusk","contrast":"medium","depth":0.015,"fonts":{"text":"Instrument Sans","heading":"Figtree","mono":"OpenMono Kinky"},"weight":430,"headingScale":0.5,"headingSizeAdjust":1,"codeScale":0.86,"lineWidth":38,"markers":"ramp","recommendedFontSize":17,"highlightLift":0.12,"highlightChroma":0.05,"highlightLean":0.22,"highlightText":"bright","highlightLinks":"accent","highlightShape":"slanted"}
 
    Licenses: theme MIT, embedded fonts SIL OFL 1.1. Full notices below.
    ========================================================================== */
@@ -236,6 +236,9 @@ body {
   --bh-heading-scale: 0.5;
   --bh-code-scale: 0.86;
   --bh-line-width: 38;
+  --bh-highlight-lift: 0.12;
+  --bh-highlight-chroma: 0.05;
+  --bh-highlight-lean: 0.22;
   --font-text-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-interface-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-monospace-theme: "OpenMono Kinky", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -291,6 +294,13 @@ body {
   --bh-marker-display: block;
   --bh-marker-offset: 14px;
   --bh-marker-step: 0px;
+  --bh-highlight-text: var(--bh-heading);
+  --bh-highlight-link: var(--link-color);
+  --bh-highlight-link-hover: var(--link-color-hover);
+  --bh-highlight-link-underline: var(--bh-link-underline);
+  --bh-highlight-radius: 3px;
+  --bh-highlight-slanted: 1;
+  --bh-highlight-pad: 1px;
   --hr-thickness: 1px;
   --blockquote-border-thickness: 2px;
   --callout-border-width: 1px;
@@ -348,11 +358,22 @@ body.theme-dark {
   --text-accent: #8ea8ee;
   --text-accent-hover: #9ab5fb;
   --caret-color: #8ea8ee;
-  --text-selection: color-mix(in oklch, #8ea8ee 26%, transparent);
+  --text-selection: color-mix(in oklch, #324ca7 50%, transparent);
   --bh-secondary: #b896df;
   --bh-link-underline: color-mix(in oklch, #8ea8ee 40%, transparent);
   --bh-marker: #8ea8ee;
-  --text-highlight-bg: color-mix(in oklch, #b896df 24%, transparent);
+  --bh-page-l: calc(0.215 + var(--bh-depth));
+  --bh-page-r: calc(25 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-g: calc(28 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-b: calc(38 + (var(--bh-depth) - 0.015) * 244.4444);
+  --bh-highlight-hue: 305;
+  --text-highlight-bg: rgb(from oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) var(--bh-highlight-hue)) calc((r - 0.5 * var(--bh-page-r)) / 0.5) calc((g - 0.5 * var(--bh-page-g)) / 0.5) calc((b - 0.5 * var(--bh-page-b)) / 0.5) / 0.5);
+  --highlight-background-red: rgb(from oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) 18) calc((r - 0.5 * var(--bh-page-r)) / 0.5) calc((g - 0.5 * var(--bh-page-g)) / 0.5) calc((b - 0.5 * var(--bh-page-b)) / 0.5) / 0.5);
+  --highlight-background-orange: rgb(from oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) 55) calc((r - 0.5 * var(--bh-page-r)) / 0.5) calc((g - 0.5 * var(--bh-page-g)) / 0.5) calc((b - 0.5 * var(--bh-page-b)) / 0.5) / 0.5);
+  --highlight-background-yellow: rgb(from oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) 88) calc((r - 0.5 * var(--bh-page-r)) / 0.5) calc((g - 0.5 * var(--bh-page-g)) / 0.5) calc((b - 0.5 * var(--bh-page-b)) / 0.5) / 0.5);
+  --highlight-background-green: rgb(from oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) 150) calc((r - 0.5 * var(--bh-page-r)) / 0.5) calc((g - 0.5 * var(--bh-page-g)) / 0.5) calc((b - 0.5 * var(--bh-page-b)) / 0.5) / 0.5);
+  --highlight-background-blue: rgb(from oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) 250) calc((r - 0.5 * var(--bh-page-r)) / 0.5) calc((g - 0.5 * var(--bh-page-g)) / 0.5) calc((b - 0.5 * var(--bh-page-b)) / 0.5) / 0.5);
+  --highlight-background-purple: rgb(from oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) 300) calc((r - 0.5 * var(--bh-page-r)) / 0.5) calc((g - 0.5 * var(--bh-page-g)) / 0.5) calc((b - 0.5 * var(--bh-page-b)) / 0.5) / 0.5);
   --tag-color: #b896df;
   --tag-color-hover: #b896df;
   --tag-background: color-mix(in oklch, #b896df 13%, transparent);
@@ -481,6 +502,67 @@ settings:
     min: 30
     max: 80
     step: 1
+  - id: bh-highlights
+    title: Highlights
+    type: heading
+    level: 2
+    collapsed: false
+  - id: bh-highlight-text
+    title: Text in highlights
+    type: class-select
+    allowEmpty: false
+    default: bh-highlight-text-bright
+    options:
+      - label: Bright
+        value: bh-highlight-text-bright
+      - label: Normal
+        value: bh-highlight-text-normal
+  - id: bh-highlight-links
+    title: Links in highlights
+    type: class-select
+    allowEmpty: false
+    default: bh-highlight-links-accent
+    options:
+      - label: Accent
+        value: bh-highlight-links-accent
+      - label: Text
+        value: bh-highlight-links-text
+  - id: bh-highlight-shape
+    title: Highlight shape
+    type: class-select
+    allowEmpty: false
+    default: bh-highlight-shape-slanted
+    options:
+      - label: Square
+        value: bh-highlight-shape-square
+      - label: Rounded
+        value: bh-highlight-shape-rounded
+      - label: Slanted
+        value: bh-highlight-shape-slanted
+  - id: bh-highlight-lift
+    title: Highlight lightness
+    description: How much lighter than the page. Higher stands out more; lower keeps text easier to read.
+    type: variable-number-slider
+    default: 0.12
+    min: 0.06
+    max: 0.2
+    step: 0.005
+  - id: bh-highlight-chroma
+    title: Highlight color strength
+    description: 0 is gray.
+    type: variable-number-slider
+    default: 0.05
+    min: 0
+    max: 0.1
+    step: 0.005
+  - id: bh-highlight-lean
+    title: Highlight lean
+    description: How far the ends of Slanted highlights lean, in multiples of the text size.
+    type: variable-number-slider
+    default: 0.22
+    min: 0.05
+    max: 0.4
+    step: 0.01
 */
 
 body.theme-dark.bh-palette-dusk {
@@ -515,11 +597,15 @@ body.theme-dark.bh-palette-dusk {
   --text-accent: #8ea8ee;
   --text-accent-hover: #9ab5fb;
   --caret-color: #8ea8ee;
-  --text-selection: color-mix(in oklch, #8ea8ee 26%, transparent);
+  --text-selection: color-mix(in oklch, #324ca7 50%, transparent);
   --bh-secondary: #b896df;
   --bh-link-underline: color-mix(in oklch, #8ea8ee 40%, transparent);
   --bh-marker: #8ea8ee;
-  --text-highlight-bg: color-mix(in oklch, #b896df 24%, transparent);
+  --bh-page-l: calc(0.215 + var(--bh-depth));
+  --bh-page-r: calc(25 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-g: calc(28 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-b: calc(38 + (var(--bh-depth) - 0.015) * 244.4444);
+  --bh-highlight-hue: 305;
   --tag-color: #b896df;
   --tag-color-hover: #b896df;
   --tag-background: color-mix(in oklch, #b896df 13%, transparent);
@@ -564,11 +650,15 @@ body.theme-dark.bh-palette-tidewater {
   --text-accent: #7ab4ea;
   --text-accent-hover: #86c0f8;
   --caret-color: #7ab4ea;
-  --text-selection: color-mix(in oklch, #7ab4ea 26%, transparent);
+  --text-selection: color-mix(in oklch, #025894 50%, transparent);
   --bh-secondary: #a99ce2;
   --bh-link-underline: color-mix(in oklch, #7ab4ea 40%, transparent);
   --bh-marker: #7ab4ea;
-  --text-highlight-bg: color-mix(in oklch, #a99ce2 24%, transparent);
+  --bh-page-l: calc(0.215 + var(--bh-depth));
+  --bh-page-r: calc(21 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-g: calc(30 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-b: calc(39 + (var(--bh-depth) - 0.015) * 244.4444);
+  --bh-highlight-hue: 292;
   --tag-color: #a99ce2;
   --tag-color-hover: #a99ce2;
   --tag-background: color-mix(in oklch, #a99ce2 13%, transparent);
@@ -613,11 +703,15 @@ body.theme-dark.bh-palette-ink {
   --text-accent: #aa9eee;
   --text-accent-hover: #b6abfc;
   --caret-color: #aa9eee;
-  --text-selection: color-mix(in oklch, #aa9eee 26%, transparent);
+  --text-selection: color-mix(in oklch, #5740a1 50%, transparent);
   --bh-secondary: #73bbe1;
   --bh-link-underline: color-mix(in oklch, #aa9eee 40%, transparent);
   --bh-marker: #aa9eee;
-  --text-highlight-bg: color-mix(in oklch, #73bbe1 24%, transparent);
+  --bh-page-l: calc(0.2 + var(--bh-depth));
+  --bh-page-r: calc(23 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-g: calc(24 + (var(--bh-depth) - 0.015) * 222.2222);
+  --bh-page-b: calc(38 + (var(--bh-depth) - 0.015) * 244.4444);
+  --bh-highlight-hue: 232;
   --tag-color: #73bbe1;
   --tag-color-hover: #73bbe1;
   --tag-background: color-mix(in oklch, #73bbe1 13%, transparent);
@@ -662,11 +756,15 @@ body.theme-dark.bh-palette-steel {
   --text-accent: #8baeee;
   --text-accent-hover: #97bbfb;
   --caret-color: #8baeee;
-  --text-selection: color-mix(in oklch, #8baeee 26%, transparent);
+  --text-selection: color-mix(in oklch, #224fa7 50%, transparent);
   --bh-secondary: #b199de;
   --bh-link-underline: color-mix(in oklch, #8baeee 40%, transparent);
   --bh-marker: #8baeee;
-  --text-highlight-bg: color-mix(in oklch, #b199de 24%, transparent);
+  --bh-page-l: calc(0.22 + var(--bh-depth));
+  --bh-page-r: calc(27 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-g: calc(30 + (var(--bh-depth) - 0.015) * 233.3333);
+  --bh-page-b: calc(35 + (var(--bh-depth) - 0.015) * 244.4444);
+  --bh-highlight-hue: 300;
   --tag-color: #b199de;
   --tag-color-hover: #b199de;
   --tag-background: color-mix(in oklch, #b199de 13%, transparent);
@@ -913,6 +1011,44 @@ body.bh-markers-steps {
   --bh-marker-step: 9px;
 }
 
+body.bh-highlight-text-bright {
+  --bh-highlight-text: var(--bh-heading);
+}
+
+body.bh-highlight-text-normal {
+  --bh-highlight-text: var(--text-normal);
+}
+
+body.bh-highlight-links-accent {
+  --bh-highlight-link: var(--link-color);
+  --bh-highlight-link-hover: var(--link-color-hover);
+  --bh-highlight-link-underline: var(--bh-link-underline);
+}
+
+body.bh-highlight-links-text {
+  --bh-highlight-link: var(--bh-highlight-text);
+  --bh-highlight-link-hover: var(--bh-highlight-text);
+  --bh-highlight-link-underline: color-mix(in srgb, var(--bh-highlight-text) 55%, transparent);
+}
+
+body.bh-highlight-shape-square {
+  --bh-highlight-radius: 0px;
+  --bh-highlight-slanted: 0;
+  --bh-highlight-pad: 0px;
+}
+
+body.bh-highlight-shape-rounded {
+  --bh-highlight-radius: 4px;
+  --bh-highlight-slanted: 0;
+  --bh-highlight-pad: 2px;
+}
+
+body.bh-highlight-shape-slanted {
+  --bh-highlight-radius: 3px;
+  --bh-highlight-slanted: 1;
+  --bh-highlight-pad: 1px;
+}
+
 /* ==========================================================================
    Blue Hour: hand-written rules
    Everything here reads tokens generated from blue-hour.config.json.
@@ -1056,6 +1192,86 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   text-decoration-color: var(--link-unresolved-decoration-color);
 }
 
+/* ---------- Highlights ----------
+   Colors come from the generated variables (see highlightFill in tokens.mjs);
+   text, link and shape choices from the Style Settings dropdowns.
+
+   Text: Obsidian colors highlighted text with --text-normal, so redefining it
+   inside a highlight recolors the text and anything nested in it. */
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) {
+  --text-normal: var(--bh-highlight-text);
+  --bh-link-underline: var(--bh-highlight-link-underline);
+}
+
+/* Links: Obsidian turns internal links in highlights into plain text (Reading
+   view directly; in Live Preview its highlight rule comes after its link rule)
+   but leaves external links alone. Both follow the "Links in highlights" choice. */
+.markdown-rendered mark :is(.internal-link:not(.is-unresolved), .external-link),
+.markdown-source-view.mod-cm6 span.cm-highlight.cm-hmd-internal-link:not(.is-unresolved),
+.markdown-source-view.mod-cm6 span.cm-highlight:is(.cm-link, .cm-url) .cm-underline {
+  color: var(--bh-highlight-link);
+}
+@media (hover: hover) {
+  .markdown-rendered mark :is(.internal-link:not(.is-unresolved), .external-link):hover,
+  .markdown-source-view.mod-cm6 span.cm-highlight.cm-hmd-internal-link:not(.is-unresolved):hover,
+  .markdown-source-view.mod-cm6 span.cm-highlight:is(.cm-link, .cm-url) .cm-underline:hover {
+    color: var(--bh-highlight-link-hover);
+  }
+}
+
+/* Shape: three background layers (left end, middle, right end) instead of a
+   background color, so the ends can lean. Each end is a triangle whose
+   diagonal runs bottom-left to top-right; with no slant the ends are 0 wide.
+   `clone` gives every wrapped line its own ends. Excluded in Live Preview:
+   search matches (they also carry .cm-highlight) and the external-link icon,
+   which is drawn as a background image; both keep Obsidian's flat fill.
+   :where() keeps specificity low so the generated join rules (end of file)
+   can override the per-end variables. */
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):where(:not(.obsidian-search-match-highlight, [contenteditable="false"])) {
+  --bh-hl-fill: var(--highlight-background);
+  --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-highlight-slanted) * 1em);
+  --bh-hl-start: var(--bh-hl-slant);
+  --bh-hl-end: var(--bh-hl-slant);
+  --bh-hl-radius-start: var(--bh-highlight-radius);
+  --bh-hl-radius-end: var(--bh-highlight-radius);
+  --bh-hl-pad-start: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
+  --bh-hl-pad-end: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
+  background-color: transparent;
+  background-image:
+    linear-gradient(to bottom right, transparent 50%, var(--bh-hl-fill) 50%),
+    linear-gradient(var(--bh-hl-fill), var(--bh-hl-fill)),
+    linear-gradient(to top left, transparent 50%, var(--bh-hl-fill) 50%);
+  background-size:
+    var(--bh-hl-start) 100%,
+    calc(100% - var(--bh-hl-start) - var(--bh-hl-end)) 100%,
+    var(--bh-hl-end) 100%;
+  background-position: left top, var(--bh-hl-start) top, right top;
+  background-repeat: no-repeat;
+  border-radius: var(--bh-hl-radius-start) var(--bh-hl-radius-end) var(--bh-hl-radius-end) var(--bh-hl-radius-start);
+  padding-left: var(--bh-hl-pad-start);
+  padding-right: var(--bh-hl-pad-end);
+  margin-left: calc(-1 * var(--bh-hl-pad-start));
+  margin-right: calc(-1 * var(--bh-hl-pad-end));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Fallback for engines without relative color syntax (iOS before 18): plain
+   washes, and the lightness and strength sliders have no effect. */
+@supports not (color: rgb(from red r g b)) {
+  body.theme-dark {
+    --text-highlight-bg: color-mix(in srgb, var(--bh-secondary) 20%, transparent);
+    --highlight-background-red: color-mix(in srgb, var(--color-red) 20%, transparent);
+    --highlight-background-orange: color-mix(in srgb, var(--color-orange) 20%, transparent);
+    --highlight-background-yellow: color-mix(in srgb, var(--color-yellow) 20%, transparent);
+    --highlight-background-green: color-mix(in srgb, var(--color-green) 20%, transparent);
+    --highlight-background-blue: color-mix(in srgb, var(--color-blue) 20%, transparent);
+    --highlight-background-purple: color-mix(in srgb, var(--color-purple) 20%, transparent);
+  }
+}
+
 /* ---------- Callouts: a lighter wash than Obsidian's fixed 10% ---------- */
 .theme-dark .callout {
   background-color: color-mix(in oklch, var(--callout-color) 7%, transparent);
@@ -1065,4 +1281,46 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
 .markdown-rendered table,
 .markdown-source-view.mod-cm6 .cm-table-widget {
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Highlight runs in Live Preview (generated: highlightJoinCss in tokens.mjs) ---------- */
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) + span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight) + span:is(.cm-highlight, .cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight) + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight) {
+  --bh-hl-start: 0px;
+  --bh-hl-radius-start: 0px;
+  --bh-hl-pad-start: 0px;
+}
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):has(+ span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight):has(+ span:is(.cm-highlight, .cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]):not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight):has(+ img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer + span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple:not(.cm-formatting-highlight)) {
+  --bh-hl-end: 0px;
+  --bh-hl-radius-end: 0px;
+  --bh-hl-pad-end: 0px;
 }

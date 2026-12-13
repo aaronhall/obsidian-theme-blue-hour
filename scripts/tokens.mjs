@@ -74,6 +74,18 @@ export const CONTRASTS = {
 export const EXTENDED = { red: 18, orange: 55, yellow: 88, green: 150, cyan: 205, blue: 250, purple: 300, pink: 345 };
 const EXT_L = 0.755, EXT_C = 0.095;
 
+// Highlights and selection. A see-through wash of a light accent lifts the
+// dark page so far that text on it loses about half its contrast, so instead
+// each highlight targets a dark fill a set lightness step above the page
+// (highlightLift, highlightChroma). It's emitted half transparent, with the
+// color chosen so the result over the page lands on that target, because
+// CodeMirror draws Live Preview's selection behind the text and a solid
+// highlight would hide it. The selection is a deep, saturated version of the
+// accent for the same reason.
+export const HIGHLIGHT_ALPHA = 0.5;
+export const SELECTION = { L: 0.45, C: 0.15, alpha: 0.5 };
+const HIGHLIGHT_COLORS = ["red", "orange", "yellow", "green", "blue", "purple"];
+
 // Slider ranges offered through the Style Settings plugin. Defaults come from
 // blue-hour.config.json. Weight starts at 400, the lightest Instrument Sans has.
 const SLIDERS = {
@@ -82,6 +94,43 @@ const SLIDERS = {
   headingScale: { variable: "--bh-heading-scale", title: "Heading scale", description: "How much bigger headings are than body text.", min: 0.5, max: 1.6, step: 0.05 },
   codeScale:    { variable: "--bh-code-scale", title: "Code size", description: "Relative to body text.", min: 0.74, max: 1, step: 0.01 },
   lineWidth:    { variable: "--bh-line-width", title: "Content width", description: "In multiples of the text size. Applies when Readable line length is on in Editor settings.", min: 30, max: 80, step: 1 },
+};
+// Shown under their own heading in Style Settings.
+const HIGHLIGHT_SLIDERS = {
+  highlightLift:   { variable: "--bh-highlight-lift", title: "Highlight lightness", description: "How much lighter than the page. Higher stands out more; lower keeps text easier to read.", min: 0.06, max: 0.2, step: 0.005 },
+  highlightChroma: { variable: "--bh-highlight-chroma", title: "Highlight color strength", description: "0 is gray.", min: 0, max: 0.1, step: 0.005 },
+  highlightLean:   { variable: "--bh-highlight-lean", title: "Highlight lean", description: "How far the ends of Slanted highlights lean, in multiples of the text size.", min: 0.05, max: 0.4, step: 0.01 },
+};
+
+// Highlight dropdowns. Values resolve on <body>, so referring to body-level
+// variables here is safe even where highlights redefine them.
+const HIGHLIGHT_TEXT = {
+  bright: { "--bh-highlight-text": "var(--bh-heading)" },
+  normal: { "--bh-highlight-text": "var(--text-normal)" },
+};
+const HIGHLIGHT_LINKS = {
+  accent: {
+    "--bh-highlight-link": "var(--link-color)",
+    "--bh-highlight-link-hover": "var(--link-color-hover)",
+    "--bh-highlight-link-underline": "var(--bh-link-underline)",
+  },
+  text: {
+    "--bh-highlight-link": "var(--bh-highlight-text)",
+    "--bh-highlight-link-hover": "var(--bh-highlight-text)",
+    "--bh-highlight-link-underline": "color-mix(in srgb, var(--bh-highlight-text) 55%, transparent)",
+  },
+};
+// slanted: whether the ends lean (by the lean slider); pad: breathing room
+// beyond the slant. Padding is offset by a negative margin, so switching
+// shapes never reflows text.
+const HIGHLIGHT_SHAPES = {
+  square:  { "--bh-highlight-radius": "0px", "--bh-highlight-slanted": "0", "--bh-highlight-pad": "0px" },
+  rounded: { "--bh-highlight-radius": "4px", "--bh-highlight-slanted": "0", "--bh-highlight-pad": "2px" },
+  slanted: { "--bh-highlight-radius": "3px", "--bh-highlight-slanted": "1", "--bh-highlight-pad": "1px" },
+};
+const choice = (set, name, key) => {
+  if (!set[name]) throw new Error(`${key} "${name}" isn't in the theme yet (have: ${Object.keys(set).join(", ")})`);
+  return set[name];
 };
 
 /* ------------------------------------------------------------------ */
@@ -125,6 +174,28 @@ export function palette(cfg) {
   return c;
 }
 
+// What highlights and the selection look like over the page, as opaque colors
+// (plus `selectionColor`, the translucent source). `default` is ==plain==
+// highlighting; the rest are Obsidian's colored ones.
+export function highlights(cfg) {
+  const c = palette(cfg);
+  const fill = (h) => color(c.editor.L + cfg.highlightLift, cfg.highlightChroma, h);
+  const out = { default: fill(c.secondary.h) };
+  for (const name of HIGHLIGHT_COLORS) out[name] = fill(EXTENDED[name]);
+  out.selectionColor = color(SELECTION.L, SELECTION.C, c.accent.h);
+  out.selection = blend(out.selectionColor.hex, SELECTION.alpha, c.editor.hex);
+  return out;
+}
+
+// sRGB channels 0..1 <-> hex, and alpha compositing the way browsers do it.
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+export function blend(fgHex, alpha, bgHex) {
+  const bg = channels(bgHex);
+  const rgb = channels(fgHex).map((v, i) => v * alpha + bg[i] * (1 - alpha));
+  return { lin: rgb.map(toLinear), hex: "#" + rgb.map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("") };
+}
+
 /* ------------------------------------------------------------------ */
 /* Obsidian variables                                                   */
 /* ------------------------------------------------------------------ */
@@ -141,7 +212,7 @@ export function typographyVars(cfg) {
   const weight = (level) => cfg.headingWeight ?? [680, 660, 640, 620, 620, 650, 600][level];
   return {
     // Adjustable values. Style Settings overrides these.
-    ...Object.fromEntries(Object.entries(SLIDERS).map(([key, s]) => [s.variable, cfg[key] ?? 0])),
+    ...Object.fromEntries(Object.entries({ ...SLIDERS, ...HIGHLIGHT_SLIDERS }).map(([key, s]) => [s.variable, cfg[key] ?? 0])),
 
     "--font-text-theme": stack(f.text, "ui-sans-serif, system-ui, sans-serif"),
     "--font-interface-theme": stack(f.interface ?? f.text, "ui-sans-serif, system-ui, sans-serif"),
@@ -185,6 +256,9 @@ export function typographyVars(cfg) {
     "--h6-letter-spacing": ".06em", "--h6-color": "var(--text-faint)", "--h6-line-height": 1.4,
 
     ...markerVars(cfg.markers),
+    ...choice(HIGHLIGHT_TEXT, cfg.highlightText, "highlightText"),
+    ...choice(HIGHLIGHT_LINKS, cfg.highlightLinks, "highlightLinks"),
+    ...choice(HIGHLIGHT_SHAPES, cfg.highlightShape, "highlightShape"),
 
     "--hr-thickness": "1px",
     "--blockquote-border-thickness": "2px",
@@ -207,15 +281,30 @@ export function typographyVars(cfg) {
 // line in depth: exact at the configured depth, within 1/255 of the true OKLCH
 // color across the slider's range. It has to compute to rgb(), because Obsidian
 // mobile can't parse oklch() when it colors the status bar.
-function surfaces(cfg) {
+function surfaceChannels(cfg) {
   const { min, max } = SLIDERS.depth;
   const depth = cfg.depth ?? 0;
   const [lo, mid, hi] = [min, depth, max].map((d) => palette({ ...cfg, depth: d }));
   const channels = (c) => c.rgb.split(", ").map(Number);
   return (name) => {
     const [a, m, b] = [lo, mid, hi].map((set) => channels(set[name]));
-    return `rgb(${m.map((v, i) => `calc(${v} + (var(--bh-depth) - ${depth}) * ${num((b[i] - a[i]) / (max - min))})`).join(" ")})`;
+    return m.map((v, i) => `calc(${v} + (var(--bh-depth) - ${depth}) * ${num((b[i] - a[i]) / (max - min))})`);
   };
+}
+function surfaces(cfg) {
+  const ch = surfaceChannels(cfg);
+  return (name) => `rgb(${ch(name).join(" ")})`;
+}
+
+// A highlight fill computed in CSS, so the lightness and color-strength
+// sliders apply live: the target OKLCH color, then the translucent color that
+// lands on it over the page (relative color syntax; see the @supports fallback
+// in src/theme.css).
+function highlightFill(hue) {
+  const a = HIGHLIGHT_ALPHA;
+  const target = `oklch(calc(var(--bh-page-l) + var(--bh-highlight-lift)) var(--bh-highlight-chroma) ${hue})`;
+  const ch = (k) => `calc((${k} - ${num(1 - a)} * var(--bh-page-${k})) / ${a})`;
+  return `rgb(from ${target} ${ch("r")} ${ch("g")} ${ch("b")} / ${a})`;
 }
 
 // Heading marker styles. offset = distance of the H6 bar from the text;
@@ -233,7 +322,9 @@ function markerVars(style = "ramp") {
 // Dark-mode colors.
 export function colorVars(cfg) {
   const c = palette(cfg);
+  const hl = highlights(cfg);
   const s = surfaces(cfg);
+  const page = surfaceChannels(cfg)("editor");
   const v = {
     // Obsidian's neutral ramp. Most UI surfaces derive from these, so
     // re-tinting the ramp re-tints everything we don't style by hand.
@@ -282,12 +373,20 @@ export function colorVars(cfg) {
     "--text-accent": c.accent.hex,
     "--text-accent-hover": c.accent1.hex,
     "--caret-color": c.accent.hex,
-    "--text-selection": mix(c.accent.hex, 26),
+    "--text-selection": mix(hl.selectionColor.hex, SELECTION.alpha * 100),
     "--bh-secondary": c.secondary.hex,
     "--bh-link-underline": mix(c.accent.hex, 40),
     "--bh-marker": c.accent.hex,
 
-    "--text-highlight-bg": mix(c.secondary.hex, 24),
+    // Highlights (see highlightFill). The page lightness and channels follow
+    // the depth slider.
+    "--bh-page-l": `calc(${PALETTES[cfg.palette].bg} + var(--bh-depth))`,
+    "--bh-page-r": page[0],
+    "--bh-page-g": page[1],
+    "--bh-page-b": page[2],
+    "--bh-highlight-hue": num(c.secondary.h),
+    "--text-highlight-bg": highlightFill("var(--bh-highlight-hue)"),
+    ...Object.fromEntries(HIGHLIGHT_COLORS.map((name) => [`--highlight-background-${name}`, highlightFill(EXTENDED[name])])),
     "--tag-color": c.secondary.hex,
     "--tag-color-hover": c.secondary.hex,
     "--tag-background": mix(c.secondary.hex, 13),
@@ -367,7 +466,48 @@ function settingsPanel(cfg) {
       `    default: ${cfg.fonts.heading}`,
     ] : []),
     ...Object.entries(SLIDERS).flatMap(slider),
+    `  - id: bh-highlights`,
+    `    title: Highlights`,
+    `    type: heading`,
+    `    level: 2`,
+    `    collapsed: false`,
+    ...dropdown("highlight-text", "Text in highlights", HIGHLIGHT_TEXT, cfg.highlightText),
+    ...dropdown("highlight-links", "Links in highlights", HIGHLIGHT_LINKS, cfg.highlightLinks),
+    ...dropdown("highlight-shape", "Highlight shape", HIGHLIGHT_SHAPES, cfg.highlightShape),
+    ...Object.entries(HIGHLIGHT_SLIDERS).flatMap(slider),
     "*/",
+  ].join("\n");
+}
+
+// Live Preview renders one highlight as several spans, split wherever the
+// formatting inside changes, and only the outer ends of that run should get a
+// shape. Each piece of hidden markup (==, **, [[, ](url)) leaves a group of
+// three elements between spans: buffer image, empty non-editable span, buffer
+// image. One or two groups between two highlight spans of the same color are
+// treated as one highlight. Separate highlights always have at least two groups
+// (closing and opening ==), and CSS can't see the plain text between them, so
+// two same-color highlights with only plain text between get square facing
+// ends; that beats the alternative, overlapping ends inside one highlight.
+// Visible markers (the cursor is in the highlight) sit directly next to the
+// text spans, and a closing marker next to an opening one means two highlights.
+export function highlightJoinCss() {
+  const P = ".markdown-source-view.mod-cm6 ";
+  const H = "span:is(.cm-highlight, .cm-formatting-highlight)";
+  const T = 'img.cm-widgetBuffer + [contenteditable="false"] + img.cm-widgetBuffer';
+  const notMarker = ":not(.cm-formatting-highlight)";
+  const colors = [':not([class*="cm-highlight-"])', ...HIGHLIGHT_COLORS.map((c) => `.cm-highlight-${c}`)];
+  const gaps = [T, `${T} + ${T}`];
+  const start = [`${P}${H} + ${H}${notMarker}`, `${P}${H}${notMarker} + ${H}`];
+  const end = [`${P}${H}:has(+ ${H}${notMarker})`, `${P}${H}${notMarker}:has(+ ${H})`];
+  for (const k of colors) for (const gap of gaps) {
+    const piece = `${H}${k}${notMarker}`;
+    start.push(`${P}${piece} + ${gap} + ${piece}`);
+    end.push(`${P}${piece}:has(+ ${gap} + ${piece})`);
+  }
+  return [
+    `/* ---------- Highlight runs in Live Preview (generated: highlightJoinCss in tokens.mjs) ---------- */`,
+    `${start.join(",\n")} {\n  --bh-hl-start: 0px;\n  --bh-hl-radius-start: 0px;\n  --bh-hl-pad-start: 0px;\n}`,
+    `${end.join(",\n")} {\n  --bh-hl-end: 0px;\n  --bh-hl-radius-end: 0px;\n  --bh-hl-pad-end: 0px;\n}`,
   ].join("\n");
 }
 
@@ -388,5 +528,8 @@ export function settingsCss(cfg) {
     ...palettes.flatMap((p, i) => contrasts.map((k, j) =>
       block(`body.theme-dark.bh-palette-${p}.bh-contrast-${k}`, pick(sets[i][j], byContrast)))),
     ...Object.entries(MARKERS).map(([name, vars]) => block(`body.bh-markers-${name}`, vars)),
+    ...Object.entries(HIGHLIGHT_TEXT).map(([name, vars]) => block(`body.bh-highlight-text-${name}`, vars)),
+    ...Object.entries(HIGHLIGHT_LINKS).map(([name, vars]) => block(`body.bh-highlight-links-${name}`, vars)),
+    ...Object.entries(HIGHLIGHT_SHAPES).map(([name, vars]) => block(`body.bh-highlight-shape-${name}`, vars)),
   ].join("\n\n");
 }

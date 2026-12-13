@@ -141,6 +141,86 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   text-decoration-color: var(--link-unresolved-decoration-color);
 }
 
+/* ---------- Highlights ----------
+   Colors come from the generated variables (see highlightFill in tokens.mjs);
+   text, link and shape choices from the Style Settings dropdowns.
+
+   Text: Obsidian colors highlighted text with --text-normal, so redefining it
+   inside a highlight recolors the text and anything nested in it. */
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) {
+  --text-normal: var(--bh-highlight-text);
+  --bh-link-underline: var(--bh-highlight-link-underline);
+}
+
+/* Links: Obsidian turns internal links in highlights into plain text (Reading
+   view directly; in Live Preview its highlight rule comes after its link rule)
+   but leaves external links alone. Both follow the "Links in highlights" choice. */
+.markdown-rendered mark :is(.internal-link:not(.is-unresolved), .external-link),
+.markdown-source-view.mod-cm6 span.cm-highlight.cm-hmd-internal-link:not(.is-unresolved),
+.markdown-source-view.mod-cm6 span.cm-highlight:is(.cm-link, .cm-url) .cm-underline {
+  color: var(--bh-highlight-link);
+}
+@media (hover: hover) {
+  .markdown-rendered mark :is(.internal-link:not(.is-unresolved), .external-link):hover,
+  .markdown-source-view.mod-cm6 span.cm-highlight.cm-hmd-internal-link:not(.is-unresolved):hover,
+  .markdown-source-view.mod-cm6 span.cm-highlight:is(.cm-link, .cm-url) .cm-underline:hover {
+    color: var(--bh-highlight-link-hover);
+  }
+}
+
+/* Shape: three background layers (left end, middle, right end) instead of a
+   background color, so the ends can lean. Each end is a triangle whose
+   diagonal runs bottom-left to top-right; with no slant the ends are 0 wide.
+   `clone` gives every wrapped line its own ends. Excluded in Live Preview:
+   search matches (they also carry .cm-highlight) and the external-link icon,
+   which is drawn as a background image; both keep Obsidian's flat fill.
+   :where() keeps specificity low so the generated join rules (end of file)
+   can override the per-end variables. */
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):where(:not(.obsidian-search-match-highlight, [contenteditable="false"])) {
+  --bh-hl-fill: var(--highlight-background);
+  --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-highlight-slanted) * 1em);
+  --bh-hl-start: var(--bh-hl-slant);
+  --bh-hl-end: var(--bh-hl-slant);
+  --bh-hl-radius-start: var(--bh-highlight-radius);
+  --bh-hl-radius-end: var(--bh-highlight-radius);
+  --bh-hl-pad-start: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
+  --bh-hl-pad-end: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
+  background-color: transparent;
+  background-image:
+    linear-gradient(to bottom right, transparent 50%, var(--bh-hl-fill) 50%),
+    linear-gradient(var(--bh-hl-fill), var(--bh-hl-fill)),
+    linear-gradient(to top left, transparent 50%, var(--bh-hl-fill) 50%);
+  background-size:
+    var(--bh-hl-start) 100%,
+    calc(100% - var(--bh-hl-start) - var(--bh-hl-end)) 100%,
+    var(--bh-hl-end) 100%;
+  background-position: left top, var(--bh-hl-start) top, right top;
+  background-repeat: no-repeat;
+  border-radius: var(--bh-hl-radius-start) var(--bh-hl-radius-end) var(--bh-hl-radius-end) var(--bh-hl-radius-start);
+  padding-left: var(--bh-hl-pad-start);
+  padding-right: var(--bh-hl-pad-end);
+  margin-left: calc(-1 * var(--bh-hl-pad-start));
+  margin-right: calc(-1 * var(--bh-hl-pad-end));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Fallback for engines without relative color syntax (iOS before 18): plain
+   washes, and the lightness and strength sliders have no effect. */
+@supports not (color: rgb(from red r g b)) {
+  body.theme-dark {
+    --text-highlight-bg: color-mix(in srgb, var(--bh-secondary) 20%, transparent);
+    --highlight-background-red: color-mix(in srgb, var(--color-red) 20%, transparent);
+    --highlight-background-orange: color-mix(in srgb, var(--color-orange) 20%, transparent);
+    --highlight-background-yellow: color-mix(in srgb, var(--color-yellow) 20%, transparent);
+    --highlight-background-green: color-mix(in srgb, var(--color-green) 20%, transparent);
+    --highlight-background-blue: color-mix(in srgb, var(--color-blue) 20%, transparent);
+    --highlight-background-purple: color-mix(in srgb, var(--color-purple) 20%, transparent);
+  }
+}
+
 /* ---------- Callouts: a lighter wash than Obsidian's fixed 10% ---------- */
 .theme-dark .callout {
   background-color: color-mix(in oklch, var(--callout-color) 7%, transparent);

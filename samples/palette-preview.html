@@ -163,7 +163,7 @@ main { padding: 28px 24px 80px; max-width: 1320px; margin: 0 auto; }
 .note a:hover { text-decoration-color: var(--text-accent); }
 .note a.unresolved { opacity: .65; text-decoration-style: dashed; }
 .note a.external::after { content: "↗"; font-size: .75em; margin-left: 2px; vertical-align: .15em; color: var(--text-faint); }
-.note mark { background: var(--text-highlight-bg); color: inherit; padding: .05em .15em; border-radius: 3px; }
+.note mark { background: var(--text-highlight-bg); color: var(--text-heading); padding: .05em .15em; border-radius: 3px; }
 .note code { font-family: var(--font-mono); font-size: calc(var(--code-scale, .86) * 1em); background: var(--code-background); border: 1px solid var(--border-subtle); padding: .12em .38em; border-radius: 4px; color: var(--code-normal); }
 .note del { color: var(--text-faint); text-decoration-color: var(--text-faint); }
 .tag { color: var(--tag-color); background: var(--tag-bg); padding: .1em .55em; border-radius: 999px; font-size: .86em; font-weight: 500; text-decoration: none; white-space: nowrap; }
@@ -314,7 +314,7 @@ main { padding: 28px 24px 80px; max-width: 1320px; margin: 0 auto; }
 
         <p>The blue hour is the stretch of twilight when the sun sits just below the horizon and the sky turns a deep, even indigo. Nothing is harsh. Edges soften, and the light that remains is <em>cool, diffuse, and quiet</em>. That is the feeling a reading environment should have: <strong>calm enough to disappear</strong>, so the words are the only thing left.</p>
 
-        <p>This note links to <a>Color science</a>, to a page that <a class="unresolved">doesn't exist yet</a>, and out to the <a class="external">OKLCH explainer</a>. Inline code looks like <code>oklch(0.74 0.11 268)</code>, and a <mark>highlighted passage</mark> should read as a gentle wash rather than a marker stroke.<span class="fn">1</span> Here is a <span class="sel">selected phrase</span> and a caret<span class="caret"></span>.</p>
+        <p>This note links to <a>Color science</a>, to a page that <a class="unresolved">doesn't exist yet</a>, and out to the <a class="external">OKLCH explainer</a>. Inline code looks like <code>oklch(0.74 0.11 268)</code>, and a <mark>highlighted passage</mark> should read as a deep band of color rather than a marker stroke.<span class="fn">1</span> Here is a <span class="sel">selected phrase</span> and a caret<span class="caret"></span>.</p>
 
         <h1>Principles</h1>
         <p>Color carries meaning. Typography carries hierarchy. When those jobs get mixed up, a page starts to shout.</p>
@@ -403,7 +403,7 @@ main { padding: 28px 24px 80px; max-width: 1320px; margin: 0 auto; }
         <p>Adjacent siblings, one line apart.</p>
 
         <hr>
-        <div class="footnotes">1. Highlights use the secondary violet at low opacity, so they never compete with links.</div>
+        <div class="footnotes">1. Highlights are a dark violet fill just above the page, so text and links on them stay readable.</div>
       </article>
     </section>
 
@@ -518,6 +518,10 @@ function build(p, ctr, depth = 0) {
     "text-heading":           n(Math.min(t.normal + 0.05, 0.93), 0.6),
     "accent":                 color(...p.accent),
     "secondary":              color(...p.secondary),
+    // Highlights: a dark fill 0.12 above the page; selection: a deep accent at 50%.
+    // (theme: HIGHLIGHT / SELECTION in scripts/tokens.mjs)
+    "highlight":              color(p.bg + 0.12, 0.05, p.secondary[2]),
+    "selection":              color(0.45, 0.15, p.accent[2]),
   };
   for (const [name, h] of EXTENDED) tok["color-" + name] = color(EXT_L, EXT_C, h);
   return tok;
@@ -533,7 +537,7 @@ function apply() {
   const map = {
     "text-accent": A, "interactive-accent": A, "caret": A,
     "accent-underline": mix(A, 40), "accent-bg": mix(A, 16), "accent-border": mix(A, 45),
-    "text-selection": mix(A, 26), "text-highlight-bg": mix(S, 24),
+    "text-selection": mix(tok.selection.hex, 50), "text-highlight-bg": tok.highlight.hex,
     "tag-color": S, "tag-bg": mix(S, 13),
     "list-marker": tok["text-faint"].hex, "blockquote-border": mix(S, 55),
     "code-normal": tok["text-normal"].hex, "code-comment": tok["text-faint"].hex,

@@ -108,7 +108,9 @@ ${decls(colorVars)}
 /* ---------- Settings (Style Settings plugin) ---------- */
 ${tokens.settingsCss(cfg)}
 
-${src}`;
+${src}
+${tokens.highlightJoinCss()}
+`;
 
   await writeFile(r("theme.css"), css);
   await mkdir(vaultThemeDir, { recursive: true });
@@ -120,6 +122,16 @@ ${src}`;
     `[${new Date().toLocaleTimeString()}] theme.css ${(css.length / 1024).toFixed(0)} KB ` +
     `(fonts ${(fonts.bytes / 1024).toFixed(0)} KB raw) · editor ${c.editor.hex} · ` +
     `contrast body ${ratio("normal")} muted ${ratio("muted")} faint ${ratio("faint")} accent ${ratio("accent")}`
+  );
+  // Worst case across highlight colors: highlight text and links, and the
+  // selection drawn over a highlight (Reading view stacks it on top).
+  const hl = tokens.highlights(cfg);
+  const fills = Object.entries(hl).filter(([k]) => !k.startsWith("selection")).map(([, v]) => v);
+  const worst = (fg, bgs) => Math.min(...bgs.map((b) => tokens.contrast(fg, b))).toFixed(2);
+  const selected = fills.map((f) => tokens.blend(hl.selectionColor.hex, tokens.SELECTION.alpha, f.hex));
+  console.log(
+    `  highlights text ${worst(c.heading, fills)} link ${worst(c.accent, fills)} · ` +
+    `selection text ${worst(c.normal, [hl.selection])} · selected highlight text ${worst(c.heading, selected)} link ${worst(c.accent, selected)}`
   );
 }
 
