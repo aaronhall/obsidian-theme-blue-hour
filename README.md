@@ -29,7 +29,7 @@ Install the [Style Settings](https://community.obsidian.md/plugins/obsidian-styl
 - **Contrast:** soft, medium (default) or crisp
 - **Heading markers:** ramp (default), steps or none
 - **Heading font:** the name of any font installed on your device (Figtree by default). Leave it blank to match the text font.
-- **Sliders:** background depth, text weight, heading scale and code size
+- **Sliders:** background depth, text weight, heading scale, code size and content width (applies when "Readable line length" is on)
 
 The plugin is optional. Without it you get the defaults. To change the text, interface or monospace font, or the font size, use Settings → Appearance.
 
@@ -38,7 +38,7 @@ The plugin is optional. Without it you get the defaults. To change the text, int
 - **Font size:** 17px (Settings → Appearance → Font size). The theme doesn't force it.
 - **Accent color:** the theme sets its own, so Obsidian's accent color picker has no effect.
 
-For a wider text column, add this as a [CSS snippet](https://help.obsidian.md/snippets) (it applies when "Readable line length" is on):
+For a wider text column without Style Settings, add this as a [CSS snippet](https://help.obsidian.md/snippets) (it applies when "Readable line length" is on, and overrides the content width slider):
 
 ```css
 body {

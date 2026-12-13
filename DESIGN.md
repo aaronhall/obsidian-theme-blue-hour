@@ -81,7 +81,7 @@ These replace Obsidian's `--color-*` (and `--color-*-rgb`), so callouts, the gra
 All three are embedded in `theme.css` (SIL Open Font License), trimmed to Latin characters.
 
 - **Size.** 17px recommended (set in Settings → Appearance → Font size; the theme doesn't force it).
-- **Line height** 1.6. **Line length** 38 × body font size (646px at 17px, about 70 characters) when "Readable line length" is on. Measured against body text size, not `em`, so code and heading lines in Live Preview get the same width as body text. Widen it with `lineWidth` in the config, or per-vault with a snippet (see the README).
+- **Line height** 1.6. **Line length** 38 × body font size (646px at 17px, about 70 characters) when "Readable line length" is on. Measured against body text size, not `em`, so code and heading lines in Live Preview get the same width as body text. `lineWidth` in the config sets the default; readers can change it with the content width slider (30 to 80) or a snippet (see the README).
 - **Dark-mode rendering.** Grayscale antialiasing on macOS so light-on-dark text doesn't look heavier than its weight.
 - **Letter spacing** stays at 0 for body and code. Any non-zero letter spacing makes Chromium turn off code ligatures.
 
@@ -119,7 +119,7 @@ Known limit: a vertical line running down an entire section (a "section rail") i
 
 ## User settings
 
-With the [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings) plugin, readers can change palette, contrast, heading markers, heading font, background depth, text weight, heading scale and code size. The values in `blue-hour.config.json` are the defaults, and everything described above is the default look. Without the plugin nothing is adjustable and nothing changes.
+With the [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings) plugin, readers can change palette, contrast, heading markers, heading font, background depth, text weight, heading scale, code size and content width. The values in `blue-hour.config.json` are the defaults, and everything described above is the default look. Without the plugin nothing is adjustable and nothing changes.
 
 No other fonts are embedded, because every one would add to `theme.css`. Obsidian's Appearance settings already swap the text, interface and monospace fonts for installed ones, but nothing there reaches headings. The **Heading font** field fills that gap. It's a free-text font name, put first in the heading stack: `var(--bh-heading-font), "Figtree", …`. A name that isn't installed falls through to Figtree. A cleared field leaves the stack starting with a comma, which is invalid, so headings inherit the text font, including any Appearance override. Heading sizes and weights are tuned for Figtree, so other faces may need the heading scale slider.
 

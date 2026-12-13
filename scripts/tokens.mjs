@@ -81,6 +81,7 @@ const SLIDERS = {
   weight:       { variable: "--bh-weight", title: "Text weight", min: 400, max: 500, step: 10 },
   headingScale: { variable: "--bh-heading-scale", title: "Heading scale", description: "How much bigger headings are than body text.", min: 0.5, max: 1.6, step: 0.05 },
   codeScale:    { variable: "--bh-code-scale", title: "Code size", description: "Relative to body text.", min: 0.74, max: 1, step: 0.01 },
+  lineWidth:    { variable: "--bh-line-width", title: "Content width", description: "In multiples of the text size. Applies when Readable line length is on in Editor settings.", min: 30, max: 80, step: 1 },
 };
 
 /* ------------------------------------------------------------------ */
@@ -158,7 +159,7 @@ export function typographyVars(cfg) {
     // In body-text ems, but resolved against --font-text-size rather than `em`:
     // Live Preview applies max-width per line, so a plain `em` would make code
     // lines (smaller font) narrower and heading lines wider than the text.
-    "--file-line-width": `calc(var(--font-text-size) * ${cfg.lineWidth ?? 38})`,
+    "--file-line-width": "calc(var(--font-text-size) * var(--bh-line-width))",
     "--heading-spacing": "2em",
     "--code-size": "calc(var(--bh-code-scale) * 1em)",
 
