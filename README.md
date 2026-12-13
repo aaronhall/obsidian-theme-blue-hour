@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.svg" width="96" height="96" alt="Blue Hour logo"></p>
+
 # Blue Hour
 
 A calm, medium-contrast dark theme for [Obsidian](https://obsidian.md), in blues and violets.

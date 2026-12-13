@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">Blue Hour</title>
+  <defs>
+    <linearGradient id="sun" x1="0" y1="52" x2="0" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#aec3f9"/>
+      <stop offset=".55" stop-color="#8ea8ee"/>
+      <stop offset="1" stop-color="#b896df"/>
+    </linearGradient>
+    <mask id="slices">
+      <rect x="0" y="52" width="256" height="58" fill="#fff"/>
+      <rect x="0" y="117" width="256" height="20" fill="#fff"/>
+      <rect x="0" y="144" width="256" height="13" fill="#fff"/>
+      <rect x="0" y="164" width="256" height="8" fill="#fff"/>
+      <rect x="0" y="179" width="256" height="4" fill="#fff"/>
+    </mask>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#131a39"/>
+  <circle cx="128" cy="140" r="88" fill="url(#sun)" mask="url(#slices)"/>
+  <rect x="40" y="196" width="176" height="3" rx="1.5" fill="#8ea8ee" opacity=".45"/>
+</svg>
