@@ -235,7 +235,9 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   --bh-hl-edge-2-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-edge-2) + 1) * var(--bh-hl-edge-2-w));
   --bh-hl-noise-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-noise) + 1) * var(--bh-pen-noise-width));
 
-  --bh-hl-fill: var(--highlight-background);
+  /* Struck highlights lower this (see Strikethrough below). */
+  --bh-hl-strength: 1;
+  --bh-hl-fill: color-mix(in srgb, var(--highlight-background) calc(var(--bh-hl-strength) * 100%), transparent);
   --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-hl-lean) * var(--bh-highlight-slanted) * 1em);
   --bh-hl-start: var(--bh-hl-slant);
   --bh-hl-end: var(--bh-hl-slant);
@@ -347,6 +349,52 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   margin-right: calc(-1 * var(--bh-hl-pad-end));
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* ---------- Strikethrough and finished tasks ----------
+   Struck text fades toward the faint color by --bh-strike-fade, relative to
+   whatever color it had (headings stay brighter than body text). Obsidian
+   fades finished tasks through --checklist-done-color (tokens.mjs), the same
+   way. Links, code and tags keep their own colors, as they do in Obsidian's
+   finished tasks.
+
+   A strike drawn by a parent (a finished task, or <del> around other
+   elements) is always painted in the parent's color, so it matches its text.
+
+   Highlights inside either fade too: their text by the same amount, their
+   fill to --bh-strike-highlight, and they drop the ink streaks, which have a
+   fixed strength. Reading view nests <del> and <mark> either way round; a
+   highlight counts as struck when the strike is around it or is all of it
+   (CSS can't see plain text beside the <del>, so "==~~a~~ b==" counts too).
+   Live Preview puts both classes on the same span. */
+.markdown-rendered :is(del, s) {
+  color: color-mix(in oklab, currentColor, var(--text-faint) calc(var(--bh-strike-fade) * 100%));
+}
+.markdown-source-view.mod-cm6 .cm-strikethrough:not(.cm-highlight, .cm-formatting-highlight, .cm-hmd-internal-link, .cm-link, .cm-url, .cm-inline-code, .cm-hashtag) {
+  color: color-mix(in oklab, currentColor, var(--text-faint) calc(var(--bh-strike-fade) * 100%));
+}
+/* Already faded by the task. */
+.markdown-rendered ul > li.task-list-item:is([data-task="x"], [data-task="X"]) :is(del, s),
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="x"], [data-task="X"]) .cm-strikethrough:not(.cm-highlight, .cm-formatting-highlight, .cm-hmd-internal-link, .cm-link, .cm-url, .cm-inline-code, .cm-hashtag) {
+  color: inherit;
+}
+.markdown-rendered :is(del, s),
+.markdown-source-view.mod-cm6 .cm-strikethrough {
+  text-decoration-thickness: calc(var(--bh-strike-thickness) * 1em);
+}
+.markdown-rendered ul > li.task-list-item:is([data-task="x"], [data-task="X"]) mark,
+.markdown-rendered :is(del, s) mark,
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="x"], [data-task="X"]) span:is(.cm-highlight, .cm-formatting-highlight):not(.obsidian-search-match-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-strikethrough:not(.obsidian-search-match-highlight) {
+  --text-normal: color-mix(in oklab, var(--bh-highlight-text), var(--text-faint) calc(var(--bh-strike-fade) * 100%));
+}
+.markdown-rendered ul > li.task-list-item:is([data-task="x"], [data-task="X"]) mark,
+.markdown-rendered :is(del, s) mark,
+.markdown-rendered mark:has(> :is(del, s):only-child),
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="x"], [data-task="X"]) span:is(.cm-highlight, .cm-formatting-highlight):not(.obsidian-search-match-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-strikethrough:not(.obsidian-search-match-highlight) {
+  --bh-hl-strength: var(--bh-strike-highlight);
+  --bh-pen-noise: linear-gradient(transparent, transparent);
 }
 
 /* Fallback for engines without relative color syntax (iOS before 18): plain

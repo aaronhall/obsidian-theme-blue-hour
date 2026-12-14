@@ -111,6 +111,14 @@ const PEN_SLIDERS = {
 const PEN_VARIATION = {
   highlightVariation:  { variable: "--bh-highlight-variation", title: "Variation", description: "Highlighter texture only. How much highlights differ from each other: tilt, overshoot, lean, height, second pass and which stretch of the texture shows. 0 draws every stroke the same.", min: 0, max: 1, step: 0.05 },
 };
+// Struck-out text and finished tasks, under their own heading. Both fade the
+// same way: text toward the faint color (so never below faint's contrast),
+// and highlights inside them toward nothing.
+const STRIKE_SLIDERS = {
+  strikeFade:      { variable: "--bh-strike-fade", title: "Strikethrough fade", description: "How far struck-out text and finished tasks fade toward gray. 0 keeps their color; 1 is the faint text color.", min: 0, max: 1, step: 0.05 },
+  strikeThickness: { variable: "--bh-strike-thickness", title: "Strikethrough thickness", description: "In multiples of the text size. 0.04 is about as thin as the font draws it.", min: 0.03, max: 0.15, step: 0.005 },
+  strikeHighlight: { variable: "--bh-strike-highlight", title: "Struck highlights", description: "How much of a highlight stays when it's struck out or in a finished task. 0 removes it; 1 leaves it as is.", min: 0, max: 1, step: 0.05 },
+};
 
 // Highlight dropdowns. Values resolve on <body>, so referring to body-level
 // variables here is safe even where highlights redefine them.
@@ -307,7 +315,7 @@ export function highlightVariationCss() {
     // Dry-brush gaps: one background layer per streak, listed for src/theme.css.
     rule([".markdown-rendered mark", LP], [
       `--bh-hl-gap-images: ${PEN_GAPS.map((g) =>
-        `radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - ${g.t}) * 3, 1))) 45%, transparent)`).join(", ")}`,
+        `radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * var(--bh-hl-strength) * clamp(0, (var(--bh-hl-gaps) - ${g.t}) * 3, 1))) 45%, transparent)`).join(", ")}`,
       `--bh-hl-gap-sizes: ${PEN_GAPS.map((g, i) =>
         `calc(${g.len} * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-${i + 1})) * 100%) ${g.h}%`).join(", ")}`,
       `--bh-hl-gap-positions: ${PEN_GAPS.map((g, i) =>
@@ -420,7 +428,7 @@ export function typographyVars(cfg) {
   const weight = (level) => cfg.headingWeight ?? [680, 660, 640, 620, 620, 650, 600][level];
   return {
     // Adjustable values. Style Settings overrides these.
-    ...Object.fromEntries(Object.entries({ ...SLIDERS, ...HIGHLIGHT_SLIDERS, ...PEN_SLIDERS, ...PEN_VARIATION })
+    ...Object.fromEntries(Object.entries({ ...SLIDERS, ...HIGHLIGHT_SLIDERS, ...PEN_SLIDERS, ...PEN_VARIATION, ...STRIKE_SLIDERS })
       .map(([key, s]) => [s.variable, cfg[key] ?? 0])),
     "--bh-pen-wet": PEN_INK.wet,
     "--bh-pen-pass-mix": `${PEN_INK.pass * 100}%`,
@@ -486,7 +494,8 @@ export function typographyVars(cfg) {
     "--tag-padding-y": ".15em",
     "--link-unresolved-opacity": 0.65,
     "--link-unresolved-decoration-style": "dashed",
-    "--checklist-done-decoration": "line-through",
+    // Obsidian sets this as the text-decoration shorthand, so it carries the thickness.
+    "--checklist-done-decoration": "line-through calc(var(--bh-strike-thickness) * 1em)",
     "--metadata-label-width": "9em",
   };
 }
@@ -608,7 +617,7 @@ export function colorVars(cfg) {
     "--blockquote-border-color": mix(c.secondary.hex, 55),
     "--blockquote-color": c.muted.hex,
     "--list-marker-color": c.faint.hex,
-    "--checklist-done-color": c.faint.hex,
+    "--checklist-done-color": "color-mix(in oklab, var(--text-normal), var(--text-faint) calc(var(--bh-strike-fade) * 100%))",
     "--link-unresolved-decoration-color": mix(c.accent.hex, 45),
 
     "--code-background": s("code"),
@@ -695,6 +704,12 @@ function settingsPanel(cfg) {
       "Which way the ends of Slanted highlights lean. Right leans them like a forward slash; Left mirrors them."),
     ...Object.entries(PEN_VARIATION).flatMap(slider),
     ...Object.entries(HIGHLIGHT_SLIDERS).flatMap(slider),
+    `  - id: bh-strikethrough`,
+    `    title: Strikethrough and finished tasks`,
+    `    type: heading`,
+    `    level: 2`,
+    `    collapsed: false`,
+    ...Object.entries(STRIKE_SLIDERS).flatMap(slider),
     "*/",
   ].join("\n");
 }

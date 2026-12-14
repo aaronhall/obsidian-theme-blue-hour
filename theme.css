@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Blue Hour v0.7.0, a calm, medium-contrast dark theme in blues and violets.
+   Blue Hour v0.7.1, a calm, medium-contrast dark theme in blues and violets.
    GENERATED FILE: edit blue-hour.config.json or src/theme.css, then run
    `node scripts/build.mjs`. See DESIGN.md.
 
-   Config: {"palette":"dusk","contrast":"medium","depth":0.015,"fonts":{"text":"Instrument Sans","heading":"Figtree","mono":"OpenMono Kinky"},"weight":430,"headingScale":0.5,"headingSizeAdjust":1,"codeScale":0.86,"lineWidth":38,"markers":"ramp","recommendedFontSize":17,"highlightLift":0.12,"highlightChroma":0.05,"highlightLean":0.22,"highlightText":"bright","highlightLinks":"accent","highlightShape":"slanted","highlightTexture":"off","highlightSteadiness":0.5,"highlightSpeed":0.5,"highlightInk":0.5,"highlightHand":"right","highlightVariation":0.5}
+   Config: {"palette":"dusk","contrast":"medium","depth":0.015,"fonts":{"text":"Instrument Sans","heading":"Figtree","mono":"OpenMono Kinky"},"weight":430,"headingScale":0.5,"headingSizeAdjust":1,"codeScale":0.86,"lineWidth":38,"markers":"ramp","recommendedFontSize":17,"highlightLift":0.12,"highlightChroma":0.05,"highlightLean":0.22,"highlightText":"bright","highlightLinks":"accent","highlightShape":"slanted","highlightTexture":"off","highlightSteadiness":0.5,"highlightSpeed":0.5,"highlightInk":0.5,"highlightHand":"right","highlightVariation":0.5,"strikeFade":0.75,"strikeThickness":0.08,"strikeHighlight":0.5}
 
    Licenses: theme MIT, embedded fonts SIL OFL 1.1. Full notices below.
    ========================================================================== */
@@ -243,6 +243,9 @@ body {
   --bh-highlight-speed: 0.5;
   --bh-highlight-ink: 0.5;
   --bh-highlight-variation: 0.5;
+  --bh-strike-fade: 0.75;
+  --bh-strike-thickness: 0.08;
+  --bh-strike-highlight: 0.5;
   --bh-pen-wet: 1.15;
   --bh-pen-pass-mix: 75%;
   --bh-pen-pool-mix: 45%;
@@ -353,7 +356,7 @@ body {
   --tag-padding-y: .15em;
   --link-unresolved-opacity: 0.65;
   --link-unresolved-decoration-style: dashed;
-  --checklist-done-decoration: line-through;
+  --checklist-done-decoration: line-through calc(var(--bh-strike-thickness) * 1em);
   --metadata-label-width: 9em;
 }
 
@@ -421,7 +424,7 @@ body.theme-dark {
   --blockquote-border-color: color-mix(in oklch, #b896df 55%, transparent);
   --blockquote-color: #9396a1;
   --list-marker-color: #6c707b;
-  --checklist-done-color: #6c707b;
+  --checklist-done-color: color-mix(in oklab, var(--text-normal), var(--text-faint) calc(var(--bh-strike-fade) * 100%));
   --link-unresolved-decoration-color: color-mix(in oklch, #8ea8ee 45%, transparent);
   --code-background: rgb(calc(21 + (var(--bh-depth) - 0.015) * 222.2222) calc(24 + (var(--bh-depth) - 0.015) * 233.3333) calc(34 + (var(--bh-depth) - 0.015) * 233.3333));
   --code-border-color: rgb(calc(36 + (var(--bh-depth) - 0.015) * 244.4444) calc(39 + (var(--bh-depth) - 0.015) * 244.4444) calc(50 + (var(--bh-depth) - 0.015) * 255.5556));
@@ -658,6 +661,35 @@ settings:
     min: 0.05
     max: 0.4
     step: 0.01
+  - id: bh-strikethrough
+    title: Strikethrough and finished tasks
+    type: heading
+    level: 2
+    collapsed: false
+  - id: bh-strike-fade
+    title: Strikethrough fade
+    description: "How far struck-out text and finished tasks fade toward gray. 0 keeps their color; 1 is the faint text color."
+    type: variable-number-slider
+    default: 0.75
+    min: 0
+    max: 1
+    step: 0.05
+  - id: bh-strike-thickness
+    title: Strikethrough thickness
+    description: "In multiples of the text size. 0.04 is about as thin as the font draws it."
+    type: variable-number-slider
+    default: 0.08
+    min: 0.03
+    max: 0.15
+    step: 0.005
+  - id: bh-strike-highlight
+    title: Struck highlights
+    description: "How much of a highlight stays when it's struck out or in a finished task. 0 removes it; 1 leaves it as is."
+    type: variable-number-slider
+    default: 0.5
+    min: 0
+    max: 1
+    step: 0.05
 */
 
 body.theme-dark.bh-palette-dusk {
@@ -883,7 +915,6 @@ body.theme-dark.bh-palette-dusk.bh-contrast-soft {
   --bh-heading: #c4c7cf;
   --blockquote-color: #8a8d98;
   --list-marker-color: #656974;
-  --checklist-done-color: #656974;
   --code-normal: #b4b7bf;
   --code-comment: #656974;
   --code-punctuation: #8a8d98;
@@ -901,7 +932,6 @@ body.theme-dark.bh-palette-dusk.bh-contrast-medium {
   --bh-heading: #d1d4dc;
   --blockquote-color: #9396a1;
   --list-marker-color: #6c707b;
-  --checklist-done-color: #6c707b;
   --code-normal: #c1c4cc;
   --code-comment: #6c707b;
   --code-punctuation: #9396a1;
@@ -919,7 +949,6 @@ body.theme-dark.bh-palette-dusk.bh-contrast-crisp {
   --bh-heading: #e2e4ed;
   --blockquote-color: #9fa3ad;
   --list-marker-color: #757884;
-  --checklist-done-color: #757884;
   --code-normal: #d1d4dc;
   --code-comment: #757884;
   --code-punctuation: #9fa3ad;
@@ -937,7 +966,6 @@ body.theme-dark.bh-palette-tidewater.bh-contrast-soft {
   --bh-heading: #c1c8d0;
   --blockquote-color: #868f98;
   --list-marker-color: #616a74;
-  --checklist-done-color: #616a74;
   --code-normal: #b1b8c0;
   --code-comment: #616a74;
   --code-punctuation: #868f98;
@@ -955,7 +983,6 @@ body.theme-dark.bh-palette-tidewater.bh-contrast-medium {
   --bh-heading: #ced5dd;
   --blockquote-color: #8f98a2;
   --list-marker-color: #68717c;
-  --checklist-done-color: #68717c;
   --code-normal: #bec5cd;
   --code-comment: #68717c;
   --code-punctuation: #8f98a2;
@@ -973,7 +1000,6 @@ body.theme-dark.bh-palette-tidewater.bh-contrast-crisp {
   --bh-heading: #dee5ed;
   --blockquote-color: #9ba4ae;
   --list-marker-color: #717a85;
-  --checklist-done-color: #717a85;
   --code-normal: #ced5dd;
   --code-comment: #717a85;
   --code-punctuation: #9ba4ae;
@@ -991,7 +1017,6 @@ body.theme-dark.bh-palette-ink.bh-contrast-soft {
   --bh-heading: #c5c6d2;
   --blockquote-color: #8b8c9b;
   --list-marker-color: #666778;
-  --checklist-done-color: #666778;
   --code-normal: #b5b6c2;
   --code-comment: #666778;
   --code-punctuation: #8b8c9b;
@@ -1009,7 +1034,6 @@ body.theme-dark.bh-palette-ink.bh-contrast-medium {
   --bh-heading: #d2d3df;
   --blockquote-color: #9495a5;
   --list-marker-color: #6d6f7f;
-  --checklist-done-color: #6d6f7f;
   --code-normal: #c2c3cf;
   --code-comment: #6d6f7f;
   --code-punctuation: #9495a5;
@@ -1027,7 +1051,6 @@ body.theme-dark.bh-palette-ink.bh-contrast-crisp {
   --bh-heading: #e2e3f0;
   --blockquote-color: #a0a2b1;
   --list-marker-color: #767788;
-  --checklist-done-color: #767788;
   --code-normal: #d2d3df;
   --code-comment: #767788;
   --code-punctuation: #a0a2b1;
@@ -1045,7 +1068,6 @@ body.theme-dark.bh-palette-steel.bh-contrast-soft {
   --bh-heading: #c5c7cb;
   --blockquote-color: #8b8e93;
   --list-marker-color: #66696e;
-  --checklist-done-color: #66696e;
   --code-normal: #b5b7bb;
   --code-comment: #66696e;
   --code-punctuation: #8b8e93;
@@ -1063,7 +1085,6 @@ body.theme-dark.bh-palette-steel.bh-contrast-medium {
   --bh-heading: #d2d4d8;
   --blockquote-color: #94979c;
   --list-marker-color: #6d7075;
-  --checklist-done-color: #6d7075;
   --code-normal: #c2c4c8;
   --code-comment: #6d7075;
   --code-punctuation: #94979c;
@@ -1081,7 +1102,6 @@ body.theme-dark.bh-palette-steel.bh-contrast-crisp {
   --bh-heading: #e2e5e9;
   --blockquote-color: #a0a3a8;
   --list-marker-color: #76797e;
-  --checklist-done-color: #76797e;
   --code-normal: #d2d4d8;
   --code-comment: #76797e;
   --code-punctuation: #a0a3a8;
@@ -1493,7 +1513,9 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   --bh-hl-edge-2-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-edge-2) + 1) * var(--bh-hl-edge-2-w));
   --bh-hl-noise-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-noise) + 1) * var(--bh-pen-noise-width));
 
-  --bh-hl-fill: var(--highlight-background);
+  /* Struck highlights lower this (see Strikethrough below). */
+  --bh-hl-strength: 1;
+  --bh-hl-fill: color-mix(in srgb, var(--highlight-background) calc(var(--bh-hl-strength) * 100%), transparent);
   --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-hl-lean) * var(--bh-highlight-slanted) * 1em);
   --bh-hl-start: var(--bh-hl-slant);
   --bh-hl-end: var(--bh-hl-slant);
@@ -1605,6 +1627,52 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   margin-right: calc(-1 * var(--bh-hl-pad-end));
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* ---------- Strikethrough and finished tasks ----------
+   Struck text fades toward the faint color by --bh-strike-fade, relative to
+   whatever color it had (headings stay brighter than body text). Obsidian
+   fades finished tasks through --checklist-done-color (tokens.mjs), the same
+   way. Links, code and tags keep their own colors, as they do in Obsidian's
+   finished tasks.
+
+   A strike drawn by a parent (a finished task, or <del> around other
+   elements) is always painted in the parent's color, so it matches its text.
+
+   Highlights inside either fade too: their text by the same amount, their
+   fill to --bh-strike-highlight, and they drop the ink streaks, which have a
+   fixed strength. Reading view nests <del> and <mark> either way round; a
+   highlight counts as struck when the strike is around it or is all of it
+   (CSS can't see plain text beside the <del>, so "==~~a~~ b==" counts too).
+   Live Preview puts both classes on the same span. */
+.markdown-rendered :is(del, s) {
+  color: color-mix(in oklab, currentColor, var(--text-faint) calc(var(--bh-strike-fade) * 100%));
+}
+.markdown-source-view.mod-cm6 .cm-strikethrough:not(.cm-highlight, .cm-formatting-highlight, .cm-hmd-internal-link, .cm-link, .cm-url, .cm-inline-code, .cm-hashtag) {
+  color: color-mix(in oklab, currentColor, var(--text-faint) calc(var(--bh-strike-fade) * 100%));
+}
+/* Already faded by the task. */
+.markdown-rendered ul > li.task-list-item:is([data-task="x"], [data-task="X"]) :is(del, s),
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="x"], [data-task="X"]) .cm-strikethrough:not(.cm-highlight, .cm-formatting-highlight, .cm-hmd-internal-link, .cm-link, .cm-url, .cm-inline-code, .cm-hashtag) {
+  color: inherit;
+}
+.markdown-rendered :is(del, s),
+.markdown-source-view.mod-cm6 .cm-strikethrough {
+  text-decoration-thickness: calc(var(--bh-strike-thickness) * 1em);
+}
+.markdown-rendered ul > li.task-list-item:is([data-task="x"], [data-task="X"]) mark,
+.markdown-rendered :is(del, s) mark,
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="x"], [data-task="X"]) span:is(.cm-highlight, .cm-formatting-highlight):not(.obsidian-search-match-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-strikethrough:not(.obsidian-search-match-highlight) {
+  --text-normal: color-mix(in oklab, var(--bh-highlight-text), var(--text-faint) calc(var(--bh-strike-fade) * 100%));
+}
+.markdown-rendered ul > li.task-list-item:is([data-task="x"], [data-task="X"]) mark,
+.markdown-rendered :is(del, s) mark,
+.markdown-rendered mark:has(> :is(del, s):only-child),
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="x"], [data-task="X"]) span:is(.cm-highlight, .cm-formatting-highlight):not(.obsidian-search-match-highlight),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-strikethrough:not(.obsidian-search-match-highlight) {
+  --bh-hl-strength: var(--bh-strike-highlight);
+  --bh-pen-noise: linear-gradient(transparent, transparent);
 }
 
 /* Fallback for engines without relative color syntax (iOS before 18): plain
@@ -1738,7 +1806,7 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
 }
 .markdown-rendered mark,
 .markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) {
-  --bh-hl-gap-images: radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 0.1) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 0.4) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 0.75) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 1.25) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 1.8) * 3, 1))) 45%, transparent);
+  --bh-hl-gap-images: radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * var(--bh-hl-strength) * clamp(0, (var(--bh-hl-gaps) - 0.1) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * var(--bh-hl-strength) * clamp(0, (var(--bh-hl-gaps) - 0.4) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * var(--bh-hl-strength) * clamp(0, (var(--bh-hl-gaps) - 0.75) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * var(--bh-hl-strength) * clamp(0, (var(--bh-hl-gaps) - 1.25) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * var(--bh-hl-strength) * clamp(0, (var(--bh-hl-gaps) - 1.8) * 3, 1))) 45%, transparent);
   --bh-hl-gap-sizes: calc(0.55 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-1)) * 100%) 3.5%, calc(0.5 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-2)) * 100%) 3%, calc(0.4 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-3)) * 100%) 3%, calc(0.35 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-4)) * 100%) 2.5%, calc(0.3 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-5)) * 100%) 2.5%;
   --bh-hl-gap-positions: calc(clamp(0, 0.95 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-1), 1) * 100%) 17%, calc(clamp(0, 0.3 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-2), 1) * 100%) 82%, calc(clamp(0, 0.05 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-3), 1) * 100%) 22%, calc(clamp(0, 0.7 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-4), 1) * 100%) 88%, calc(clamp(0, 0.45 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-5), 1) * 100%) 12%;
   --bh-hl-gap-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;

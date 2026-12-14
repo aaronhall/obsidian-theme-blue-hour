@@ -25,5 +25,8 @@
   "highlightSpeed": 0.5,
   "highlightInk": 0.5,
   "highlightHand": "right",
-  "highlightVariation": 0.5
+  "highlightVariation": 0.5,
+  "strikeFade": 0.75,
+  "strikeThickness": 0.08,
+  "strikeHighlight": 0.5
 }
