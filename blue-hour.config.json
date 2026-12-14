@@ -19,5 +19,11 @@
   "highlightLean": 0.22,
   "highlightText": "bright",
   "highlightLinks": "accent",
-  "highlightShape": "slanted"
+  "highlightShape": "slanted",
+  "highlightTexture": "off",
+  "highlightSteadiness": 0.5,
+  "highlightSpeed": 0.5,
+  "highlightInk": 0.5,
+  "highlightHand": "right",
+  "highlightVariation": 0.5
 }

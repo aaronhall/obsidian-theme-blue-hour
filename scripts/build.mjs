@@ -109,6 +109,7 @@ ${decls(colorVars)}
 ${tokens.settingsCss(cfg)}
 
 ${src}
+${tokens.highlightVariationCss()}
 ${tokens.highlightJoinCss()}
 `;
 
@@ -133,6 +134,8 @@ ${tokens.highlightJoinCss()}
     `  highlights text ${worst(c.heading, fills)} link ${worst(c.accent, fills)} · ` +
     `selection text ${worst(c.normal, [hl.selection])} · selected highlight text ${worst(c.heading, selected)} link ${worst(c.accent, selected)}`
   );
+  const [penText, penLink] = tokens.textureContrast(cfg);
+  console.log(`  highlighter texture, second pass over a pool at the wettest ink: text ${penText.toFixed(2)} link ${penLink.toFixed(2)}`);
 }
 
 async function safeBuild() {

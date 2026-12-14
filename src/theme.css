@@ -169,36 +169,178 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   }
 }
 
-/* Shape: three background layers (left end, middle, right end) instead of a
-   background color, so the ends can lean. Each end is a triangle whose
-   diagonal runs bottom-left to top-right; with no slant the ends are 0 wide.
-   `clone` gives every wrapped line its own ends. Excluded in Live Preview:
-   search matches (they also carry .cm-highlight) and the external-link icon,
-   which is drawn as a background image; both keep Obsidian's flat fill.
-   :where() keeps specificity low so the generated join rules (end of file)
-   can override the per-end variables. */
+/* Shape. The fill is one plain background color, and a mask gives it its
+   shape. Masks, unlike side-by-side translucent background layers, can overlap
+   without leaving a hairline seam. There are two masks, picked by the texture
+   level with a "space toggle" (--bh-pen-plain / --bh-pen-textured: one is
+   `initial`, which selects the var() fallback, the other empty):
+   - Plain (texture off): left end + middle + right end, added together. Each
+     end is a triangle whose diagonal follows the lean; the middle overlaps
+     each end by 1px. Corners are rounded by border-radius.
+   - Textured: the whole box minus the union of every cut ("subtract"): the
+     end triangles, the tilt, the rough edges and the rounded corners. A cut,
+     unlike a kept shape, doesn't have to cover the whole box, so the texture
+     can scale freely. Corners are cuts here, because the browser clips every
+     mask layer to a border-radius, and a clipped box minus a clipped cut
+     leaves a faint ring where the corner is cut away.
+   With no slant the ends are 0 wide. The ends sit in the padding, so the mask
+   never touches text. `clone` gives every wrapped line its own ends. Excluded
+   in Live Preview: search matches (they also carry .cm-highlight) and the
+   external-link icon, which is drawn as a background image; both keep
+   Obsidian's flat fill. :where() keeps specificity low so the generated join
+   rules (end of file) can override the per-end variables. */
 .markdown-rendered mark,
 .markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):where(:not(.obsidian-search-match-highlight, [contenteditable="false"])) {
+  /* The hand (Style Settings sliders) as factors, 1 at the defaults. Each
+     texture level sets base amounts (--bh-pen-*, from TEXTURES in tokens.mjs)
+     and Off sets none, so with the texture off these change nothing. */
+  --bh-hl-shake: min(2 - 2 * var(--bh-highlight-steadiness), 1.6 - 1.2 * var(--bh-highlight-steadiness)); /* 0 steady … 1.6 */
+  --bh-hl-speed: calc(2 * var(--bh-highlight-speed)); /* 0 slow … 2 fast */
+  --bh-hl-wet: calc(2 * var(--bh-highlight-ink)); /* 0 dry … 2 wet */
+  --bh-hl-vary: min(2 * var(--bh-highlight-variation), .5 + var(--bh-highlight-variation)); /* 0 … 1.5 */
+  /* Ink density: 0 dry, 1 at the default, up to --bh-pen-wet (capped for
+     contrast). Pools also exist with the texture off, so it's gated. */
+  --bh-hl-ink: calc(1 + var(--bh-pen-on) * (min(var(--bh-hl-wet), 1 + (var(--bh-hl-wet) - 1) * (var(--bh-pen-wet) - 1)) - 1));
+  /* This stroke: the level's base, moved by its random numbers (-1 to 1,
+     --bh-pen-r-*, generated) times the level's spread times variation. */
+  --bh-hl-lean: max(.3, var(--bh-pen-lean) + var(--bh-hl-vary) * var(--bh-pen-r-lean) * var(--bh-pen-lean-vary));
+  --bh-hl-tilt: calc(var(--bh-hl-shake) * (var(--bh-pen-tilt) + var(--bh-hl-vary) * var(--bh-pen-r-tilt) * var(--bh-pen-tilt-vary)));
+  --bh-hl-run-drift: calc(var(--bh-hl-shake) * var(--bh-pen-drift));
+  --bh-hl-drift: calc(var(--bh-hl-run-drift) + var(--bh-hl-shake) * var(--bh-hl-vary) * var(--bh-pen-r-drift) * var(--bh-pen-drift-vary));
+  /* Masks cut text too, so the band grows by however far the cuts (wobble
+     plus tilt) reach beyond what the level was designed for, and drift never
+     leaves a thinner margin than it does at the defaults. */
+  --bh-hl-cut: calc(var(--bh-hl-shake) * var(--bh-pen-edge-amp) + max(var(--bh-hl-tilt), -1 * var(--bh-hl-tilt)));
+  --bh-hl-extra: max(0em, var(--bh-hl-cut) - var(--bh-pen-cut));
+  --bh-hl-over-start: max(0em, var(--bh-pen-over-start) + var(--bh-hl-vary) * var(--bh-pen-r-over-start) * var(--bh-pen-over-start-vary));
+  --bh-hl-over-end: clamp(0em, (.5 + var(--bh-hl-speed) / 2) * (var(--bh-pen-over-end) + var(--bh-hl-vary) * var(--bh-pen-r-over-end) * var(--bh-pen-over-end-vary)), .4em);
+  /* In Live Preview, a highlight split into pieces gets one second pass, at
+     its start (the join rules set --bh-hl-joined-start/end to 1). */
+  --bh-hl-joined-start: 0;
+  --bh-hl-joined-end: 0;
+  --bh-hl-pass-width: calc((1 - var(--bh-hl-joined-start)) * clamp(0%, var(--bh-pen-pass) + var(--bh-hl-vary) * var(--bh-pen-r-pass-width) * var(--bh-pen-pass-vary), 100%));
+  --bh-hl-pass-side: calc((1 - var(--bh-hl-joined-end)) * clamp(0, var(--bh-hl-vary) * (var(--bh-pen-r-pass-side) + 1) / 2, 1) * 100%);
+  --bh-hl-gaps: max(0, var(--bh-pen-gaps) * var(--bh-hl-speed) * (2 - var(--bh-hl-wet)) * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gaps)));
+  --bh-hl-pool: calc(var(--bh-pen-pool) * (1.5 - var(--bh-hl-speed) / 2) * (.5 + var(--bh-hl-wet) / 2));
+  /* Texture tiles: steadiness scales the wobble's depth, speed its length,
+     and each stroke shows its own stretch of the tile (the window). Joins
+     anchor the tiles at the join instead. */
+  --bh-hl-anchor: 0%;
+  --bh-hl-window: calc(var(--bh-hl-vary) / 2);
+  --bh-hl-edge-1-w: calc(var(--bh-pen-edge-1-width) * (.5 + var(--bh-hl-speed) / 2));
+  --bh-hl-edge-2-w: calc(var(--bh-pen-edge-2-width) * (.5 + var(--bh-hl-speed) / 2));
+  --bh-hl-edge-1-h: calc(var(--bh-pen-edge-1-depth) * var(--bh-hl-shake));
+  --bh-hl-edge-2-h: calc(var(--bh-pen-edge-2-depth) * var(--bh-hl-shake));
+  --bh-hl-edge-1-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-edge-1) + 1) * var(--bh-hl-edge-1-w));
+  --bh-hl-edge-2-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-edge-2) + 1) * var(--bh-hl-edge-2-w));
+  --bh-hl-noise-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-noise) + 1) * var(--bh-pen-noise-width));
+
   --bh-hl-fill: var(--highlight-background);
-  --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-highlight-slanted) * 1em);
+  --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-hl-lean) * var(--bh-highlight-slanted) * 1em);
   --bh-hl-start: var(--bh-hl-slant);
   --bh-hl-end: var(--bh-hl-slant);
   --bh-hl-radius-start: var(--bh-highlight-radius);
   --bh-hl-radius-end: var(--bh-highlight-radius);
-  --bh-hl-pad-start: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
-  --bh-hl-pad-end: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
-  background-color: transparent;
+  --bh-hl-pad-start: calc(var(--bh-hl-slant) + var(--bh-highlight-pad) + var(--bh-hl-over-start));
+  --bh-hl-pad-end: calc(var(--bh-hl-slant) + var(--bh-highlight-pad) + var(--bh-hl-over-end));
+  --bh-hl-pool-start: var(--bh-hl-pool);
+  --bh-hl-pool-end: var(--bh-hl-pool);
+  --bh-hl-pool-fill: color-mix(in srgb, var(--bh-hl-fill) calc(var(--bh-pen-pool-mix) * var(--bh-hl-ink)), transparent);
+  --bh-hl-pass-fill: color-mix(in srgb, var(--bh-hl-fill) calc(var(--bh-pen-pass-mix) * var(--bh-hl-ink)), transparent);
+  background-color: var(--bh-hl-fill);
+  /* Highlighter texture (all empty when it's off): ink streaks, dry-brush
+     gaps, a denser second pass over the lower part of the band, and ink pools
+     at the ends. */
   background-image:
-    linear-gradient(to bottom right, transparent 50%, var(--bh-hl-fill) 50%),
-    linear-gradient(var(--bh-hl-fill), var(--bh-hl-fill)),
-    linear-gradient(to top left, transparent 50%, var(--bh-hl-fill) 50%);
+    var(--bh-pen-noise),
+    var(--bh-hl-gap-images),
+    linear-gradient(var(--bh-hl-pass-fill), var(--bh-hl-pass-fill)),
+    linear-gradient(to right, var(--bh-hl-pool-fill), transparent),
+    linear-gradient(to left, var(--bh-hl-pool-fill), transparent);
   background-size:
-    var(--bh-hl-start) 100%,
-    calc(100% - var(--bh-hl-start) - var(--bh-hl-end)) 100%,
-    var(--bh-hl-end) 100%;
-  background-position: left top, var(--bh-hl-start) top, right top;
-  background-repeat: no-repeat;
-  border-radius: var(--bh-hl-radius-start) var(--bh-hl-radius-end) var(--bh-hl-radius-end) var(--bh-hl-radius-start);
+    var(--bh-pen-noise-width) 100%,
+    var(--bh-hl-gap-sizes),
+    var(--bh-hl-pass-width) 82%,
+    calc(var(--bh-hl-start) + var(--bh-hl-pool-start)) 100%,
+    calc(var(--bh-hl-end) + var(--bh-hl-pool-end)) 100%;
+  background-position: var(--bh-hl-noise-x) 0, var(--bh-hl-gap-positions), var(--bh-hl-pass-side) bottom, left top, right top;
+  background-repeat: repeat-x, var(--bh-hl-gap-repeat), no-repeat, no-repeat, no-repeat;
+  --bh-hl-plain-image:
+    linear-gradient(var(--bh-hl-cut-end), transparent 50%, #000 50%),
+    linear-gradient(#000, #000),
+    linear-gradient(var(--bh-hl-cut-start), transparent 50%, #000 50%);
+  --bh-hl-plain-size:
+    var(--bh-hl-end) 100%,
+    calc(100% - var(--bh-hl-start) - var(--bh-hl-end) + 2px) 100%,
+    var(--bh-hl-start) 100%;
+  --bh-hl-plain-position: right top, calc(var(--bh-hl-start) - 1px) top, left top;
+  /* Top to bottom: the whole box, minus all of the following: tilt (top
+     falling, top rising, bottom falling, bottom rising), rough edges (two
+     tiles, top and bottom each), corners and end triangles. */
+  --bh-hl-textured-image:
+    linear-gradient(#000, #000),
+    linear-gradient(to bottom left, #000 50%, transparent 50%),
+    linear-gradient(to bottom right, #000 50%, transparent 50%),
+    linear-gradient(to bottom left, transparent 50%, #000 50%),
+    linear-gradient(to bottom right, transparent 50%, #000 50%),
+    var(--bh-pen-edge-1-top),
+    var(--bh-pen-edge-1-bottom),
+    var(--bh-pen-edge-2-top),
+    var(--bh-pen-edge-2-bottom),
+    radial-gradient(circle at 100% 100%, transparent calc(var(--bh-hl-radius-start) - .5px), #000 calc(var(--bh-hl-radius-start) + .5px)),
+    radial-gradient(circle at 100% 0, transparent calc(var(--bh-hl-radius-start) - .5px), #000 calc(var(--bh-hl-radius-start) + .5px)),
+    radial-gradient(circle at 0 100%, transparent calc(var(--bh-hl-radius-end) - .5px), #000 calc(var(--bh-hl-radius-end) + .5px)),
+    radial-gradient(circle at 0 0, transparent calc(var(--bh-hl-radius-end) - .5px), #000 calc(var(--bh-hl-radius-end) + .5px)),
+    linear-gradient(var(--bh-hl-cut-end), #000 50%, transparent 50%),
+    linear-gradient(var(--bh-hl-cut-start), #000 50%, transparent 50%);
+  /* Cuts at the box's edge overhang it, so no row or column of pixels is
+     left between the cut and the edge. A triangle cut is drawn three times
+     as big, centered on its diagonal, so the diagonal stays put. Tilt cuts
+     come in pairs, for falling and rising bands; one of each pair is 0. */
+  --bh-hl-fall: max(0em, var(--bh-hl-tilt));
+  --bh-hl-rise: max(0em, -1 * var(--bh-hl-tilt));
+  --bh-hl-textured-size:
+    100% 100%,
+    300% calc(3 * var(--bh-hl-fall)),
+    300% calc(3 * var(--bh-hl-rise)),
+    300% calc(3 * var(--bh-hl-fall)),
+    300% calc(3 * var(--bh-hl-rise)),
+    var(--bh-hl-edge-1-w) var(--bh-hl-edge-1-h),
+    var(--bh-hl-edge-1-w) var(--bh-hl-edge-1-h),
+    var(--bh-hl-edge-2-w) var(--bh-hl-edge-2-h),
+    var(--bh-hl-edge-2-w) var(--bh-hl-edge-2-h),
+    calc(var(--bh-hl-radius-start) + 1px) calc(var(--bh-hl-radius-start) + 1px),
+    calc(var(--bh-hl-radius-start) + 1px) calc(var(--bh-hl-radius-start) + 1px),
+    calc(var(--bh-hl-radius-end) + 1px) calc(var(--bh-hl-radius-end) + 1px),
+    calc(var(--bh-hl-radius-end) + 1px) calc(var(--bh-hl-radius-end) + 1px),
+    calc(3 * var(--bh-hl-end)) 300%,
+    calc(3 * var(--bh-hl-start)) 300%;
+  --bh-hl-textured-position:
+    0 0,
+    50% calc(-1 * var(--bh-hl-fall)),
+    50% calc(-1 * var(--bh-hl-rise)),
+    50% calc(100% + var(--bh-hl-fall)),
+    50% calc(100% + var(--bh-hl-rise)),
+    var(--bh-hl-edge-1-x) 0, var(--bh-hl-edge-1-x) 100%, var(--bh-hl-edge-2-x) 0, var(--bh-hl-edge-2-x) 100%,
+    -1px -1px, -1px calc(100% + 1px), calc(100% + 1px) -1px, calc(100% + 1px) calc(100% + 1px),
+    calc(100% + var(--bh-hl-end)) 50%, calc(-1 * var(--bh-hl-start)) 50%;
+  -webkit-mask-image: var(--bh-pen-plain, var(--bh-hl-plain-image)) var(--bh-pen-textured, var(--bh-hl-textured-image));
+  mask-image: var(--bh-pen-plain, var(--bh-hl-plain-image)) var(--bh-pen-textured, var(--bh-hl-textured-image));
+  -webkit-mask-size: var(--bh-pen-plain, var(--bh-hl-plain-size)) var(--bh-pen-textured, var(--bh-hl-textured-size));
+  mask-size: var(--bh-pen-plain, var(--bh-hl-plain-size)) var(--bh-pen-textured, var(--bh-hl-textured-size));
+  -webkit-mask-position: var(--bh-pen-plain, var(--bh-hl-plain-position)) var(--bh-pen-textured, var(--bh-hl-textured-position));
+  mask-position: var(--bh-pen-plain, var(--bh-hl-plain-position)) var(--bh-pen-textured, var(--bh-hl-textured-position));
+  -webkit-mask-repeat: var(--bh-pen-plain, no-repeat) var(--bh-pen-textured,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-x, repeat-x,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat);
+  mask-repeat: var(--bh-pen-plain, no-repeat) var(--bh-pen-textured,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-x, repeat-x,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat);
+  -webkit-mask-composite: var(--bh-pen-plain, source-over) var(--bh-pen-textured, source-out, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over);
+  mask-composite: var(--bh-pen-plain, add) var(--bh-pen-textured, subtract, add, add, add, add, add, add, add, add, add, add, add, add, add, add);
+  border-radius: var(--bh-pen-plain, var(--bh-hl-radius-start) var(--bh-hl-radius-end) var(--bh-hl-radius-end) var(--bh-hl-radius-start)) var(--bh-pen-textured, 0);
+  padding-top: calc(max(var(--bh-pen-margin), var(--bh-pen-grow) / 2 - var(--bh-hl-drift)) + var(--bh-hl-extra));
+  padding-bottom: calc(max(var(--bh-pen-margin), var(--bh-pen-grow) / 2 + var(--bh-hl-drift)) + var(--bh-hl-extra));
   padding-left: var(--bh-hl-pad-start);
   padding-right: var(--bh-hl-pad-end);
   margin-left: calc(-1 * var(--bh-hl-pad-start));

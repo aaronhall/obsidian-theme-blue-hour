@@ -13,6 +13,7 @@ The blue hour is the stretch of twilight when the sky turns a deep, even indigo.
 - **Typography included.** Instrument Sans for text, Figtree for headings and OpenMono Kinky for code, all embedded. Nothing is loaded from the network.
 - **Heading markers.** An accent bar beside each heading fades with depth.
 - **Readable highlights.** Highlights, including Obsidian's colored ones, are deep fills with slanted ends, so text and links on them stay legible (body text at least 7.5:1).
+- **Highlighter texture (optional).** Make highlights look drawn by a real highlighter pen, subtly or boldly, with controls for the hand: steadiness, speed, ink, handedness and how much each stroke varies.
 
 Blue Hour is designed for **dark mode only** and requires Obsidian 1.10.0 or later.
 
@@ -33,7 +34,7 @@ Install the [Style Settings](https://community.obsidian.md/plugins/obsidian-styl
 - **Heading markers:** ramp (default), steps or none
 - **Heading font:** the name of any font installed on your device (Figtree by default). Leave it blank to match the text font.
 - **Sliders:** background depth, text weight, heading scale, code size and content width (applies when "Readable line length" is on)
-- **Highlights:** text brightness, link color, shape (slanted by default, rounded or square), lightness, color strength and lean
+- **Highlights:** text brightness, link color, shape (slanted by default, rounded or square), highlighter texture (off by default, subtle or bold), hand steadiness, speed, ink, handedness and variation, lightness, color strength and lean
 
 The plugin is optional. Without it you get the defaults. To change the text, interface or monospace font, or the font size, use Settings → Appearance.
 

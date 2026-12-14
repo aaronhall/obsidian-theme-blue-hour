@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Blue Hour v0.6.0, a calm, medium-contrast dark theme in blues and violets.
+   Blue Hour v0.7.0, a calm, medium-contrast dark theme in blues and violets.
    GENERATED FILE: edit blue-hour.config.json or src/theme.css, then run
    `node scripts/build.mjs`. See DESIGN.md.
 
-   Config: {"palette":"dusk","contrast":"medium","depth":0.015,"fonts":{"text":"Instrument Sans","heading":"Figtree","mono":"OpenMono Kinky"},"weight":430,"headingScale":0.5,"headingSizeAdjust":1,"codeScale":0.86,"lineWidth":38,"markers":"ramp","recommendedFontSize":17,"highlightLift":0.12,"highlightChroma":0.05,"highlightLean":0.22,"highlightText":"bright","highlightLinks":"accent","highlightShape":"slanted"}
+   Config: {"palette":"dusk","contrast":"medium","depth":0.015,"fonts":{"text":"Instrument Sans","heading":"Figtree","mono":"OpenMono Kinky"},"weight":430,"headingScale":0.5,"headingSizeAdjust":1,"codeScale":0.86,"lineWidth":38,"markers":"ramp","recommendedFontSize":17,"highlightLift":0.12,"highlightChroma":0.05,"highlightLean":0.22,"highlightText":"bright","highlightLinks":"accent","highlightShape":"slanted","highlightTexture":"off","highlightSteadiness":0.5,"highlightSpeed":0.5,"highlightInk":0.5,"highlightHand":"right","highlightVariation":0.5}
 
    Licenses: theme MIT, embedded fonts SIL OFL 1.1. Full notices below.
    ========================================================================== */
@@ -239,6 +239,13 @@ body {
   --bh-highlight-lift: 0.12;
   --bh-highlight-chroma: 0.05;
   --bh-highlight-lean: 0.22;
+  --bh-highlight-steadiness: 0.5;
+  --bh-highlight-speed: 0.5;
+  --bh-highlight-ink: 0.5;
+  --bh-highlight-variation: 0.5;
+  --bh-pen-wet: 1.15;
+  --bh-pen-pass-mix: 75%;
+  --bh-pen-pool-mix: 45%;
   --font-text-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-interface-theme: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-monospace-theme: "OpenMono Kinky", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -301,6 +308,39 @@ body {
   --bh-highlight-radius: 3px;
   --bh-highlight-slanted: 1;
   --bh-highlight-pad: 1px;
+  --bh-pen-on: 0;
+  --bh-pen-plain: initial;
+  --bh-pen-textured: ;
+  --bh-pen-edge-1-top: linear-gradient(transparent, transparent);
+  --bh-pen-edge-1-bottom: linear-gradient(transparent, transparent);
+  --bh-pen-edge-1-width: 1px;
+  --bh-pen-edge-1-depth: 0em;
+  --bh-pen-edge-2-top: linear-gradient(transparent, transparent);
+  --bh-pen-edge-2-bottom: linear-gradient(transparent, transparent);
+  --bh-pen-edge-2-width: 1px;
+  --bh-pen-edge-2-depth: 0em;
+  --bh-pen-noise: linear-gradient(transparent, transparent);
+  --bh-pen-pool: 0em;
+  --bh-pen-gaps: 0;
+  --bh-pen-noise-width: 100%;
+  --bh-pen-edge-amp: 0em;
+  --bh-pen-grow: 0em;
+  --bh-pen-cut: 0em;
+  --bh-pen-margin: 0em;
+  --bh-pen-lean: 1;
+  --bh-pen-lean-vary: 0;
+  --bh-pen-tilt: 0em;
+  --bh-pen-tilt-vary: 0em;
+  --bh-pen-drift: 0em;
+  --bh-pen-drift-vary: 0em;
+  --bh-pen-over-start: 0em;
+  --bh-pen-over-start-vary: 0em;
+  --bh-pen-over-end: 0em;
+  --bh-pen-over-end-vary: 0em;
+  --bh-pen-pass: 0%;
+  --bh-pen-pass-vary: 0%;
+  --bh-hl-cut-start: to bottom right;
+  --bh-hl-cut-end: to top left;
   --hr-thickness: 1px;
   --blockquote-border-thickness: 2px;
   --callout-border-width: 1px;
@@ -459,13 +499,13 @@ settings:
         value: bh-markers-steps
   - id: bh-heading-font
     title: Heading font
-    description: Any font installed on this device, by name. Leave blank to use the text font. Obsidian's Appearance settings cover the text, interface and monospace fonts.
+    description: "Any font installed on this device, by name. Leave blank to use the text font. Obsidian's Appearance settings cover the text, interface and monospace fonts."
     type: variable-text
     quotes: true
     default: Figtree
   - id: bh-depth
     title: Background depth
-    description: Shifts every surface darker or lighter. Text stays put.
+    description: "Shifts every surface darker or lighter. Text stays put."
     type: variable-number-slider
     default: 0.015
     min: -0.03
@@ -480,7 +520,7 @@ settings:
     step: 10
   - id: bh-heading-scale
     title: Heading scale
-    description: How much bigger headings are than body text.
+    description: "How much bigger headings are than body text."
     type: variable-number-slider
     default: 0.5
     min: 0.5
@@ -488,7 +528,7 @@ settings:
     step: 0.05
   - id: bh-code-scale
     title: Code size
-    description: Relative to body text.
+    description: "Relative to body text."
     type: variable-number-slider
     default: 0.86
     min: 0.74
@@ -496,7 +536,7 @@ settings:
     step: 0.01
   - id: bh-line-width
     title: Content width
-    description: In multiples of the text size. Applies when Readable line length is on in Editor settings.
+    description: "In multiples of the text size. Applies when Readable line length is on in Editor settings."
     type: variable-number-slider
     default: 38
     min: 30
@@ -539,9 +579,64 @@ settings:
         value: bh-highlight-shape-rounded
       - label: Slanted
         value: bh-highlight-shape-slanted
+  - id: bh-highlight-texture
+    title: Highlighter texture
+    type: class-select
+    allowEmpty: false
+    default: bh-highlight-texture-off
+    options:
+      - label: Off
+        value: bh-highlight-texture-off
+      - label: Subtle
+        value: bh-highlight-texture-subtle
+      - label: Bold
+        value: bh-highlight-texture-bold
+  - id: bh-highlight-steadiness
+    title: Hand steadiness
+    description: "Highlighter texture only. 0 is shaky: edges wobble more, and Bold highlights tilt and drift further off the line. 1 is steady."
+    type: variable-number-slider
+    default: 0.5
+    min: 0
+    max: 1
+    step: 0.05
+  - id: bh-highlight-speed
+    title: Hand speed
+    description: "Highlighter texture only. 0 is slow: short, jittery wobbles and big ink pools. 1 is fast: long, smooth wobbles, more dry gaps, and Bold strokes run further past the last word."
+    type: variable-number-slider
+    default: 0.5
+    min: 0
+    max: 1
+    step: 0.05
+  - id: bh-highlight-ink
+    title: Ink
+    description: "Highlighter texture only. 0 is dry: no pooling or second pass, more gaps. 1 is wet: bigger pools, no gaps, a slightly denser second pass."
+    type: variable-number-slider
+    default: 0.5
+    min: 0
+    max: 1
+    step: 0.05
+  - id: bh-highlight-hand
+    title: Handedness
+    description: "Which way the ends of Slanted highlights lean. Right leans them like a forward slash; Left mirrors them."
+    type: class-select
+    allowEmpty: false
+    default: bh-highlight-hand-right
+    options:
+      - label: Right
+        value: bh-highlight-hand-right
+      - label: Left
+        value: bh-highlight-hand-left
+  - id: bh-highlight-variation
+    title: Variation
+    description: "Highlighter texture only. How much highlights differ from each other: tilt, overshoot, lean, height, second pass and which stretch of the texture shows. 0 draws every stroke the same."
+    type: variable-number-slider
+    default: 0.5
+    min: 0
+    max: 1
+    step: 0.05
   - id: bh-highlight-lift
     title: Highlight lightness
-    description: How much lighter than the page. Higher stands out more; lower keeps text easier to read.
+    description: "How much lighter than the page. Higher stands out more; lower keeps text easier to read."
     type: variable-number-slider
     default: 0.12
     min: 0.06
@@ -549,7 +644,7 @@ settings:
     step: 0.005
   - id: bh-highlight-chroma
     title: Highlight color strength
-    description: 0 is gray.
+    description: "0 is gray."
     type: variable-number-slider
     default: 0.05
     min: 0
@@ -557,7 +652,7 @@ settings:
     step: 0.005
   - id: bh-highlight-lean
     title: Highlight lean
-    description: How far the ends of Slanted highlights lean, in multiples of the text size.
+    description: "How far the ends of Slanted highlights lean, in multiples of the text size."
     type: variable-number-slider
     default: 0.22
     min: 0.05
@@ -1049,6 +1144,118 @@ body.bh-highlight-shape-slanted {
   --bh-highlight-pad: 1px;
 }
 
+body.bh-highlight-texture-off {
+  --bh-pen-on: 0;
+  --bh-pen-plain: initial;
+  --bh-pen-textured: ;
+  --bh-pen-edge-1-top: linear-gradient(transparent, transparent);
+  --bh-pen-edge-1-bottom: linear-gradient(transparent, transparent);
+  --bh-pen-edge-1-width: 1px;
+  --bh-pen-edge-1-depth: 0em;
+  --bh-pen-edge-2-top: linear-gradient(transparent, transparent);
+  --bh-pen-edge-2-bottom: linear-gradient(transparent, transparent);
+  --bh-pen-edge-2-width: 1px;
+  --bh-pen-edge-2-depth: 0em;
+  --bh-pen-noise: linear-gradient(transparent, transparent);
+  --bh-pen-pool: 0em;
+  --bh-pen-gaps: 0;
+  --bh-pen-noise-width: 100%;
+  --bh-pen-edge-amp: 0em;
+  --bh-pen-grow: 0em;
+  --bh-pen-cut: 0em;
+  --bh-pen-margin: 0em;
+  --bh-pen-lean: 1;
+  --bh-pen-lean-vary: 0;
+  --bh-pen-tilt: 0em;
+  --bh-pen-tilt-vary: 0em;
+  --bh-pen-drift: 0em;
+  --bh-pen-drift-vary: 0em;
+  --bh-pen-over-start: 0em;
+  --bh-pen-over-start-vary: 0em;
+  --bh-pen-over-end: 0em;
+  --bh-pen-over-end-vary: 0em;
+  --bh-pen-pass: 0%;
+  --bh-pen-pass-vary: 0%;
+}
+
+body.bh-highlight-texture-subtle {
+  --bh-pen-on: 1;
+  --bh-pen-plain: ;
+  --bh-pen-textured: initial;
+  --bh-pen-edge-1-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='159' height='100' viewBox='0 0 159 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,40 L6.91,0.01 L13.83,35.75 L20.74,24.93 L27.65,3.61 L34.57,68.84 L41.48,32.68 L48.39,41.4 L55.3,37.4 L62.22,37.78 L69.13,22.53 L76.04,17.48 L82.96,57.09 L89.87,11.25 L96.78,30.42 L103.7,47.05 L110.61,66.14 L117.52,30.61 L124.43,6.77 L131.35,17.41 L138.26,58.82 L145.17,47.39 L152.09,44.36 L161,40 L161,-5 L-2,-5 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-1-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='159' height='100' viewBox='0 0 159 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,60 L6.91,61.7 L13.83,81.22 L20.74,75.37 L27.65,36.3 L34.57,99.07 L41.48,84.55 L48.39,53.92 L55.3,42.95 L62.22,98.92 L69.13,69.27 L76.04,29.040000000000006 L82.96,58.23 L89.87,92.25 L96.78,51.15 L103.7,23.28 L110.61,74.36 L117.52,27.89 L124.43,98.5 L131.35,42.61 L138.26,35.36 L145.17,24.060000000000002 L152.09,77.05 L161,60 L161,105 L-2,105 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-1-width: 159px;
+  --bh-pen-edge-1-depth: 0.06em;
+  --bh-pen-edge-2-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='178' height='100' viewBox='0 0 178 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,40 L7.12,0.02 L14.24,65.17 L21.36,73 L28.48,24.07 L35.6,36.02 L42.72,27.99 L49.84,29.14 L56.96,54.97 L64.08,55.97 L71.2,8.49 L78.32,9.72 L85.44,5.05 L92.56,7.84 L99.68,0.21 L106.8,44.03 L113.92,28.9 L121.04,37.07 L128.16,17.86 L135.28,9.52 L142.4,75.07 L149.52,8.57 L156.64,73.31 L163.76,6.43 L170.88,78.61 L180,40 L180,-5 L-2,-5 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-2-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='178' height='100' viewBox='0 0 178 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,60 L7.12,56.89 L14.24,77.53 L21.36,46.64 L28.48,22.909999999999997 L35.6,94.88 L42.72,73.24 L49.84,68.06 L56.96,91.7 L64.08,51.11 L71.2,69.88 L78.32,72.28999999999999 L85.44,58.5 L92.56,72.28 L99.68,25.129999999999995 L106.8,40.79 L113.92,52.41 L121.04,86.87 L128.16,60.48 L135.28,23.430000000000007 L142.4,32.209999999999994 L149.52,28.480000000000004 L156.64,91.37 L163.76,74.61 L170.88,47.48 L180,60 L180,105 L-2,105 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-2-width: 178px;
+  --bh-pen-edge-2-depth: 0.06em;
+  --bh-pen-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='40' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cfilter id='s' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.12' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.45 -0.17'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23s)'/%3E%3C/svg%3E");
+  --bh-pen-pool: .6em;
+  --bh-pen-gaps: 0;
+  --bh-pen-noise-width: 16em;
+  --bh-pen-edge-amp: 0.05em;
+  --bh-pen-grow: 0em;
+  --bh-pen-cut: 0.05em;
+  --bh-pen-margin: 0em;
+  --bh-pen-lean: 1;
+  --bh-pen-lean-vary: 0.25;
+  --bh-pen-tilt: 0em;
+  --bh-pen-tilt-vary: 0em;
+  --bh-pen-drift: 0em;
+  --bh-pen-drift-vary: 0em;
+  --bh-pen-over-start: 0em;
+  --bh-pen-over-start-vary: 0em;
+  --bh-pen-over-end: 0em;
+  --bh-pen-over-end-vary: 0em;
+  --bh-pen-pass: 0%;
+  --bh-pen-pass-vary: 0%;
+}
+
+body.bh-highlight-texture-bold {
+  --bh-pen-on: 1;
+  --bh-pen-plain: ;
+  --bh-pen-textured: initial;
+  --bh-pen-edge-1-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='159' height='100' viewBox='0 0 159 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,40 L4.97,0.01 L9.94,35.75 L14.91,24.93 L19.88,3.61 L24.84,68.84 L29.81,32.68 L34.78,41.4 L39.75,37.4 L44.72,37.78 L49.69,22.53 L54.66,17.48 L59.63,57.09 L64.59,11.25 L69.56,30.42 L74.53,47.05 L79.5,66.14 L84.47,30.61 L89.44,6.77 L94.41,17.41 L99.38,58.82 L104.34,47.39 L109.31,44.36 L114.28,38.3 L119.25,18.78 L124.22,24.63 L129.19,63.7 L134.16,0.93 L139.13,15.45 L144.09,46.08 L149.06,57.05 L154.03,1.08 L161,40 L161,-5 L-2,-5 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-1-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='159' height='100' viewBox='0 0 159 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,60 L4.97,69.27 L9.94,29.040000000000006 L14.91,58.23 L19.88,92.25 L24.84,51.15 L29.81,23.28 L34.78,74.36 L39.75,27.89 L44.72,98.5 L49.69,42.61 L54.66,35.36 L59.63,24.060000000000002 L64.59,77.05 L69.56,86.66 L74.53,36.04 L79.5,24.159999999999997 L84.47,41.46 L89.44,20.019999999999996 L94.41,35.959999999999994 L99.38,65.47999999999999 L104.34,79.6 L109.31,50.76 L114.28,98.08 L119.25,23.849999999999994 L124.22,33.47 L129.19,71.86 L134.16,30.060000000000002 L139.13,99.9 L144.09,46.7 L149.06,23.909999999999997 L154.03,56.02 L161,60 L161,105 L-2,105 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-1-width: 159px;
+  --bh-pen-edge-1-depth: 0.06em;
+  --bh-pen-edge-2-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='314' height='100' viewBox='0 0 314 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,40 C1.41,33.33 11.98,-2.1 18.47,0 C24.96,2.1 30.78,42.25 36.94,52.62 C43.1,62.99 49.25,67.1 55.41,62.24 C61.57,57.38 67.72,24.98 73.88,23.46 C80.04,21.94 86.19,55.76 92.35,53.11 C98.51,50.46 104.66,13.29 110.82,7.58 C116.98,1.87 123.13,14.83 129.29,18.82 C135.45,22.82 141.6,29.4 147.76,31.55 C153.92,33.7 160.08,28 166.24,31.72 C172.4,35.44 178.55,46.93 184.71,53.88 C190.87,60.83 197.02,74.42 203.18,73.4 C209.34,72.38 215.49,57.94 221.65,47.77 C227.81,37.6 233.96,18.05 240.12,12.39 C246.28,6.73 252.43,12.33 258.59,13.83 C264.75,15.33 270.9,15.04 277.06,21.38 C283.22,27.72 289.04,48.78 295.53,51.88 C302.02,54.98 312.59,41.98 316,40 L316,-5 L-2,-5 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-2-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='314' height='100' viewBox='0 0 314 100' preserveAspectRatio='none'%3E%3Cpath d='M-2,60 C1.41,61.92 11.98,65.39 18.47,71.53999999999999 C24.96,77.69 30.78,104.41 36.94,96.92 C43.1,89.44 49.25,30.57 55.41,26.629999999999995 C61.57,22.69 67.72,62.2 73.88,73.26 C80.04,84.32 86.19,94.34 92.35,93.01 C98.51,91.68 104.66,76.72 110.82,65.28999999999999 C116.98,53.86 123.13,27.32 129.29,24.409999999999997 C135.45,21.5 141.6,38.31 147.76,47.83 C153.92,57.35 160.08,81.3 166.24,81.53 C172.4,81.76 178.55,52.28 184.71,49.23 C190.87,46.18 197.02,58.34 203.18,63.21 C209.34,68.08 215.49,73.37 221.65,78.43 C227.81,83.5 233.96,96.75 240.12,93.6 C246.28,90.45 252.43,65.81 258.59,59.52 C264.75,53.23 270.9,59.94 277.06,55.87 C283.22,51.8 289.04,34.43 295.53,35.120000000000005 C302.02,35.81 312.59,55.85 316,60 L316,105 L-2,105 Z' fill='white'/%3E%3C/svg%3E");
+  --bh-pen-edge-2-width: 314px;
+  --bh-pen-edge-2-depth: 0.16em;
+  --bh-pen-noise: linear-gradient(transparent, transparent);
+  --bh-pen-pool: .9em;
+  --bh-pen-gaps: 1;
+  --bh-pen-noise-width: 100%;
+  --bh-pen-edge-amp: 0.13em;
+  --bh-pen-grow: 0.21em;
+  --bh-pen-cut: 0.2em;
+  --bh-pen-margin: 0.05em;
+  --bh-pen-lean: 1.07;
+  --bh-pen-lean-vary: 0.25;
+  --bh-pen-tilt: -0.01em;
+  --bh-pen-tilt-vary: 0.06em;
+  --bh-pen-drift: 0.015em;
+  --bh-pen-drift-vary: 0.04em;
+  --bh-pen-over-start: .03em;
+  --bh-pen-over-start-vary: .03em;
+  --bh-pen-over-end: .23em;
+  --bh-pen-over-end-vary: .12em;
+  --bh-pen-pass: 30%;
+  --bh-pen-pass-vary: 30%;
+}
+
+body.bh-highlight-hand-right {
+  --bh-hl-cut-start: to bottom right;
+  --bh-hl-cut-end: to top left;
+}
+
+body.bh-highlight-hand-left {
+  --bh-hl-cut-start: to top right;
+  --bh-hl-cut-end: to bottom left;
+}
+
 /* ==========================================================================
    Blue Hour: hand-written rules
    Everything here reads tokens generated from blue-hour.config.json.
@@ -1220,36 +1427,178 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   }
 }
 
-/* Shape: three background layers (left end, middle, right end) instead of a
-   background color, so the ends can lean. Each end is a triangle whose
-   diagonal runs bottom-left to top-right; with no slant the ends are 0 wide.
-   `clone` gives every wrapped line its own ends. Excluded in Live Preview:
-   search matches (they also carry .cm-highlight) and the external-link icon,
-   which is drawn as a background image; both keep Obsidian's flat fill.
-   :where() keeps specificity low so the generated join rules (end of file)
-   can override the per-end variables. */
+/* Shape. The fill is one plain background color, and a mask gives it its
+   shape. Masks, unlike side-by-side translucent background layers, can overlap
+   without leaving a hairline seam. There are two masks, picked by the texture
+   level with a "space toggle" (--bh-pen-plain / --bh-pen-textured: one is
+   `initial`, which selects the var() fallback, the other empty):
+   - Plain (texture off): left end + middle + right end, added together. Each
+     end is a triangle whose diagonal follows the lean; the middle overlaps
+     each end by 1px. Corners are rounded by border-radius.
+   - Textured: the whole box minus the union of every cut ("subtract"): the
+     end triangles, the tilt, the rough edges and the rounded corners. A cut,
+     unlike a kept shape, doesn't have to cover the whole box, so the texture
+     can scale freely. Corners are cuts here, because the browser clips every
+     mask layer to a border-radius, and a clipped box minus a clipped cut
+     leaves a faint ring where the corner is cut away.
+   With no slant the ends are 0 wide. The ends sit in the padding, so the mask
+   never touches text. `clone` gives every wrapped line its own ends. Excluded
+   in Live Preview: search matches (they also carry .cm-highlight) and the
+   external-link icon, which is drawn as a background image; both keep
+   Obsidian's flat fill. :where() keeps specificity low so the generated join
+   rules (end of file) can override the per-end variables. */
 .markdown-rendered mark,
 .markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):where(:not(.obsidian-search-match-highlight, [contenteditable="false"])) {
+  /* The hand (Style Settings sliders) as factors, 1 at the defaults. Each
+     texture level sets base amounts (--bh-pen-*, from TEXTURES in tokens.mjs)
+     and Off sets none, so with the texture off these change nothing. */
+  --bh-hl-shake: min(2 - 2 * var(--bh-highlight-steadiness), 1.6 - 1.2 * var(--bh-highlight-steadiness)); /* 0 steady … 1.6 */
+  --bh-hl-speed: calc(2 * var(--bh-highlight-speed)); /* 0 slow … 2 fast */
+  --bh-hl-wet: calc(2 * var(--bh-highlight-ink)); /* 0 dry … 2 wet */
+  --bh-hl-vary: min(2 * var(--bh-highlight-variation), .5 + var(--bh-highlight-variation)); /* 0 … 1.5 */
+  /* Ink density: 0 dry, 1 at the default, up to --bh-pen-wet (capped for
+     contrast). Pools also exist with the texture off, so it's gated. */
+  --bh-hl-ink: calc(1 + var(--bh-pen-on) * (min(var(--bh-hl-wet), 1 + (var(--bh-hl-wet) - 1) * (var(--bh-pen-wet) - 1)) - 1));
+  /* This stroke: the level's base, moved by its random numbers (-1 to 1,
+     --bh-pen-r-*, generated) times the level's spread times variation. */
+  --bh-hl-lean: max(.3, var(--bh-pen-lean) + var(--bh-hl-vary) * var(--bh-pen-r-lean) * var(--bh-pen-lean-vary));
+  --bh-hl-tilt: calc(var(--bh-hl-shake) * (var(--bh-pen-tilt) + var(--bh-hl-vary) * var(--bh-pen-r-tilt) * var(--bh-pen-tilt-vary)));
+  --bh-hl-run-drift: calc(var(--bh-hl-shake) * var(--bh-pen-drift));
+  --bh-hl-drift: calc(var(--bh-hl-run-drift) + var(--bh-hl-shake) * var(--bh-hl-vary) * var(--bh-pen-r-drift) * var(--bh-pen-drift-vary));
+  /* Masks cut text too, so the band grows by however far the cuts (wobble
+     plus tilt) reach beyond what the level was designed for, and drift never
+     leaves a thinner margin than it does at the defaults. */
+  --bh-hl-cut: calc(var(--bh-hl-shake) * var(--bh-pen-edge-amp) + max(var(--bh-hl-tilt), -1 * var(--bh-hl-tilt)));
+  --bh-hl-extra: max(0em, var(--bh-hl-cut) - var(--bh-pen-cut));
+  --bh-hl-over-start: max(0em, var(--bh-pen-over-start) + var(--bh-hl-vary) * var(--bh-pen-r-over-start) * var(--bh-pen-over-start-vary));
+  --bh-hl-over-end: clamp(0em, (.5 + var(--bh-hl-speed) / 2) * (var(--bh-pen-over-end) + var(--bh-hl-vary) * var(--bh-pen-r-over-end) * var(--bh-pen-over-end-vary)), .4em);
+  /* In Live Preview, a highlight split into pieces gets one second pass, at
+     its start (the join rules set --bh-hl-joined-start/end to 1). */
+  --bh-hl-joined-start: 0;
+  --bh-hl-joined-end: 0;
+  --bh-hl-pass-width: calc((1 - var(--bh-hl-joined-start)) * clamp(0%, var(--bh-pen-pass) + var(--bh-hl-vary) * var(--bh-pen-r-pass-width) * var(--bh-pen-pass-vary), 100%));
+  --bh-hl-pass-side: calc((1 - var(--bh-hl-joined-end)) * clamp(0, var(--bh-hl-vary) * (var(--bh-pen-r-pass-side) + 1) / 2, 1) * 100%);
+  --bh-hl-gaps: max(0, var(--bh-pen-gaps) * var(--bh-hl-speed) * (2 - var(--bh-hl-wet)) * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gaps)));
+  --bh-hl-pool: calc(var(--bh-pen-pool) * (1.5 - var(--bh-hl-speed) / 2) * (.5 + var(--bh-hl-wet) / 2));
+  /* Texture tiles: steadiness scales the wobble's depth, speed its length,
+     and each stroke shows its own stretch of the tile (the window). Joins
+     anchor the tiles at the join instead. */
+  --bh-hl-anchor: 0%;
+  --bh-hl-window: calc(var(--bh-hl-vary) / 2);
+  --bh-hl-edge-1-w: calc(var(--bh-pen-edge-1-width) * (.5 + var(--bh-hl-speed) / 2));
+  --bh-hl-edge-2-w: calc(var(--bh-pen-edge-2-width) * (.5 + var(--bh-hl-speed) / 2));
+  --bh-hl-edge-1-h: calc(var(--bh-pen-edge-1-depth) * var(--bh-hl-shake));
+  --bh-hl-edge-2-h: calc(var(--bh-pen-edge-2-depth) * var(--bh-hl-shake));
+  --bh-hl-edge-1-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-edge-1) + 1) * var(--bh-hl-edge-1-w));
+  --bh-hl-edge-2-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-edge-2) + 1) * var(--bh-hl-edge-2-w));
+  --bh-hl-noise-x: calc(var(--bh-hl-anchor) + var(--bh-hl-window) * (var(--bh-pen-r-noise) + 1) * var(--bh-pen-noise-width));
+
   --bh-hl-fill: var(--highlight-background);
-  --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-highlight-slanted) * 1em);
+  --bh-hl-slant: calc(var(--bh-highlight-lean) * var(--bh-hl-lean) * var(--bh-highlight-slanted) * 1em);
   --bh-hl-start: var(--bh-hl-slant);
   --bh-hl-end: var(--bh-hl-slant);
   --bh-hl-radius-start: var(--bh-highlight-radius);
   --bh-hl-radius-end: var(--bh-highlight-radius);
-  --bh-hl-pad-start: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
-  --bh-hl-pad-end: calc(var(--bh-hl-slant) + var(--bh-highlight-pad));
-  background-color: transparent;
+  --bh-hl-pad-start: calc(var(--bh-hl-slant) + var(--bh-highlight-pad) + var(--bh-hl-over-start));
+  --bh-hl-pad-end: calc(var(--bh-hl-slant) + var(--bh-highlight-pad) + var(--bh-hl-over-end));
+  --bh-hl-pool-start: var(--bh-hl-pool);
+  --bh-hl-pool-end: var(--bh-hl-pool);
+  --bh-hl-pool-fill: color-mix(in srgb, var(--bh-hl-fill) calc(var(--bh-pen-pool-mix) * var(--bh-hl-ink)), transparent);
+  --bh-hl-pass-fill: color-mix(in srgb, var(--bh-hl-fill) calc(var(--bh-pen-pass-mix) * var(--bh-hl-ink)), transparent);
+  background-color: var(--bh-hl-fill);
+  /* Highlighter texture (all empty when it's off): ink streaks, dry-brush
+     gaps, a denser second pass over the lower part of the band, and ink pools
+     at the ends. */
   background-image:
-    linear-gradient(to bottom right, transparent 50%, var(--bh-hl-fill) 50%),
-    linear-gradient(var(--bh-hl-fill), var(--bh-hl-fill)),
-    linear-gradient(to top left, transparent 50%, var(--bh-hl-fill) 50%);
+    var(--bh-pen-noise),
+    var(--bh-hl-gap-images),
+    linear-gradient(var(--bh-hl-pass-fill), var(--bh-hl-pass-fill)),
+    linear-gradient(to right, var(--bh-hl-pool-fill), transparent),
+    linear-gradient(to left, var(--bh-hl-pool-fill), transparent);
   background-size:
-    var(--bh-hl-start) 100%,
-    calc(100% - var(--bh-hl-start) - var(--bh-hl-end)) 100%,
-    var(--bh-hl-end) 100%;
-  background-position: left top, var(--bh-hl-start) top, right top;
-  background-repeat: no-repeat;
-  border-radius: var(--bh-hl-radius-start) var(--bh-hl-radius-end) var(--bh-hl-radius-end) var(--bh-hl-radius-start);
+    var(--bh-pen-noise-width) 100%,
+    var(--bh-hl-gap-sizes),
+    var(--bh-hl-pass-width) 82%,
+    calc(var(--bh-hl-start) + var(--bh-hl-pool-start)) 100%,
+    calc(var(--bh-hl-end) + var(--bh-hl-pool-end)) 100%;
+  background-position: var(--bh-hl-noise-x) 0, var(--bh-hl-gap-positions), var(--bh-hl-pass-side) bottom, left top, right top;
+  background-repeat: repeat-x, var(--bh-hl-gap-repeat), no-repeat, no-repeat, no-repeat;
+  --bh-hl-plain-image:
+    linear-gradient(var(--bh-hl-cut-end), transparent 50%, #000 50%),
+    linear-gradient(#000, #000),
+    linear-gradient(var(--bh-hl-cut-start), transparent 50%, #000 50%);
+  --bh-hl-plain-size:
+    var(--bh-hl-end) 100%,
+    calc(100% - var(--bh-hl-start) - var(--bh-hl-end) + 2px) 100%,
+    var(--bh-hl-start) 100%;
+  --bh-hl-plain-position: right top, calc(var(--bh-hl-start) - 1px) top, left top;
+  /* Top to bottom: the whole box, minus all of the following: tilt (top
+     falling, top rising, bottom falling, bottom rising), rough edges (two
+     tiles, top and bottom each), corners and end triangles. */
+  --bh-hl-textured-image:
+    linear-gradient(#000, #000),
+    linear-gradient(to bottom left, #000 50%, transparent 50%),
+    linear-gradient(to bottom right, #000 50%, transparent 50%),
+    linear-gradient(to bottom left, transparent 50%, #000 50%),
+    linear-gradient(to bottom right, transparent 50%, #000 50%),
+    var(--bh-pen-edge-1-top),
+    var(--bh-pen-edge-1-bottom),
+    var(--bh-pen-edge-2-top),
+    var(--bh-pen-edge-2-bottom),
+    radial-gradient(circle at 100% 100%, transparent calc(var(--bh-hl-radius-start) - .5px), #000 calc(var(--bh-hl-radius-start) + .5px)),
+    radial-gradient(circle at 100% 0, transparent calc(var(--bh-hl-radius-start) - .5px), #000 calc(var(--bh-hl-radius-start) + .5px)),
+    radial-gradient(circle at 0 100%, transparent calc(var(--bh-hl-radius-end) - .5px), #000 calc(var(--bh-hl-radius-end) + .5px)),
+    radial-gradient(circle at 0 0, transparent calc(var(--bh-hl-radius-end) - .5px), #000 calc(var(--bh-hl-radius-end) + .5px)),
+    linear-gradient(var(--bh-hl-cut-end), #000 50%, transparent 50%),
+    linear-gradient(var(--bh-hl-cut-start), #000 50%, transparent 50%);
+  /* Cuts at the box's edge overhang it, so no row or column of pixels is
+     left between the cut and the edge. A triangle cut is drawn three times
+     as big, centered on its diagonal, so the diagonal stays put. Tilt cuts
+     come in pairs, for falling and rising bands; one of each pair is 0. */
+  --bh-hl-fall: max(0em, var(--bh-hl-tilt));
+  --bh-hl-rise: max(0em, -1 * var(--bh-hl-tilt));
+  --bh-hl-textured-size:
+    100% 100%,
+    300% calc(3 * var(--bh-hl-fall)),
+    300% calc(3 * var(--bh-hl-rise)),
+    300% calc(3 * var(--bh-hl-fall)),
+    300% calc(3 * var(--bh-hl-rise)),
+    var(--bh-hl-edge-1-w) var(--bh-hl-edge-1-h),
+    var(--bh-hl-edge-1-w) var(--bh-hl-edge-1-h),
+    var(--bh-hl-edge-2-w) var(--bh-hl-edge-2-h),
+    var(--bh-hl-edge-2-w) var(--bh-hl-edge-2-h),
+    calc(var(--bh-hl-radius-start) + 1px) calc(var(--bh-hl-radius-start) + 1px),
+    calc(var(--bh-hl-radius-start) + 1px) calc(var(--bh-hl-radius-start) + 1px),
+    calc(var(--bh-hl-radius-end) + 1px) calc(var(--bh-hl-radius-end) + 1px),
+    calc(var(--bh-hl-radius-end) + 1px) calc(var(--bh-hl-radius-end) + 1px),
+    calc(3 * var(--bh-hl-end)) 300%,
+    calc(3 * var(--bh-hl-start)) 300%;
+  --bh-hl-textured-position:
+    0 0,
+    50% calc(-1 * var(--bh-hl-fall)),
+    50% calc(-1 * var(--bh-hl-rise)),
+    50% calc(100% + var(--bh-hl-fall)),
+    50% calc(100% + var(--bh-hl-rise)),
+    var(--bh-hl-edge-1-x) 0, var(--bh-hl-edge-1-x) 100%, var(--bh-hl-edge-2-x) 0, var(--bh-hl-edge-2-x) 100%,
+    -1px -1px, -1px calc(100% + 1px), calc(100% + 1px) -1px, calc(100% + 1px) calc(100% + 1px),
+    calc(100% + var(--bh-hl-end)) 50%, calc(-1 * var(--bh-hl-start)) 50%;
+  -webkit-mask-image: var(--bh-pen-plain, var(--bh-hl-plain-image)) var(--bh-pen-textured, var(--bh-hl-textured-image));
+  mask-image: var(--bh-pen-plain, var(--bh-hl-plain-image)) var(--bh-pen-textured, var(--bh-hl-textured-image));
+  -webkit-mask-size: var(--bh-pen-plain, var(--bh-hl-plain-size)) var(--bh-pen-textured, var(--bh-hl-textured-size));
+  mask-size: var(--bh-pen-plain, var(--bh-hl-plain-size)) var(--bh-pen-textured, var(--bh-hl-textured-size));
+  -webkit-mask-position: var(--bh-pen-plain, var(--bh-hl-plain-position)) var(--bh-pen-textured, var(--bh-hl-textured-position));
+  mask-position: var(--bh-pen-plain, var(--bh-hl-plain-position)) var(--bh-pen-textured, var(--bh-hl-textured-position));
+  -webkit-mask-repeat: var(--bh-pen-plain, no-repeat) var(--bh-pen-textured,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-x, repeat-x,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat);
+  mask-repeat: var(--bh-pen-plain, no-repeat) var(--bh-pen-textured,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-x, repeat-x,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat);
+  -webkit-mask-composite: var(--bh-pen-plain, source-over) var(--bh-pen-textured, source-out, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over, source-over);
+  mask-composite: var(--bh-pen-plain, add) var(--bh-pen-textured, subtract, add, add, add, add, add, add, add, add, add, add, add, add, add, add);
+  border-radius: var(--bh-pen-plain, var(--bh-hl-radius-start) var(--bh-hl-radius-end) var(--bh-hl-radius-end) var(--bh-hl-radius-start)) var(--bh-pen-textured, 0);
+  padding-top: calc(max(var(--bh-pen-margin), var(--bh-pen-grow) / 2 - var(--bh-hl-drift)) + var(--bh-hl-extra));
+  padding-bottom: calc(max(var(--bh-pen-margin), var(--bh-pen-grow) / 2 + var(--bh-hl-drift)) + var(--bh-hl-extra));
   padding-left: var(--bh-hl-pad-start);
   padding-right: var(--bh-hl-pad-end);
   margin-left: calc(-1 * var(--bh-hl-pad-start));
@@ -1283,6 +1632,117 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Highlighter texture: each highlight differs (generated: highlightVariationCss in tokens.mjs) ---------- */
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) {
+  --bh-pen-i: calc(sibling-index() + sibling-count() * .713 + var(--bh-pen-hue, 0));
+  --bh-pen-r-lean: calc(2 * mod(sin(var(--bh-pen-i) * 12.9898 + 0.5) * 43758.5453, 1) - 1);
+  --bh-pen-r-tilt: calc(2 * mod(sin(var(--bh-pen-i) * 20.2228 + 1.871) * 43758.5453, 1) - 1);
+  --bh-pen-r-drift: calc(2 * mod(sin(var(--bh-pen-i) * 27.4558 + 3.242) * 43758.5453, 1) - 1);
+  --bh-pen-r-over-start: calc(2 * mod(sin(var(--bh-pen-i) * 34.6888 + 4.613) * 43758.5453, 1) - 1);
+  --bh-pen-r-over-end: calc(2 * mod(sin(var(--bh-pen-i) * 41.9218 + 5.984) * 43758.5453, 1) - 1);
+  --bh-pen-r-pass-side: calc(2 * mod(sin(var(--bh-pen-i) * 49.1548 + 7.355) * 43758.5453, 1) - 1);
+  --bh-pen-r-pass-width: calc(2 * mod(sin(var(--bh-pen-i) * 56.3878 + 8.726) * 43758.5453, 1) - 1);
+  --bh-pen-r-edge-1: calc(2 * mod(sin(var(--bh-pen-i) * 63.6208 + 10.097) * 43758.5453, 1) - 1);
+  --bh-pen-r-edge-2: calc(2 * mod(sin(var(--bh-pen-i) * 70.8538 + 11.468) * 43758.5453, 1) - 1);
+  --bh-pen-r-noise: calc(2 * mod(sin(var(--bh-pen-i) * 78.0868 + 12.839) * 43758.5453, 1) - 1);
+  --bh-pen-r-gaps: calc(2 * mod(sin(var(--bh-pen-i) * 85.3198 + 14.21) * 43758.5453, 1) - 1);
+  --bh-pen-r-gap-1: calc(2 * mod(sin(var(--bh-pen-i) * 92.5528 + 15.581) * 43758.5453, 1) - 1);
+  --bh-pen-r-gap-2: calc(2 * mod(sin(var(--bh-pen-i) * 99.7858 + 16.952) * 43758.5453, 1) - 1);
+  --bh-pen-r-gap-3: calc(2 * mod(sin(var(--bh-pen-i) * 107.0188 + 18.323) * 43758.5453, 1) - 1);
+  --bh-pen-r-gap-4: calc(2 * mod(sin(var(--bh-pen-i) * 114.2518 + 19.694) * 43758.5453, 1) - 1);
+  --bh-pen-r-gap-5: calc(2 * mod(sin(var(--bh-pen-i) * 121.4848 + 21.065) * 43758.5453, 1) - 1);
+}
+.markdown-rendered mark[data-highlight="red"],
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-red {
+  --bh-pen-hue: 0.37;
+}
+.markdown-rendered mark[data-highlight="orange"],
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-orange {
+  --bh-pen-hue: 0.74;
+}
+.markdown-rendered mark[data-highlight="yellow"],
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-yellow {
+  --bh-pen-hue: 1.11;
+}
+.markdown-rendered mark[data-highlight="green"],
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-green {
+  --bh-pen-hue: 1.48;
+}
+.markdown-rendered mark[data-highlight="blue"],
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-blue {
+  --bh-pen-hue: 1.85;
+}
+.markdown-rendered mark[data-highlight="purple"],
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight).cm-highlight-purple {
+  --bh-pen-hue: 2.22;
+}
+@supports not (order: sibling-index()) {
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) {
+  --bh-pen-r-lean: -0.846;
+  --bh-pen-r-tilt: -0.9849;
+  --bh-pen-r-drift: 0.9393;
+  --bh-pen-r-over-start: -0.412;
+  --bh-pen-r-over-end: -0.7031;
+  --bh-pen-r-pass-side: 0.2627;
+  --bh-pen-r-pass-width: 0.9432;
+  --bh-pen-r-edge-1: -0.72;
+  --bh-pen-r-edge-2: -0.7489;
+  --bh-pen-r-noise: 0.4642;
+  --bh-pen-r-gaps: 0.8738;
+  --bh-pen-r-gap-1: 0.5153;
+  --bh-pen-r-gap-2: -0.2533;
+  --bh-pen-r-gap-3: 0.7483;
+  --bh-pen-r-gap-4: -0.2315;
+  --bh-pen-r-gap-5: 0.6346;
+}
+.markdown-rendered mark:nth-of-type(3n + 2),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):nth-child(3n + 2) {
+  --bh-pen-r-lean: 0.8409;
+  --bh-pen-r-tilt: -0.2896;
+  --bh-pen-r-drift: -0.8945;
+  --bh-pen-r-over-start: 0.4115;
+  --bh-pen-r-over-end: 0.2203;
+  --bh-pen-r-pass-side: 0.643;
+  --bh-pen-r-pass-width: 0.5247;
+  --bh-pen-r-edge-1: 0.6695;
+  --bh-pen-r-edge-2: 0.0052;
+  --bh-pen-r-noise: 0.3958;
+  --bh-pen-r-gaps: -0.1057;
+  --bh-pen-r-gap-1: -0.9642;
+  --bh-pen-r-gap-2: 0.5947;
+  --bh-pen-r-gap-3: 0.5632;
+  --bh-pen-r-gap-4: 0.0405;
+  --bh-pen-r-gap-5: 0.2137;
+}
+.markdown-rendered mark:nth-of-type(3n),
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):nth-child(3n) {
+  --bh-pen-r-lean: 0.3999;
+  --bh-pen-r-tilt: -0.3526;
+  --bh-pen-r-drift: -0.7929;
+  --bh-pen-r-over-start: -0.566;
+  --bh-pen-r-over-end: -0.7426;
+  --bh-pen-r-pass-side: 0.4038;
+  --bh-pen-r-pass-width: -0.2016;
+  --bh-pen-r-edge-1: -0.3992;
+  --bh-pen-r-edge-2: 0.0962;
+  --bh-pen-r-noise: 0.5943;
+  --bh-pen-r-gaps: 0.6587;
+  --bh-pen-r-gap-1: -0.8923;
+  --bh-pen-r-gap-2: -0.5031;
+  --bh-pen-r-gap-3: -0.315;
+  --bh-pen-r-gap-4: 0.3742;
+  --bh-pen-r-gap-5: 0.4702;
+}
+}
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) {
+  --bh-hl-gap-images: radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 0.1) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 0.4) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 0.75) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 1.25) * 3, 1))) 45%, transparent), radial-gradient(closest-side, rgb(0 0 0 / calc(.5 * clamp(0, (var(--bh-hl-gaps) - 1.8) * 3, 1))) 45%, transparent);
+  --bh-hl-gap-sizes: calc(0.55 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-1)) * 100%) 3.5%, calc(0.5 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-2)) * 100%) 3%, calc(0.4 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-3)) * 100%) 3%, calc(0.35 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-4)) * 100%) 2.5%, calc(0.3 * (1 + .3 * var(--bh-hl-vary) * var(--bh-pen-r-gap-5)) * 100%) 2.5%;
+  --bh-hl-gap-positions: calc(clamp(0, 0.95 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-1), 1) * 100%) 17%, calc(clamp(0, 0.3 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-2), 1) * 100%) 82%, calc(clamp(0, 0.05 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-3), 1) * 100%) 22%, calc(clamp(0, 0.7 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-4), 1) * 100%) 88%, calc(clamp(0, 0.45 + .5 * var(--bh-hl-vary) * var(--bh-pen-r-gap-5), 1) * 100%) 12%;
+  --bh-hl-gap-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
 /* ---------- Highlight runs in Live Preview (generated: highlightJoinCss in tokens.mjs) ---------- */
 .markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight) + span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight),
 .markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight) + span:is(.cm-highlight, .cm-formatting-highlight),
@@ -1303,6 +1763,12 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   --bh-hl-start: 0px;
   --bh-hl-radius-start: 0px;
   --bh-hl-pad-start: 0px;
+  --bh-hl-pool-start: 0px;
+  --bh-hl-tilt: 0em;
+  --bh-hl-drift: var(--bh-hl-run-drift);
+  --bh-hl-anchor: 0%;
+  --bh-hl-window: 0;
+  --bh-hl-joined-start: 1;
 }
 .markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):has(+ span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight)),
 .markdown-source-view.mod-cm6 span:is(.cm-highlight, .cm-formatting-highlight):not(.cm-formatting-highlight):has(+ span:is(.cm-highlight, .cm-formatting-highlight)),
@@ -1323,4 +1789,10 @@ body .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   --bh-hl-end: 0px;
   --bh-hl-radius-end: 0px;
   --bh-hl-pad-end: 0px;
+  --bh-hl-pool-end: 0px;
+  --bh-hl-tilt: 0em;
+  --bh-hl-drift: var(--bh-hl-run-drift);
+  --bh-hl-anchor: 100%;
+  --bh-hl-window: 0;
+  --bh-hl-joined-end: 1;
 }
